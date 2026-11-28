@@ -7,7 +7,7 @@ A rebuild of the website for Ama's Plant Corner, a small plant shop at 14 Okaish
 ## How to view it
 
 - **Online:** open the live site link above.
-- **On your computer:** download or clone the repository and open `index.html` in a browser. There is no build step, no JavaScript and nothing to install.
+- **On your computer:** clone the repository, open the project folder, and launch `index.html` in your   preferred browser. There is no build step, no JavaScript and nothing to install.
 
 The page uses only HTML and CSS. The care guides and the phone menu open and close using built-in HTML and CSS features. 
 
