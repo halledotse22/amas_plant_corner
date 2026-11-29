@@ -38,8 +38,10 @@ function todayInAccra() {
   return new Date().toISOString().slice(0, 10);
 }
 
-// Returns the first promotion running today. Entries with missing words, badly
-// written dates or dates that don't exist are skipped, so a typo never shows a broken banner.
+// Returns the promotion running today. Promotions are not meant to overlap;
+// if two do, the one higher up the list wins, so put the more important one first.
+// Entries with missing words, badly written dates or dates that don't exist are
+// skipped, so a typo never shows a broken banner.
 function findCurrentPromotion(list, today) {
   return list.find(
     (promo) =>
