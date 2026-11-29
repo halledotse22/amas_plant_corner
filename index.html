@@ -40,7 +40,8 @@
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- "Dim this page": a tick box that switches the page to dark colours. -->
+    <!-- Lab 2 additional improvement. "Dim this page": a tick box that switches the page to dark colours.
+         Screen readers announce its checked state; there is no aria-live message, because that would need JavaScript. -->
     <aside class="dim-switch" aria-label="Display options">
       <div class="container">
         <label class="dim-label">
@@ -61,7 +62,7 @@
         <div class="header-actions">
           <!-- On phones this list is a pop-up panel, opened by the menu icon below. On wider screens it shows in the bar. -->
           <nav id="site-menu" class="site-nav" aria-label="Main navigation">
-            <a class="menu-close" href="#menu-closed">Close menu</a>
+            <a class="menu-close" href="#menu-toggle">Close menu</a>
             <ul class="nav-list">
               <li><a href="#what-we-sell">Shop</a></li>
               <li><a href="#plant-care-tips">Care tips</a></li>
@@ -73,8 +74,15 @@
           <a class="btn btn-moss" href="tel:+233244000000">Call</a>
 
           <!-- Phone menu without JavaScript: this link opens the menu by targeting #site-menu.
-               Choosing a section link changes the target, so the menu closes by itself. -->
-          <a class="menu-toggle" href="#site-menu" aria-controls="site-menu">
+               Choosing a section link changes the target, so the menu closes by itself.
+               "Close menu" targets this link, so the menu closes and focus returns here.
+               No aria-expanded: without JavaScript it cannot change to "true", and a fixed "false" would be wrong while the menu is open. -->
+          <a
+            id="menu-toggle"
+            class="menu-toggle"
+            href="#site-menu"
+            aria-controls="site-menu"
+          >
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Menu</span>
           </a>
@@ -282,7 +290,7 @@
           <h2 id="ask-heading">Ask Ama</h2>
           <p>Ask anything. No question is too small.</p>
 
-          <!-- Additional improvement: a WhatsApp link, so a question (and a photo) reaches Ama directly -->
+          <!-- Lab 1 additional improvement: a WhatsApp link, so a question (and a photo) reaches Ama directly -->
           <div class="ask-actions">
             <a
               class="btn btn-moss"

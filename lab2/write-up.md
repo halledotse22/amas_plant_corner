@@ -4,7 +4,9 @@
 
 ## Fixes made in response to the partner audit
 
-My partner's audit found no confirmed WCAG failures and two functional problems. His WAVE scan found 0 errors, 1 contrast alert and 1 other alert, and AIM scored the page 9.7 out of 10.
+My partner's audit of my site found no confirmed WCAG failures and two functional problems. His WAVE scan of my site found 0 errors, 1 contrast alert and 1 other alert, and AIM scored my page 9.7 out of 10.
+
+These figures are for my site. The figures in [testing_log.md](testing_log.md) (1 contrast error, AIM 9.4) are from my own audit of my partner's site, which is a different page, so the two sets of numbers are not expected to match.
 
 ### Finding 1: The Ask Ama form gives no confirmation
 
@@ -45,7 +47,7 @@ My partner's audit found no confirmed WCAG failures and two functional problems.
 - **Duplicate telephone links:** Calling Ama should be possible from the top of the page and from the Find us card, so two links are intended.
 
 
-## Additional Improvement: Dark Mode and a "Dim this page" Switch for People Sensitive to Light
+## Lab 2 Additional Improvement: Dark Mode and a "Dim this page" Switch for People Sensitive to Light
 
 **User group:** People who are sensitive to light, and anyone who finds a bright phone screen uncomfortable:
 - people with migraines, photophobia or other eye conditions, for whom a bright white screen can be painful, especially in the dark;
@@ -81,7 +83,7 @@ My partner's audit found no confirmed WCAG failures and two functional problems.
 
 ## Additional testing
 
-After the changes, I rechecked the ten things My partner found working, to make sure my fixes did not break them:
+After the changes, I rechecked the ten things my partner found working, to make sure my fixes did not break them:
 - **Skip link:** The first Tab stop is "Skip to main content". It is visible when focused and Enter goes to the main content.
 - **Keyboard access and visible focus:** Every control can be reached with Tab and every stop shows an outline.
 - **Product information:** All 5 photos have descriptive alt text and the headings run in order.
@@ -95,4 +97,4 @@ After the changes, I rechecked the ten things My partner found working, to make 
 
 The Ask Ama form was removed rather than made to send, because the project has no way to process a form yet. If Ama gets a form service and an email address to receive questions, a form with a real confirmation message could come back. The social media links were removed because Ama does not have real pages yet.
 
-The Dim switch forgets its setting after a reload, because remembering it would need JavaScript. I have not tested with people who are light sensitive, with a screen reader such as Narrator, or on a real phone; my checks used a browser at phone sizes and automated tools.
+The Dim switch forgets its setting after a reload, because remembering it would need JavaScript. For the same reason there is no `aria-live` message when the page changes colour; a screen reader announces the checkbox as "checked" or "not checked", and that is the only status. The phone Menu link has no `aria-expanded` either, because without JavaScript it could not change to "true" when the menu opens, and a fixed "false" would be wrong. I have not tested with people who are light sensitive, with a screen reader such as Narrator, or on a real phone; my checks used a browser at phone sizes and automated tools.
