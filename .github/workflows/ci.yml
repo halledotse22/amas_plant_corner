@@ -24,25 +24,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Check HTML and CSS formatting
-        run: npx --yes prettier@3 --check "*.{html,css}"
-
-      - name: Validate HTML
-        run: |
-          cat > "$RUNNER_TEMP/htmlvalidate.json" <<'EOF'
-          {
-            "extends": ["html-validate:recommended"],
-            "rules": {
-              "doctype-style": "off",
-              "void-style": ["error", { "style": "selfclose" }],
-              "tel-non-breaking": "off"
-            }
-          }
-          EOF
-          npx --yes html-validate@11 -c "$RUNNER_TEMP/htmlvalidate.json" index.html
-      - name: Install dependencies
+      - name: Install the exact tool versions from the lockfile
         run: npm ci
 
+      - name: Check formatting (HTML, CSS, JavaScript, JSON, YAML)
+        run: npm run format:check
+
+      - name: Validate HTML
+        run: npm run validate
+
       - name: Lint JavaScript
-        run: npm run lint
+        run: npm run lints
