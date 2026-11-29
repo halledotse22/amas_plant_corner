@@ -36,4 +36,4 @@ jobs:
         run: npm run validate
 
       - name: Lint JavaScript
-        run: npm run lints
+        run: npm run lint
