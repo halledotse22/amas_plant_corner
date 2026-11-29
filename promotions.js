@@ -21,20 +21,32 @@ const promotions = [
 
 const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;
 
+// True only for dates that exist.
+// Turns the text into a date and back; if it comes back different, the date doesn't exist.
+function isRealDate(value) {
+  if (!DATE_FORMAT.test(value)) {
+    return false;
+  }
+  const date = new Date(`${value}T00:00:00Z`);
+  return (
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  );
+}
+
 // Accra is on GMT all year, so today's date in UTC is today's date in Accra.
 function todayInAccra() {
   return new Date().toISOString().slice(0, 10);
 }
 
-// Returns the first promotion running today. Entries with missing words or
-// badly written dates are skipped, so a typo never shows a broken banner.
+// Returns the first promotion running today. Entries with missing words, badly
+// written dates or dates that don't exist are skipped, so a typo never shows a broken banner.
 function findCurrentPromotion(list, today) {
   return list.find(
     (promo) =>
       promo.title &&
       promo.text &&
-      DATE_FORMAT.test(promo.start) &&
-      DATE_FORMAT.test(promo.end) &&
+            isRealDate(promo.start) &&
+      isRealDate(promo.end) &&
       promo.start <= today &&
       today <= promo.end,
   );
