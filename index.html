@@ -77,7 +77,12 @@
                Choosing a section link changes the target, so the menu closes by itself.
                "Close menu" targets this link, so the menu closes and focus returns here.
                No aria-expanded: without JavaScript it cannot change to "true", and a fixed "false" would be wrong while the menu is open. -->
-          <a id="menu-toggle" class="menu-toggle" href="#site-menu" aria-controls="site-menu">
+          <a
+            id="menu-toggle"
+            class="menu-toggle"
+            href="#site-menu"
+            aria-controls="site-menu"
+          >
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Menu</span>
           </a>
