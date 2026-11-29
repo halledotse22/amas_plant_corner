@@ -47,7 +47,7 @@ function findCurrentPromotion(list, today) {
     (promo) =>
       promo.title &&
       promo.text &&
-            isRealDate(promo.start) &&
+      isRealDate(promo.start) &&
       isRealDate(promo.end) &&
       promo.start <= today &&
       today <= promo.end,
