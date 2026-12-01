@@ -5,6 +5,7 @@
 **Pair:** Johnson Saka\
 **Repository:** <https://github.com/halledotse22/amas_plant_corner>\
 **My setup pull request:** [#7, `feature/pre-commit-checks`](https://github.com/halledotse22/amas_plant_corner/pull/7)\
+**My feature pull request:** [#3, `feature/seasonal-promotions`](https://github.com/halledotse22/amas_plant_corner/pull/3)\
 **Pull request I reviewed:** [#2, `feature/plant-catalogue`](https://github.com/halledotse22/amas_plant_corner/pull/2)
 
 ---
