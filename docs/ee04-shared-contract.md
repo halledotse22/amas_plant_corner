@@ -1,0 +1,173 @@
+# EE-04 Shared Contract: Ama's Plant Corner
+
+**For:** Halle and Johnson
+**Status:** Draft, please review
+
+## Why this exists
+
+We are both building features 1 to 6 on our own branches and then merging. If we agree file names, IDs and function names before we start, the merge conflicts that are left will be about real choices (whose validation messages are clearer), not about two different names for the same thing. How each of us writes the code inside each file is still up to us.
+
+## The features
+
+1. Add the contact form back to the site, and make sure messages actually go somewhere.
+2. Make the accessibility (display) feature look and work better.
+3. What Ama sells: each card opens a page with only the items in that category.
+4. Format the care guide.
+5. Add JavaScript to the navigation.
+6. Remove the Call button at the top of the page.
+7. One additional improvement each (personal, must be different).
+
+## 1. Files
+
+```
+js/main.js              entry point: imports every module and calls its init function
+js/nav.js               feature 5: navigation
+js/form.js              feature 1: form UI (validation, sending, success and error states)
+js/send-message.js      feature 1: the ONLY file that talks to the form service
+js/display.js           feature 2: display options (dim/theme)
+js/shop.js              feature 3: reads ?category= and shows only that category
+js/data/products.js     feature 3: one list of everything Ama sells
+shop.html               feature 3: the category page (same header and footer as index.html)
+images/products/        feature 3: one photo per item, named <item-id>.jpg
+```
+
+Feature 7 files are personal. Name them after your feature, for example `js/faq.js` and `js/data/faq.js`.
+
+Both pages load the same script at the end of `<head>`:
+
+```html
+<script type="module" src="js/main.js"></script>
+```
+
+Module scripts are deferred, so the page is ready when they run.
+
+## 2. Module rules
+
+Each feature file exports one init function. `main.js` imports those functions and calls them. `main.js` holds no feature code itself.
+
+```js
+// js/nav.js
+export function initNav() {
+  const button = document.querySelector('[data-js="nav-toggle"]');
+  if (!button) return; // not on this page, so do nothing
+  button.addEventListener("click", () => {
+    /* open or close the menu */
+  });
+}
+```
+
+```js
+// js/main.js
+import { initNav } from "./nav.js";
+import { initContactForm } from "./form.js";
+import { initDisplayOptions } from "./display.js";
+import { initShop } from "./shop.js";
+
+document.documentElement.classList.add("js");
+
+initNav();
+initContactForm();
+initDisplayOptions();
+initShop();
+```
+
+- Agreed function names: `initNav()`, `initContactForm()`, `initDisplayOptions()`, `initShop()`.
+- Each init function returns early if its element is not on the page. That is what lets one `main.js` serve both pages: on `index.html`, `initShop()` finds no shop grid and stops; on `shop.html`, `initContactForm()` finds no form and stops.
+- Nothing runs when a file is imported. Only the init function does work.
+- `send-message.js` exports `async function sendMessage(formData)`. It resolves when the message has been delivered and throws when it has not. `form.js` never calls `fetch` itself, so changing the form service only changes one file.
+
+## 3. HTML hooks
+
+JavaScript finds elements by a `data-js` attribute, never by class.
+
+```html
+<button class="menu-toggle" data-js="nav-toggle" aria-expanded="false"></button>
+```
+
+- `class` is for CSS. It is safe to rename or restyle.
+- `data-js` is for JavaScript. Check the JavaScript before changing it.
+
+If one of us wrote `data-js="menu-btn"` and the other `data-js="nav-toggle"`, every one of those would conflict when we merge. Agreed names:
+
+`nav-toggle`, `nav-menu`, `contact-form`, `contact-status`, `theme-toggle`, `theme-status`, `shop-heading`, `shop-tabs`, `shop-grid`, `shop-status`
+
+`main.js` adds `class="js"` to `<html>`. CSS uses it to hide the no-JavaScript fallbacks only when JavaScript is running:
+
+```css
+.js .menu-close {
+  display: none;
+}
+```
+
+The fallbacks stay in the code for visitors whose JavaScript fails to load: the `:target` menu, the `:has(#dim-page:checked)` dim switch, and `<details>` for the care guide.
+
+## 4. Pages, section IDs and order
+
+**`index.html`**, in this order:
+
+1. Hero / Find us (`#find-us`)
+2. What Ama sells (`#what-we-sell`), where the cards link to `shop.html`
+3. Plant care tips (`#plant-care-tips`)
+4. Feature 7 slot (`#faq` for Johnson; Halle picks her own ID)
+5. About Ama and Ask Ama (`#ask-ama`), with the form inside as `#contact-form`
+6. Footer
+
+**`shop.html`**: the same header and footer. Navigation links on this page are written as `index.html#plant-care-tips` and so on, so they work from the second page.
+
+## 5. Shared names and patterns
+
+- **Theme storage:** `localStorage` key `apc-theme`, with values `"light"`, `"dark"` or `"system"`. It is applied as `data-theme="light"` or `data-theme="dark"` on `<html>`.
+- **Status messages:** an element with `role="status"`, updated by setting its `textContent`. Use this for form results, theme changes and shop messages.
+- **Rendering data:** `createElement` and `textContent`, never `innerHTML` with data.
+- **Button state:** `aria-pressed` on toggle buttons, `aria-expanded` on menu and disclosure buttons, `aria-current` for the current page or tab.
+
+## 6. Feature scope
+
+1. **Form:** name, email or phone, and message, each with a visible label. Validate before sending.
+   - While sending, disable the submit button and show "Sending...".
+   - On success, show a confirmation and reset the form.
+   - On failure, keep what the customer typed, show the error and offer WhatsApp as a backup.
+   - Always re-enable the button afterwards, so a second try works.
+2. **Display options:** replace the checkbox with a proper control and remember the choice across reloads. A small inline script in `<head>` applies the saved theme before the page paints, so there is no flash of the wrong colours.
+3. **What Ama sells category pages:**
+   - **Category names, fixed:** `houseplants`, `pots`, `soil`. These are used in the links and in the data.
+   - **Cards:** each card's `<h3>` becomes a link, for example `<a href="shop.html?category=pots">`. CSS stretches that link over the whole card, so the card is fully clickable but screen readers still hear one link.
+   - **Data** in `js/data/products.js`:
+     - `categories` holds a title and intro text for each category.
+     - `products` is a list of `{ id, category, name, price, description, image, alt }`.
+     - Prices are numbers in cedis, displayed as GH₵ with `Intl.NumberFormat("en-GH", { style: "currency", currency: "GHS" })`.
+   - **`initShop()`:**
+     - It reads the category from the address bar with `URLSearchParams`.
+     - For a known category, it sets the page heading and tab title, then lists only that category's items.
+     - With no category or a wrong one (for example `?category=xyz`), it shows all three categories. It never shows a blank page.
+     - If a category has no items, it shows "Nothing here right now, ask Ama" with a link to `index.html#ask-ama`.
+   - **Tabs on `shop.html`:** ordinary links (`?category=pots`), with `aria-current="page"` on the active one. The Back button works and links can be shared.
+   - **Without JavaScript:** a `<noscript>` message points back to the home page and the Call or WhatsApp options.
+   - **Photos:** one per item in `images/products/`, all the same shape, each under about 100 KB, with the alt text stored in the data.
+   - **CI:** add `shop.html` to the html-validate step, because CI currently checks only `index.html`.
+4. **Care guide formatting:** HTML and CSS only. Every guide gets the same structure: Light, Water, Watch out for. Keep `name="care-guide"` so only one opens at a time.
+5. **Navigation:** a menu button with `aria-expanded`. It closes on Escape, an outside click or a link click, and focus goes back to the button. The section currently on screen is highlighted with `aria-current`.
+6. **Remove the header Call button.** The Call button in Find us stays.
+
+## 7. Feature 7 (personal, must be different)
+
+- **Johnson:** searchable FAQ.
+- **Halle:** please pick something other than FAQ, for example "What plant is right for you?" or the pot customiser.
+
+## 8. Git conventions (from EE-03)
+
+- Branch from `develop` and open pull requests into `develop`. Branch names follow `type/short-description`, for example `feature/site-behaviour`.
+- Use Conventional Commits: `feat(nav): ...`, `fix(form): ...`, `refactor(header): ...`, `docs: ...`.
+- Before pushing, run `npm run lint`, the Prettier check and html-validate. CI must be green.
+- Merge order: the first pull request that is approved merges. The second author rebases onto `develop`, resolves conflicts, and explains the choices made in the pull request description.
+- Reviews: label each comment **Must fix before merge** or **Note for later**, and give the reason.
+
+## 9. Open decisions (please reply)
+
+1. **Form service:** Formspree, Web3Forms, or a prefilled WhatsApp message? Whichever we pick only changes `send-message.js`.
+2. **Display control:** a single Dim on/off button, or three options (Light / Dim / Match my phone)?
+3. **Prettier for JavaScript:** add `js/**/*.js` to the CI Prettier check? I suggest yes.
+4. **Your feature 7:** which one is yours?
+5. **`main` vs `develop`:** GitHub Pages may be deploying from `main`, which is behind `develop`. Should we merge `develop` into `main` before the demo?
+6. **Item list:** which items, prices and photos go in each category? `products.js` will be almost identical for both of us, so whoever has Ama's real stock list writes it and the other copies it. Two different lists in the same file would be a painful conflict.
+7. **Photo source:** Ama's own photos, free stock photos, or generated images? We should both use the same files and file names.
