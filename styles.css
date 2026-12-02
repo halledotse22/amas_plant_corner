@@ -281,6 +281,22 @@ img {
   text-decoration: none;
 }
 
+/* With JavaScript running (the .js class on <html>), the button takes over from the link */
+.menu-button {
+  display: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.js .menu-link {
+  display: none;
+}
+
+.js .menu-button {
+  display: inline-flex;
+}
+
 /* Three lines drawn with CSS: the middle bar and two shadows */
 .menu-icon {
   width: 20px;
@@ -307,8 +323,14 @@ img {
   box-shadow: 0 2px 8px rgba(58, 46, 37, 0.08);
 }
 
-.site-nav:target {
+.site-nav:target,
+.site-nav.is-open {
   display: block;
+}
+
+/* With JavaScript, only the button opens the menu, so a #site-menu left in the address cannot open it unannounced */
+.js .site-nav:target:not(.is-open) {
+  display: none;
 }
 
 .nav-list a,
@@ -599,12 +621,15 @@ main {
   }
 
   .menu-toggle,
-  .menu-close {
+  .menu-close,
+  .js .menu-button {
     display: none;
   }
 
   .site-nav,
-  .site-nav:target {
+  .site-nav:target,
+  .site-nav.is-open,
+  .js .site-nav:target:not(.is-open) {
     display: block;
     position: static;
     padding: 0;

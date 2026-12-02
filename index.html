@@ -62,8 +62,15 @@
 
         <div class="header-actions">
           <!-- On phones this list is a pop-up panel, opened by the menu icon below. On wider screens it shows in the bar. -->
-          <nav id="site-menu" class="site-nav" aria-label="Main navigation">
-            <a class="menu-close" href="#menu-toggle">Close menu</a>
+          <nav
+            id="site-menu"
+            class="site-nav"
+            aria-label="Main navigation"
+            data-js="nav-menu"
+          >
+            <a class="menu-close" href="#menu-toggle" data-js="nav-close"
+              >Close menu</a
+            >
             <ul class="nav-list">
               <li><a href="#what-we-sell">Shop</a></li>
               <li><a href="#plant-care-tips">Care tips</a></li>
@@ -77,13 +84,25 @@
                No aria-expanded: without JavaScript it cannot change to "true", and a fixed "false" would be wrong while the menu is open. -->
           <a
             id="menu-toggle"
-            class="menu-toggle"
+            class="menu-toggle menu-link"
             href="#site-menu"
             aria-controls="site-menu"
           >
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Menu</span>
           </a>
+
+          <!-- With JavaScript this button replaces the link above, so aria-expanded can report whether the menu is open -->
+          <button
+            type="button"
+            class="menu-toggle menu-button"
+            aria-controls="site-menu"
+            aria-expanded="false"
+            data-js="nav-toggle"
+          >
+            <span class="menu-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Menu</span>
+          </button>
         </div>
       </div>
     </header>
