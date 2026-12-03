@@ -74,6 +74,10 @@ This structure separates website content, styling, assets, lab work, and
 development tooling so team members can locate and maintain files more
 easily.
 
+The repository's top level on the `main` branch:
+
+![Repository file structure on the main branch](ee03/images/johnson/repo_structure.png)
+
 ### Conventions followed
 
 We followed the AmaliTech branch strategy by keeping `main` and
@@ -96,6 +100,12 @@ clear, including:
 Work was kept in task-specific branches and submitted through pull
 requests to `develop`. This supports independent work, review, and
 controlled integration.
+
+The repository's branch list shows the two permanent branches (`main`
+and `develop`) alongside short-lived, prefixed task branches, each linked
+to its pull request.
+
+![All branches in the repository, showing main, develop and prefixed task branches](ee03/images/johnson/branches.png)
 
 ### Configuration and why it matters
 
@@ -165,6 +175,16 @@ passed.
 The successful GitHub Actions check is evidence that dependency
 installation and the linting step completed successfully in CI.
 
+**Run #26 — failed:** the first run on `chore/eslint-ci` failed because
+`npm ci` could not find a committed `package-lock.json`.
+
+![Website CI run 26 failing on chore/eslint-ci](ee03/images/johnson/ci_run_failed.png)
+
+**Run #27 — passed:** after committing the lockfile, the `validate` job
+completed successfully.
+
+![Website CI run 27 passing on chore/eslint-ci](ee03/images/johnson/ci_run_passed.png)
+
 The catalogue feature and the ESLint CI improvement were kept in
 separate branches, allowing the team to review each change for its own
 purpose.
@@ -229,6 +249,19 @@ improvements for future robustness.
 This review helped me distinguish between an issue that must be
 corrected for the PR to function correctly and an optional improvement
 that depends on the intended requirements.
+
+### Review evidence
+
+**Finding 1 — date validation (`DATE_FORMAT`):** my non-blocking
+suggestion and Halle's response adding `isRealDate()`.
+
+![Review comment on DATE_FORMAT date validation in promotions.js](ee03/images/johnson/review_date_validation.png)
+
+**Finding 2 — `findCurrentPromotion()` and overlapping promotions:** my
+non-blocking question and Halle's clarification that the first matching
+promotion wins.
+
+![Review comment on findCurrentPromotion overlapping promotions in promotions.js](ee03/images/johnson/review_find_current_promotion.png)
 
 ------------------------------------------------------------------------
 
