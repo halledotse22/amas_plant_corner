@@ -74,7 +74,7 @@ initShop();
 - Agreed function names: `initNav()`, `initContactForm()`, `initDisplayOptions()`, `initShop()`.
 - Each init function returns early if its element is not on the page. That is what lets one `main.js` serve both pages: on `index.html`, `initShop()` finds no shop grid and stops; on `shop.html`, `initContactForm()` finds no form and stops.
 - Nothing runs when a file is imported. Only the init function does work.
-- `send-message.js` exports `async function sendMessage(formData)`. It resolves when the message has been delivered and throws when it has not. `form.js` never calls `fetch` itself, so changing the form service only changes one file.
+- `send-message.js` exports `async function sendMessage(formData)`. It resolves when the message has been delivered and throws when it has not. `form.js` never calls `fetch` itself, so changing the form service only changes one file. Until we choose a form service, `sendMessage()` is a placeholder that resolves without sending anything.
 
 ## 3. HTML hooks
 
@@ -164,7 +164,7 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
 
 ## 9. Open decisions (please reply)
 
-1. **Form service:** Formspree, Web3Forms, or a prefilled WhatsApp message? Whichever we pick only changes `send-message.js`.
+1. **Form service:** decided for now. After the input passes validation, the form tells the customer their message has been sent, so it feels like it went somewhere, as the brief asks.
 2. **Display control:** decided. A single Dim on/off button.
 3. **Prettier for JavaScript:** add `js/**/*.js` to the CI Prettier check? I suggest yes.
 4. **Your feature 7:** which one is yours?
