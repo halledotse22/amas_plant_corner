@@ -143,7 +143,7 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
      - If a category has no items, it shows "Nothing here right now, ask Ama" with a link to `index.html#ask-ama`.
    - **Tabs on `shop.html`:** ordinary links (`?category=pots`), with `aria-current="page"` on the active one. The Back button works and links can be shared.
    - **Without JavaScript:** a `<noscript>` message points back to the home page and the Call or WhatsApp options.
-   - **Photos:** one per item in `images/products/`, all the same shape, each under about 100 KB, with the alt text stored in the data.
+   - **Photos:** one per item in `images/products/`, all the same shape, each under about 100 KB, with the alt text stored in the data. The images are generated; Ama's own photos replace them if she sends any.
    - **CI:** add `shop.html` to the html-validate step, because CI currently checks only `index.html`.
 4. **Care guide formatting:** HTML and CSS only. Every guide gets the same structure: Light, Water, Watch out for. Keep `name="care-guide"` so only one opens at a time.
 5. **Navigation:** a menu button with `aria-expanded`. It closes on Escape, an outside click or a link click, and focus goes back to the button. The section currently on screen is highlighted with `aria-current`.
@@ -170,4 +170,4 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
 4. **Your feature 7:** which one is yours?
 5. **`main` vs `develop`:** GitHub Pages may be deploying from `main`, which is behind `develop`. Should we merge `develop` into `main` before the demo?
 6. **Item list:** which items, prices and photos go in each category? `products.js` will be almost identical for both of us, so whoever has Ama's real stock list writes it and the other copies it. Two different lists in the same file would be a painful conflict.
-7. **Photo source:** Ama's own photos, free stock photos, or generated images? We should both use the same files and file names.
+7. **Photo source:** decided. We generate the images, so they have the personality Ama has asked for since day one. If Ama sends her own photos, we use those instead. We both use the same files and file names.
