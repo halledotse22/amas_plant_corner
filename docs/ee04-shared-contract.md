@@ -166,7 +166,7 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
 
 1. **Form service:** decided for now. After the input passes validation, the form tells the customer their message has been sent, so it feels like it went somewhere, as the brief asks.
 2. **Display control:** decided. A single Dim on/off button.
-3. **Prettier for JavaScript:** add `js/**/*.js` to the CI Prettier check? I suggest yes.
+3. **Prettier for JavaScript:** decided, handled by #7. `prettier --check .` covers every `.js` file, the pre-commit hook formats JavaScript on commit, and CI runs the check. Nothing to add once #7 merges.
 4. **Your feature 7:** which one is yours?
 5. **`main` vs `develop`:** GitHub Pages may be deploying from `main`, which is behind `develop`. Decided: once our feature pull requests are merged into `develop`, we open a pull request from `develop` into `main` before the demo.
 6. **Item list:** which items, prices and photos go in each category? `products.js` will be almost identical for both of us, so whoever has Ama's real stock list writes it and the other copies it. Two different lists in the same file would be a painful conflict.
