@@ -157,7 +157,7 @@ During the cherry-pick, Git reported a conflict involving
 cherry-pick.
 
 The first CI run then failed because `npm ci` requires an existing
-`package-lock.json` or `npm-shrinkwrap.json`. I investigated the error,
+`package-lock.json` . I investigated the error,
 generated a lockfile with `npm install`, committed the lockfile, and
 pushed the fix.
 
