@@ -1,0 +1,7 @@
+# Store every text file with LF line endings, whatever system it was written on
+* text=auto eol=lf
+
+# Images are binary: never change their bytes
+*.png binary
+*.jpg binary
+*.jpeg binary

@@ -19,6 +19,26 @@ The page uses only HTML and CSS. The care guides and the phone menu open and clo
 - **Add social links if wanted.** The Facebook and Instagram links were removed because Ama's real pages are not known.
 - **Make form active:** The form on the site has been taken down because the responses on the form do not go anywhere. When that is worked on, the form feature will be added again. 
 
+## Working on the code
+
+You need [Node.js](https://nodejs.org/) (version 22). Then two commands:
+
+```
+npm install
+npm start
+```
+
+`npm install` installs the exact tool versions from `package-lock.json` and sets up the pre-commit hook. `npm start` serves the site at http://localhost:3000. Use it rather than opening `index.html` from the folder: scripts loaded as modules do not run from a file.
+
+| Command | What it does |
+| --- | --- |
+| `npm run check` | Runs every check CI runs: formatting, HTML validation and ESLint |
+| `npm run format` | Fixes formatting with Prettier |
+| `npm run lint` | Checks the JavaScript with ESLint |
+| `npm run validate` | Checks `index.html` with html-validate |
+
+Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks on every push and pull request.
+
 ## Documents
 
 | Document | What it covers |
@@ -52,4 +72,9 @@ lab2/               Lab 2: accessibility audit and fixes
   partner_audit.md  my accessibility audit of my partner's site
   testing_log.md    the checks behind that audit
 README.md           this file
+package.json        the tools and npm scripts; package-lock.json pins their exact versions
+.github/workflows/  CI: the checks that run on every push and pull request
+.husky/pre-commit   the checks that run before every commit
+.prettierrc, .prettierignore, .htmlvalidate.json, eslint.config.mjs   settings for each check
+.editorconfig, .gitattributes   indentation and line endings, the same on every machine
 ```
