@@ -165,6 +165,14 @@ This experience showed me that resolving a Git conflict is not only
 about completing the Git operation. I also need to verify that the
 resulting project can install its dependencies and run its checks.
 
+My README and `index.html` changes in PRs #5 and #6 also caused merge
+conflicts on Halle's `feature/seasonal-promotions` branch when she pulled
+`develop` into it. She resolved both by keeping both sides' work.
+
+![Merge conflict in README.md on feature/seasonal-promotions after pulling develop following PR #5](ee03/images/conflict_1.png)
+
+![Merge conflicts in README.md and index.html on feature/seasonal-promotions after pulling develop following PR #6](ee03/images/conflict_2.png)
+
 ### Automated quality check and evidence
 
 The GitHub Actions workflow installs dependencies using `npm ci` and
