@@ -14,7 +14,7 @@ We are both building features 1 to 6 on our own branches and then merging. If we
 3. What Ama sells: each card opens a page with only the items in that category.
 4. Format the care guide.
 5. Add JavaScript to the navigation.
-6. Remove the Call button at the top of the page.
+6. Remove the Call button in the Find us card (the header Call button stays).
 7. One additional improvement each (personal, must be different).
 
 ## 1. Files
@@ -147,7 +147,7 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
    - **CI:** add `shop.html` to the html-validate step, because CI currently checks only `index.html`.
 4. **Care guide formatting:** HTML and CSS only. Every guide gets the same structure: Light, Water, Watch out for. Keep `name="care-guide"` so only one opens at a time.
 5. **Navigation:** a menu button with `aria-expanded`. It closes on Escape, an outside click or a link click, and focus goes back to the button. The section currently on screen is highlighted with `aria-current`.
-6. **Remove the header Call button.** The Call button in Find us stays.
+6. **Remove the Call button in the Find us card**, next to Get directions. The header Call button stays: it is always reachable, so a second Call button further down only repeats it.
 
 ## 7. Feature 7 (personal, must be different)
 
