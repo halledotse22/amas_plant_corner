@@ -11,3 +11,7 @@ Thumbs.db
 
 # Vite build output: recreated by npm run build
 dist/
+
+
+# Vite build output: recreated by npm run build
+dist/
