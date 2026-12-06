@@ -37,3 +37,6 @@ jobs:
 
       - name: Lint JavaScript
         run: npm run lint
+
+      - name: Build the site with Vite
+        run: npm run build
