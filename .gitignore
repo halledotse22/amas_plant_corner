@@ -8,3 +8,6 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Vite build output: recreated by npm run build
+dist/
