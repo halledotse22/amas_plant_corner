@@ -460,6 +460,7 @@ main {
 
 /* On a phone: small photo beside the text, so three cards stay short */
 .product-card {
+  position: relative; /* the card link below stretches over the whole card */
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
   align-items: center;
@@ -489,9 +490,147 @@ main {
   overflow-wrap: anywhere;
 }
 
+/* The heading link covers the whole card, so the card is one tap target but
+   screen readers still hear a single link */
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-panel);
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card-link:focus-visible::after {
+  outline: 3px solid var(--moss);
+  outline-offset: 2px;
+}
+
+.product-card:hover {
+  border-color: var(--field);
+}
+
+.product-card:hover .card-link {
+  text-decoration: underline;
+}
+
 .price {
   color: var(--terracotta);
   font-weight: 600;
+}
+
+/* ---------- Shop page (shop.html) ---------- */
+.shop-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 48px;
+  font-weight: 600;
+}
+
+.back-link::before {
+  content: "\2190"; /* left arrow */
+  margin-right: var(--space-2);
+}
+
+.shop-tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.shop-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--cream);
+  border: 1px solid var(--field);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shop-tabs a:hover {
+  background-color: var(--sage);
+}
+
+.shop-tabs a[aria-current="page"] {
+  background-color: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+
+.shop-status:empty {
+  display: none;
+}
+
+.shop-grid,
+.shop-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.shop-grid {
+  gap: var(--space-7);
+}
+
+.shop-intro {
+  color: var(--bark);
+}
+
+.shop-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-4);
+}
+
+.shop-item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+.shop-item-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--sage);
+}
+
+.shop-item-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+/* Items are h2 on a category page and h3 under each category on "Everything"; both look the same */
+.shop-item :is(h2, h3) {
+  font-size: var(--step-1);
+}
+
+.shop-item-body .btn {
+  align-self: flex-start;
+  margin-top: auto; /* lines the buttons up along the bottom of each row */
 }
 
 /* ---------- 4. Plant care tips ---------- */
