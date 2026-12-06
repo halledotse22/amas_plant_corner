@@ -26,9 +26,9 @@
   },
   "homepage": "https://github.com/halledotse22/amas_plant_corner#readme",
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
     "html-validate": "11.23.0",
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
