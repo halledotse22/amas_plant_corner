@@ -1,11 +1,17 @@
 {
   "name": "amas_plant_corner",
   "version": "1.0.0",
-  "description": "**Live site:** [https://halledotse22.github.io/amas_plant_corner/](https://halledotse22.github.io/amas_plant_corner/)",
-  "main": "eslint.config.js",
+  "description": "A phone-first website for Ama's Plant Corner, a plant shop in Accra",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "eslint ."
+    "start": "vite",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "html-validate index.html",
+    "check": "npm run format:check && npm run validate && npm run lint",
+    "prepare": "husky",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "repository": {
     "type": "git",
@@ -20,8 +26,16 @@
   },
   "homepage": "https://github.com/halledotse22/amas_plant_corner#readme",
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0"
+    "@eslint/js": "10.0.1",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "html-validate": "11.23.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
+    "prettier": "3.10.1",
+    "vite": "8.4.1"
+  },
+  "engines": {
+    "node": "^22.22.1 || >=24.8.0"
   }
 }
