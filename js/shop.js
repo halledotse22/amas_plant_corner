@@ -39,7 +39,7 @@ function createProductCard(product, headingLevel) {
   photo.src = product.image;
   photo.alt = product.alt;
   photo.width = 800;
-  photo.height = 600;
+  photo.height = 800;
   photo.loading = "lazy";
 
   const message = `Hello Ama, I'm interested in the ${product.name}.`;
