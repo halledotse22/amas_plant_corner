@@ -93,14 +93,14 @@ export const products = [
     alt: "A small plain terracotta pot standing on a matching saucer",
   },
   {
-    id: "terracotta-pot-medium",
+    id: "moss-green-pot-medium",
     category: "pots",
-    name: "Medium terracotta pot (18 cm)",
+    name: "Medium moss green pot (18 cm)",
     price: 30,
     description:
-      "The same clay pot, sized for a snake plant or a peace lily. Comes with a saucer.",
-    image: "images/products/terracotta-pot-medium.jpg",
-    alt: "A medium terracotta pot standing on a matching saucer",
+      "A clay pot with a soft moss green finish, sized for a snake plant or a peace lily. Comes with a saucer.",
+    image: "images/products/moss-green-pot-medium.jpg",
+    alt: "A medium moss green clay pot standing on a matching saucer",
   },
   {
     id: "ceramic-pot-cream",
