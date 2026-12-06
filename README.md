@@ -21,7 +21,7 @@ The page uses only HTML and CSS. The care guides and the phone menu open and clo
 
 ## Working on the code
 
-You need [Node.js](https://nodejs.org/) (version 22.12 or later). Then two commands:
+You need [Node.js](https://nodejs.org/) (version 22.22.1 or later, or 24.8 or later). Then two commands:
 
 ```
 npm install
