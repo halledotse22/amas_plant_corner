@@ -1,7 +1,7 @@
 {
   "name": "amas_plant_corner",
   "version": "1.0.0",
-  "A phone-first website for Ama's Plant Corner, a plant shop in Accra": "**Live site:** [https://halledotse22.github.io/amas_plant_corner/](https://halledotse22.github.io/amas_plant_corner/)",
+  "description": "A phone-first website for Ama's Plant Corner, a plant shop in Accra",
   "scripts": {
     "start": "vite",
     "lint": "eslint .",
