@@ -21,23 +21,25 @@ The page uses only HTML and CSS. The care guides and the phone menu open and clo
 
 ## Working on the code
 
-You need [Node.js](https://nodejs.org/) (version 22). Then two commands:
+You need [Node.js](https://nodejs.org/) (version 22.12 or later). Then two commands:
 
 ```
 npm install
 npm start
 ```
 
-`npm install` installs the exact tool versions from `package-lock.json` and sets up the pre-commit hook. `npm start` serves the site at http://localhost:3000. Use it rather than opening `index.html` from the folder: scripts loaded as modules do not run from a file.
+`npm install` installs the exact tool versions from `package-lock.json` and sets up the pre-commit hook. `npm start` starts Vite's development server at http://localhost:5173 and reloads the page whenever you save a file. Use it rather than opening `index.html` from the folder: scripts loaded as modules do not run from a file.
 
 | Command | What it does |
 | --- | --- |
-| `npm run check` | Runs every check CI runs: formatting, HTML validation and ESLint |
+| `npm run check` | Runs the checks: formatting, HTML validation and ESLint |
+| `npm run build` | Builds the finished site into `dist/` with Vite, as CI does |
+| `npm run preview` | Serves the built `dist/` folder, to check it before release |
 | `npm run format` | Fixes formatting with Prettier |
 | `npm run lint` | Checks the JavaScript with ESLint |
 | `npm run validate` | Checks `index.html` with html-validate |
 
-Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks on every push and pull request.
+Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks on every push and pull request, then builds the site with `npm run build`.
 
 ## Documents
 
@@ -71,10 +73,14 @@ lab2/               Lab 2: accessibility audit and fixes
   write-up.md       what changed after my partner's audit, and why
   partner_audit.md  my accessibility audit of my partner's site
   testing_log.md    the checks behind that audit
+docs/               write-ups for later labs, with their screenshots
 README.md           this file
 package.json        the tools and npm scripts; package-lock.json pins their exact versions
-.github/workflows/  CI: the checks that run on every push and pull request
+.github/workflows/  CI: the checks and the Vite build that run on every push and pull request
 .husky/pre-commit   the checks that run before every commit
+.lintstagedrc.json  which check the hook runs on which kind of file
 .prettierrc, .prettierignore, .htmlvalidate.json, eslint.config.mjs   settings for each check
 .editorconfig, .gitattributes   indentation and line endings, the same on every machine
 ```
+
+Not in the repository: `node_modules/` (recreated by `npm install`) and `dist/` (recreated by `npm run build`).
