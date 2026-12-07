@@ -55,14 +55,17 @@ export function initNav() {
     }
   });
 
-  // A click or tap anywhere outside the menu closes it.
+  // A click or tap anywhere outside the menu closes it. If they clicked
+  // something that takes focus (a link, a form box), leave focus there.
+  // Otherwise the browser has dropped focus to the page, so send it back
+  // to the Menu button.
   document.addEventListener("click", (event) => {
     if (
       isOpen() &&
       !menu.contains(event.target) &&
       !toggle.contains(event.target)
     ) {
-      shut(false);
+      shut(document.activeElement === document.body);
     }
   });
 
@@ -83,20 +86,37 @@ function highlightCurrentSection(links) {
   }
 
   const linkFor = new Map(links.map((link) => [link.hash.slice(1), link]));
+  const lastLink = links.at(-1);
+  let crossing = null; // the link of the section crossing the middle band
+
+  function markCurrent() {
+    // The last section (Ask Ama) can be too short to reach the middle of a
+    // tall screen, so once the page is scrolled to the bottom it counts.
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2;
+    const current = atBottom ? lastLink : crossing;
+
+    for (const link of links) {
+      if (link === current) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  }
 
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         const link = linkFor.get(entry.target.id);
         if (entry.isIntersecting) {
-          for (const other of links) {
-            other.removeAttribute("aria-current");
-          }
-          link.setAttribute("aria-current", "true");
-        } else {
-          link.removeAttribute("aria-current");
+          crossing = link;
+        } else if (crossing === link) {
+          crossing = null;
         }
       }
+      markCurrent();
     },
     // Only a thin band across the middle of the screen counts.
     { rootMargin: "-45% 0px -50% 0px" },
@@ -108,4 +128,22 @@ function highlightCurrentSection(links) {
       observer.observe(section);
     }
   }
+
+  // Reaching the bottom doesn't always move a section across the band, so
+  // check on scroll too, at most once per frame.
+  let queued = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (queued) {
+        return;
+      }
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        markCurrent();
+      });
+    },
+    { passive: true },
+  );
 }
