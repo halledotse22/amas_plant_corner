@@ -91,11 +91,13 @@ JavaScript finds elements by a `data-js` attribute, never by class.
 
 If one of us wrote `data-js="menu-btn"` and the other `data-js="nav-toggle"`, every one of those would conflict when we merge. Agreed names:
 
-`nav-toggle`, `nav-menu`, `contact-form`, `contact-message`, `contact-status`, `theme-toggle`, `theme-status`, `shop-heading`, `shop-tabs`, `shop-grid`, `shop-status`, `ask-about`, `contact-whatsapp`
+`nav-toggle`, `nav-menu`, `contact-form`, `contact-message`, `contact-status`, `theme-toggle`, `theme-status`, `shop-heading`, `shop-tabs`, `shop-grid`, `shop-status`, `ask-about`, `contact-whatsapp`, `nav-close`
 
 `contact-message` goes on the form's message box. Both of our forms need it, so Halle's "Ask about this" button (feature 7) works whichever form we keep.
 
 `contact-whatsapp` goes on the "Chat with Ama on WhatsApp" button in Ask Ama. A form can use it to point that button at the customer's question when sending fails (section 6, feature 1). A form that adds its own WhatsApp link doesn't need it.
+
+`nav-close` goes on a "Close menu" button inside the phone menu. With JavaScript, it replaces the no-JavaScript Close menu link. A menu that uses the `nav-toggle` button to close as well doesn't need it.
 
 `ask-about` goes on the "Ask about this" button of every shop item, with the item's name in `data-product`:
 
