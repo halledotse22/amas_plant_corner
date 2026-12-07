@@ -31,7 +31,7 @@ shop.html               feature 3: the category page (same header and footer as 
 images/products/        feature 3: one photo per item, named <item-id>.jpg
 ```
 
-Feature 7 files are personal. Name them after your feature, for example `js/faq.js` and `js/data/faq.js`.
+Feature 7 files are personal and named after the feature (see section 7). Johnson's FAQ is HTML and CSS only, so it adds no files. Halle's "Ask about this" button adds `js/ask-about.js`.
 
 Both pages load the same script at the end of `<head>`:
 
@@ -71,7 +71,7 @@ initDisplayOptions();
 initShop();
 ```
 
-- Agreed function names: `initNav()`, `initContactForm()`, `initDisplayOptions()`, `initShop()`.
+- Agreed function names: `initNav()`, `initContactForm()`, `initDisplayOptions()`, `initShop()`. Halle's feature 7 adds `initAskAbout()`.
 - Each init function returns early if its element is not on the page. That is what lets one `main.js` serve both pages: on `index.html`, `initShop()` finds no shop grid and stops; on `shop.html`, `initContactForm()` finds no form and stops.
 - Nothing runs when a file is imported. Only the init function does work.
 - `send-message.js` exports `async function sendMessage(formData)`. It resolves when the message has been delivered and throws when it has not. `form.js` never calls `fetch` itself, so changing the form service only changes one file. Until we choose a form service, `sendMessage()` is a placeholder that resolves without sending anything.
@@ -89,7 +89,9 @@ JavaScript finds elements by a `data-js` attribute, never by class.
 
 If one of us wrote `data-js="menu-btn"` and the other `data-js="nav-toggle"`, every one of those would conflict when we merge. Agreed names:
 
-`nav-toggle`, `nav-menu`, `contact-form`, `contact-status`, `theme-toggle`, `theme-status`, `shop-heading`, `shop-tabs`, `shop-grid`, `shop-status`
+`nav-toggle`, `nav-menu`, `contact-form`, `contact-message`, `contact-status`, `theme-toggle`, `theme-status`, `shop-heading`, `shop-tabs`, `shop-grid`, `shop-status`
+
+`contact-message` goes on the form's message box. Both of our forms need it, so Halle's "Ask about this" button (feature 7) works whichever form we keep.
 
 `main.js` adds `class="js"` to `<html>`. CSS uses it to hide the no-JavaScript fallbacks only when JavaScript is running:
 
@@ -108,7 +110,7 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
 1. Hero / Find us (`#find-us`)
 2. What Ama sells (`#what-we-sell`), where the cards link to `shop.html`
 3. Plant care tips (`#plant-care-tips`)
-4. Feature 7 slot (`#faq` for Johnson; Halle picks her own ID)
+4. Questions people ask Ama (`#faq`), Johnson's feature 7. Halle's feature 7 lives on the shop items and the form, so it needs no section of its own.
 5. About Ama and Ask Ama (`#ask-ama`), with the form inside as `#contact-form`
 6. Footer
 
@@ -151,8 +153,13 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
 
 ## 7. Feature 7 (personal, must be different)
 
-- **Johnson:** searchable FAQ.
-- **Halle:** please pick something other than FAQ, for example "What plant is right for you?" or the pot customiser.
+- **Johnson: an FAQ, "Questions people ask Ama" (`#faq`).**
+  - **What:** six questions in `<details>`, covering delivery, payment, ordering without coming in, returns, beginner plants and pet safety. HTML and CSS only, with a "Questions" link in the menu.
+  - **Why:** the site says where and when, but nothing about delivery, payment or returns, so customers message Ama and wait, often after hours.
+- **Halle: an "Ask about this" button.**
+  - **What:** each item in the shop gets an "Ask about this" button. It opens the Ask Ama form with the message already started, for example "Hi Ama, I'd like to ask about the Medium moss green pot (18 cm).", and moves focus to the message box so the customer can add their question.
+  - **Why:** customers often want to check stock, size or care before buying, and this saves them typing out what they are asking about.
+  - **Files:** `js/ask-about.js` with `initAskAbout()`, using the shared `contact-message` hook (section 3).
 
 ## 8. Git conventions (from EE-03)
 
@@ -167,7 +174,7 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
 1. **Form service:** decided for now. After the input passes validation, the form tells the customer their message has been sent, so it feels like it went somewhere, as the brief asks.
 2. **Display control:** decided. A single Dim on/off button.
 3. **Prettier for JavaScript:** decided, handled by #7. `prettier --check .` covers every `.js` file, the pre-commit hook formats JavaScript on commit, and CI runs the check. Nothing to add once #7 merges.
-4. **Your feature 7:** which one is yours?
+4. **Your feature 7:** decided. Johnson: an FAQ. Halle: an "Ask about this" button. See section 7.
 5. **`main` vs `develop`:** GitHub Pages may be deploying from `main`, which is behind `develop`. Decided: once our feature pull requests are merged into `develop`, we open a pull request from `develop` into `main` before the demo.
 6. **Item list:** which items, prices and photos go in each category? `products.js` will be almost identical for both of us, so whoever has Ama's real stock list writes it and the other copies it. Two different lists in the same file would be a painful conflict.
 7. **Photo source:** decided. We generate the images, so they have the personality Ama has asked for since day one. If Ama sends her own photos, we use those instead. We both use the same files and file names.
