@@ -4,4 +4,12 @@ import { initDisplayOptions } from "./display.js";
 
 document.documentElement.classList.add("js");
 
-initDisplayOptions();
+// The js class has already hidden the no-JavaScript fallbacks, so one
+// feature's error must not stop the others from starting.
+for (const init of [initDisplayOptions]) {
+  try {
+    init();
+  } catch (error) {
+    console.error(error);
+  }
+}
