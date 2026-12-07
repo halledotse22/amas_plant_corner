@@ -15,6 +15,8 @@
 const whatsappNumber = "https://wa.me/233244000000";
 
 export function initAskAbout() {
+  // Lets CSS show the "Ask about this" buttons, now that clicks are handled.
+  document.documentElement.classList.add("ask-about-ready");
   // One listener for the whole page, not one per button. Shop items are
   // built and rebuilt by JavaScript, and this still catches their clicks
   // (event delegation).
