@@ -118,6 +118,19 @@ function buildItem(product) {
   price.className = "price";
   price.textContent = priceFormat.format(product.price);
 
-  item.append(photo, name, description, price);
+  // Feature 7: "Ask about this". Clicks are handled in js/ask-about.js.
+  // The hidden part names the item, so screen readers don't hear five
+  // identical "Ask about this" buttons.
+  const ask = document.createElement("button");
+  ask.type = "button";
+  ask.className = "btn btn-outline shop-ask";
+  ask.dataset.js = "ask-about";
+  ask.dataset.product = product.name;
+  const which = document.createElement("span");
+  which.className = "visually-hidden";
+  which.textContent = `: ${product.name}`;
+  ask.append("Ask about this", which);
+
+  item.append(photo, name, description, price, ask);
   return item;
 }
