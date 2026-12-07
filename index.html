@@ -36,6 +36,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/main.js"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -79,8 +80,17 @@
 
         <div class="header-actions">
           <!-- On phones this list is a pop-up panel, opened by the menu icon below. On wider screens it shows in the bar. -->
-          <nav id="site-menu" class="site-nav" aria-label="Main navigation">
+          <nav
+            id="site-menu"
+            class="site-nav"
+            aria-label="Main navigation"
+            data-js="nav-menu"
+          >
             <a class="menu-close" href="#menu-toggle">Close menu</a>
+            <!-- Feature 5: with JavaScript, a real button replaces the link above (js/nav.js) -->
+            <button type="button" class="menu-close" data-js="nav-close" hidden>
+              Close menu
+            </button>
             <ul class="nav-list">
               <li><a href="#what-we-sell">Shop</a></li>
               <li><a href="#plant-care-tips">Care tips</a></li>
@@ -104,6 +114,18 @@
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Menu</span>
           </a>
+          <!-- Feature 5: with JavaScript, this button replaces the link above. It can say open or closed (aria-expanded). -->
+          <button
+            type="button"
+            class="menu-toggle"
+            data-js="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-menu"
+            hidden
+          >
+            <span class="menu-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Menu</span>
+          </button>
         </div>
       </div>
     </header>

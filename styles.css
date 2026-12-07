@@ -351,7 +351,45 @@ img {
   margin-bottom: var(--space-1);
   color: var(--bark);
 }
+/* Feature 5 (js/nav.js): with JavaScript, buttons replace the two menu links.
+   The button can say whether the menu is open (aria-expanded); a link can't. */
+.js a.menu-toggle,
+.js a.menu-close {
+  display: none;
+}
 
+/* .menu-toggle and .menu-close set display, which would override hidden */
+.menu-toggle[hidden],
+.menu-close[hidden] {
+  display: none;
+}
+
+button.menu-toggle {
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.menu-close {
+  width: 100%;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Open with JavaScript: the same panel the :target version shows */
+.site-nav.is-open {
+  display: block;
+}
+
+/* The section on screen now (aria-current, set by js/nav.js) */
+.nav-list a[aria-current="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
 /* ---------- Page rhythm ---------- */
 main {
   display: flex;
