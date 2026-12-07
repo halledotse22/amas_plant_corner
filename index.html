@@ -35,7 +35,18 @@
       href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Nunito+Sans:wght@400;600&display=swap"
       rel="stylesheet"
     />
+    <!-- Applies the saved Dim choice before the page is drawn, so it never flashes light first.
+         With nothing saved (or storage blocked), the page starts light. js/display.js does the rest. -->
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("apc-theme") === "dark" ? "dark" : "light";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
     <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/main.js"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -58,14 +69,26 @@
     <!-- Loaded straight after the banner, so it appears before the rest of the page is drawn and nothing jumps down -->
     <script src="promotions.js"></script>
 
-    <!-- Lab 2 additional improvement. "Dim this page": a tick box that switches the page to dark colours.
-         Screen readers announce its checked state; there is no aria-live message, because that would need JavaScript. -->
+    <!-- "Dim this page" switches the page to dark colours.
+         With JavaScript (js/display.js): one on/off button that remembers the choice, and a status message.
+         Without JavaScript: the Lab 2 tick box, which works with CSS :has() but is not remembered. -->
     <aside class="dim-switch" aria-label="Display options">
       <div class="container">
         <label class="dim-label">
           <input type="checkbox" id="dim-page" aria-describedby="dim-hint" />
           Dim this page
         </label>
+        <button
+          class="dim-button"
+          type="button"
+          aria-pressed="false"
+          aria-describedby="dim-hint"
+          data-js="theme-toggle"
+        >
+          <span class="dim-track" aria-hidden="true"></span>
+          Dim this page
+        </button>
+        <p class="visually-hidden" role="status" data-js="theme-status"></p>
         <p id="dim-hint" class="hint">
           Softer colours, easier on sensitive eyes.
         </p>
