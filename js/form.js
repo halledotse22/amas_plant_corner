@@ -27,6 +27,8 @@ export function initContactForm() {
   const status = form.querySelector('[data-js="contact-status"]');
   const submit = form.querySelector('button[type="submit"]');
   const submitText = submit.textContent;
+  const whatsapp = document.querySelector('[data-js="contact-whatsapp"]');
+  const whatsappHref = whatsapp?.href;
   let sending = false;
 
   form.hidden = false;
@@ -55,14 +57,15 @@ export function initContactForm() {
     if (wrong.length > 0) {
       status.textContent =
         wrong.length === 1
-          ? "Please answer the question above."
-          : "Please answer the questions above.";
+          ? "Please check the box above."
+          : "Please check the boxes above.";
       wrong[0].focus();
       return;
     }
 
     const data = new FormData(form);
     const name = data.get("name").trim();
+    const question = data.get("message").trim();
 
     // aria-disabled instead of disabled: a disabled button drops keyboard
     // focus to the top of the page. The sending flag above blocks repeats.
@@ -75,14 +78,23 @@ export function initContactForm() {
       await sendMessage(data);
       status.textContent = `Thank you, ${name}. Ama will reply soon.`;
       form.reset();
+      if (whatsapp) {
+        whatsapp.href = whatsappHref; // back to its usual message
+      }
       for (const field of fields) {
         field.removeAttribute("aria-invalid");
       }
     } catch (error) {
       console.error(error);
-      // Keep what they typed, and point them to WhatsApp as a backup.
+      // Keep what they typed, and make the WhatsApp button above a real
+      // backup: it now opens WhatsApp with their question already in it.
+      if (whatsapp) {
+        const chat = whatsappHref.split("?")[0]; // the link without its usual text
+        const text = encodeURIComponent(`Hi Ama, this is ${name}. ${question}`);
+        whatsapp.href = `${chat}?text=${text}`;
+      }
       status.textContent =
-        "Sorry, your question didn't send. Your answers are still here, so you can try again, or use the Chat with Ama on WhatsApp button above.";
+        "Sorry, your question didn't send. Your answers are still here, so you can try again, or tap Chat with Ama on WhatsApp above: your question will already be typed in.";
     } finally {
       // Always ready for another try.
       sending = false;
