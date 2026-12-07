@@ -68,7 +68,7 @@ Before each commit, the hook stops leftover conflict markers, fixes formatting a
 index.html          the page
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
 promotions.js       the list of seasonal promotions and the script that shows the current one
-images/             five photos, each 900 × 491 pixel files; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
+images/             five photos, each 900 × 491 pixels and compressed to 45 to 82 KB; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
 evidence/           screenshots and Lighthouse report for my audit of my partner's site
 lab1/               Lab 1: building the page
   Ama's Plant Corner Sketch.png   the sketch
