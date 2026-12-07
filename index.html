@@ -89,7 +89,12 @@
           </nav>
 
           <!-- 0244 000 000 is the placeholder number from the brief. Replace it with Ama's real number before launch. -->
-          <a class="btn btn-moss" href="tel:+233244000000">Call</a>
+          <a
+            class="btn btn-moss"
+            href="tel:+233244000000"
+            aria-label="Call 0244 000 000"
+            >Call</a
+          >
 
           <!-- Phone menu without JavaScript: this link opens the menu by targeting #site-menu.
                Choosing a section link changes the target, so the menu closes by itself.
@@ -143,6 +148,7 @@
           </section>
         </div>
 
+        <!-- Not lazy-loaded: it is in the first screen on laptops, so it should load straight away -->
         <img
           class="shop-photo"
           src="images/shop.jpg"
@@ -226,6 +232,8 @@
           <p>Tap a topic to read Ama's care guide for that type of plant.</p>
         </div>
 
+        <!-- name="care-guide" keeps one guide open at a time. Browsers without it
+             (before 2024) let several open at once, and every guide still works. -->
         <div class="care-list">
           <details class="care-item" name="care-guide">
             <summary class="care-summary">
