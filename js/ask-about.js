@@ -1,0 +1,91 @@
+// Feature 7: "Ask about this".
+//
+// Every item in the shop has an "Ask about this" button. Whichever shop we
+// keep, the button is <button data-js="ask-about" data-product="Item name">
+// (shared contract, section 3), so this file doesn't depend on how the shop
+// is built.
+//
+// Clicking it starts the customer's question in the Ask Ama form, naming the
+// item, and puts the cursor at the end so they can carry on typing:
+// - form on this page: fill it in straight away
+// - form on the home page (shop on its own page): go there with ?ask=<item>,
+//   and fill it in on arrival
+// - form there but its JavaScript failed: open WhatsApp with the same words
+
+const whatsappNumber = "https://wa.me/233244000000";
+
+export function initAskAbout() {
+  // One listener for the whole page, not one per button. Shop items are
+  // built and rebuilt by JavaScript, and this still catches their clicks
+  // (event delegation).
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest('[data-js="ask-about"]');
+    if (button && button.dataset.product) {
+      askAbout(button.dataset.product);
+    }
+  });
+
+  // Arriving from the shop page with ?ask=<item>. Wait until every feature
+  // has started, so the form is showing before we fill it in.
+  const asked = new URLSearchParams(window.location.search).get("ask");
+  if (asked) {
+    setTimeout(() => startQuestion(asked));
+    // Take ?ask= out of the address, so a reload doesn't add it again.
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.hash,
+    );
+  }
+}
+
+function askAbout(productName) {
+  if (startQuestion(productName)) {
+    return;
+  }
+
+  if (!document.querySelector('[data-js="contact-form"]')) {
+    // The form is on the home page: go there and fill it in on arrival.
+    const item = encodeURIComponent(productName);
+    window.location.href = `index.html?ask=${item}#ask-ama`;
+    return;
+  }
+
+  // The form is here but couldn't start: use WhatsApp instead.
+  const text = encodeURIComponent(opening(productName).trim());
+  window.open(`${whatsappNumber}?text=${text}`, "_blank", "noopener");
+}
+
+// Fills in the form's question box. Returns false if there's no form to use.
+function startQuestion(productName) {
+  const form = document.querySelector('[data-js="contact-form"]');
+  const message = document.querySelector('[data-js="contact-message"]');
+  if (!form || form.hidden || !message) {
+    return false;
+  }
+
+  const item = productName.toLowerCase();
+
+  // Never wipe what the customer has already typed: add to it instead,
+  // unless this item is already mentioned.
+  if (message.value.trim() === "") {
+    message.value = opening(productName);
+  } else if (!message.value.includes(`the ${item}`)) {
+    message.value = `${message.value.trimEnd()}\nAlso, about the ${item}: `;
+  }
+
+  // Let the form re-check the box, so an old "Please type your question"
+  // error disappears now that there's text in it.
+  message.dispatchEvent(new Event("input", { bubbles: true }));
+
+  // Bring the question box to the top of the screen (scroll-margin-top in
+  // styles.css keeps its label below the top bar), then put the cursor in it.
+  message.scrollIntoView({ block: "start" });
+  message.focus({ preventScroll: true });
+  message.setSelectionRange(message.value.length, message.value.length);
+  return true;
+}
+
+function opening(productName) {
+  return `Hi Ama, I have a question about the ${productName.toLowerCase()}. `;
+}
