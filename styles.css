@@ -632,6 +632,16 @@ main {
   align-self: flex-start;
   margin-top: auto; /* lines the buttons up along the bottom of each row */
 }
+
+/* Shown only once js/ask-about.js is running, so it never does nothing */
+.shop-item-body .shop-ask {
+  display: none;
+}
+
+.ask-about-ready .shop-item-body .shop-ask {
+  display: inline-flex;
+}
+
 /* ---------- 4. Plant care tips ---------- */
 .care-list {
   display: flex;

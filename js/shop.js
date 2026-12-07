@@ -42,7 +42,11 @@ function createProductCard(product, headingLevel) {
 
   // Halle's feature 7 (js/ask-about.js) handles the click on every
   // data-js="ask-about" button, so the shop only has to render it.
-  const ask = createElement("button", "btn btn-outline", "Ask about this");
+  const ask = createElement(
+    "button",
+    "btn btn-outline shop-ask",
+    "Ask about this",
+  );
   ask.type = "button";
   ask.dataset.js = "ask-about";
   ask.dataset.product = product.name;
