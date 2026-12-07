@@ -132,7 +132,7 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
 
 ## 5. Shared names and patterns
 
-- **Theme storage:** `localStorage` key `apc-theme`, with values `"light"` or `"dark"`. With nothing saved, the page starts light. It is applied as `data-theme="light"` or `data-theme="dark"` on `<html>`.
+- **Theme storage:** `localStorage` key `apc-theme`, with values `"light"` or `"dark"`. With nothing saved, the page follows the phone's light or dark setting, and `data-theme` is not set. A saved choice is applied as `data-theme="light"` or `data-theme="dark"` on `<html>`.
 - **Status messages:** an element with `role="status"`, updated by setting its `textContent`. Use this for form results, theme changes and shop messages.
 - **Rendering data:** `createElement` and `textContent`, never `innerHTML` with data.
 - **Button state:** `aria-pressed` on toggle buttons, `aria-expanded` on menu and disclosure buttons, `aria-current` for the current page or tab.
@@ -144,7 +144,7 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
    - On success, show a confirmation and reset the form.
    - On failure, keep what the customer typed, show the error and offer WhatsApp as a backup, with their question already typed in.
    - Always remove `aria-disabled` afterwards, so a second try works.
-2. **Display options:** replace the checkbox with a single Dim on/off button (`aria-pressed`) and remember the choice across reloads. A small inline script in `<head>` applies the saved theme before the page paints, so there is no flash of the wrong colours.
+2. **Display options:** replace the checkbox with a single Dim on/off button (`aria-pressed`) and remember the choice across reloads. With nothing saved, it follows the phone's light or dark setting. A small inline script in `<head>` applies the saved theme before the page paints, so there is no flash of the wrong colours.
 3. **What Ama sells category pages:**
    - **Category names, fixed:** `houseplants`, `pots`, `soil`. These are used in the links and in the data.
    - **Cards:** each card's `<h3>` becomes a link, for example `<a href="shop.html?category=pots">`. CSS stretches that link over the whole card, so the card is fully clickable but screen readers still hear one link.
