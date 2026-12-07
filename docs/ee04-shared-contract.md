@@ -1,7 +1,7 @@
 # EE-04 Shared Contract: Ama's Plant Corner
 
 **For:** Halle and Johnson
-**Status:** Draft, please review
+**Status:** Agreed
 
 ## Why this exists
 
@@ -62,6 +62,7 @@ import { initNav } from "./nav.js";
 import { initContactForm } from "./form.js";
 import { initDisplayOptions } from "./display.js";
 import { initShop } from "./shop.js";
+import { initAskAbout } from "./ask-about.js"; // Halle's feature 7
 
 document.documentElement.classList.add("js");
 
@@ -69,6 +70,7 @@ initNav();
 initContactForm();
 initDisplayOptions();
 initShop();
+initAskAbout();
 ```
 
 - Agreed function names: `initNav()`, `initContactForm()`, `initDisplayOptions()`, `initShop()`. Halle's feature 7 adds `initAskAbout()`.
@@ -169,7 +171,7 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
 - Merge order: the first pull request that is approved merges. The second author rebases onto `develop`, resolves conflicts, and explains the choices made in the pull request description.
 - Reviews: label each comment **Must fix before merge** or **Note for later**, and give the reason.
 
-## 9. Open decisions (please reply)
+## 9. Decisions
 
 1. **Form service:** decided for now. After the input passes validation, the form tells the customer their message has been sent, so it feels like it went somewhere, as the brief asks.
 2. **Display control:** decided. A single Dim on/off button.
