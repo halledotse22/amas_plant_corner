@@ -36,13 +36,15 @@
       rel="stylesheet"
     />
     <!-- Applies the saved Dim choice before the page is drawn, so it never flashes light first.
-         With nothing saved (or storage blocked), the page starts light. js/display.js does the rest. -->
+         With nothing saved (or storage blocked), the page follows the phone. js/display.js does the rest. -->
     <script>
       try {
-        document.documentElement.dataset.theme =
-          localStorage.getItem("apc-theme") === "dark" ? "dark" : "light";
+        const savedTheme = localStorage.getItem("apc-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
       } catch {
-        document.documentElement.dataset.theme = "light";
+        // Storage is blocked: leave data-theme unset, so the phone decides
       }
     </script>
     <link rel="stylesheet" href="styles.css" />

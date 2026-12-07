@@ -718,8 +718,8 @@ main {
 }
 
 /* ---------- Dark colours: used by the phone's dark mode and by the "Dim this page" switch ----------
-   The phone's setting only applies without JavaScript. With JavaScript, the inline script in <head>
-   always sets data-theme on <html>, and the Dim button decides (see "Dim button" below). */
+   The phone's setting applies until the visitor chooses. Once they do, the inline script in <head>
+   sets data-theme on <html> from the saved choice, and that wins (see "Dim button" below). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
@@ -827,7 +827,7 @@ main {
 
 /* ---------- Dim button (with JavaScript) ----------
    js/display.js replaces the tick box with one on/off button for everyone, whatever the phone's
-   setting, and saves the choice. The page starts light until someone turns Dim on. */
+   setting, and saves the choice. Until someone chooses, the page follows the phone. */
 :root[data-theme="light"] {
   color-scheme: light;
 }
