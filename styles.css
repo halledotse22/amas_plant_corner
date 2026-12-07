@@ -548,6 +548,31 @@ main {
   padding: 0 var(--space-4) var(--space-4);
 }
 
+/* Light, Water, Watch out for: stacked on phones, side by side on wider screens */
+.care-facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.care-fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.care-fact dt {
+  color: var(--moss);
+  font-weight: 600;
+}
+
+.care-fact dd {
+  margin: 0;
+  max-width: 65ch;
+}
+
 /* ---------- 5. About Ama and Ask Ama ---------- */
 .ama-panel {
   display: grid;
@@ -687,6 +712,11 @@ main {
 
   .card-photo {
     height: 220px;
+  }
+
+  .care-facts {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
   }
 
   .ama-photo {
