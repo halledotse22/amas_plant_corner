@@ -1,0 +1,137 @@
+import { sendMessage } from "./send-message.js";
+
+const WHATSAPP_NUMBER = "233244000000";
+const MIN_QUESTION_LENGTH = 5;
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_CHARACTERS = /^\+?[\d\s()-]+$/;
+
+function isPhone(value) {
+  if (!PHONE_CHARACTERS.test(value)) return false;
+  const digits = value.replace(/\D/g, "").length;
+  return digits >= 9 && digits <= 15;
+}
+
+// Each rule gets the trimmed value and returns an error message, or "" when it is fine
+const rules = {
+  name(value) {
+    return value ? "" : "Enter your name, so Ama knows who to reply to.";
+  },
+  reply(value) {
+    if (!value) return "Enter a phone number or email, so Ama can reply.";
+    if (value.includes("@")) {
+      return EMAIL_PATTERN.test(value)
+        ? ""
+        : "This email looks incomplete. It should look like ama@example.com.";
+    }
+    return isPhone(value)
+      ? ""
+      : "Enter a phone number like 024 400 0000, or an email address.";
+  },
+  message(value) {
+    if (!value) return "Type your question for Ama.";
+    return value.length >= MIN_QUESTION_LENGTH
+      ? ""
+      : "Add a little more to your question, so Ama can help.";
+  },
+};
+
+function whatsappLink(message) {
+  const text = `Hello Ama,\n\n${message}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+export function initContactForm() {
+  const form = document.querySelector('[data-js="contact-form"]');
+  if (!form) return;
+
+  const status = form.querySelector('[data-js="contact-status"]');
+  const submit = form.querySelector('[type="submit"]');
+  const submitLabel = submit.textContent.trim();
+  const fields = [...form.elements].filter((field) =>
+    Object.hasOwn(rules, field.name),
+  );
+  let sending = false;
+
+  function showError(field, message) {
+    const error = document.getElementById(`${field.id}-error`);
+    field.setAttribute("aria-invalid", String(Boolean(message)));
+    error.textContent = message;
+    error.hidden = !message;
+  }
+
+  function check(field) {
+    const message = rules[field.name](field.value.trim());
+    showError(field, message);
+    return !message;
+  }
+
+  function setStatus(message, tone) {
+    status.textContent = message;
+    status.dataset.tone = tone;
+  }
+
+  function setSending(isSending) {
+    sending = isSending;
+    // aria-disabled keeps keyboard focus on the button; a disabled button would drop it to the page
+    submit.setAttribute("aria-disabled", String(isSending));
+    submit.textContent = isSending ? "Sending..." : submitLabel;
+  }
+
+  form.hidden = false;
+
+  // A field already marked wrong is checked again as it is fixed, so the error clears straight away
+  form.addEventListener("input", (event) => {
+    if (event.target.getAttribute("aria-invalid") === "true") {
+      check(event.target);
+    }
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (sending) return;
+
+    const wrong = fields.filter((field) => !check(field));
+    if (wrong.length > 0) {
+      setStatus(
+        wrong.length === 1
+          ? "One box needs fixing before this can send."
+          : `${wrong.length} boxes need fixing before this can send.`,
+        "error",
+      );
+      wrong[0].focus();
+      return;
+    }
+
+    const data = new FormData(form);
+    const name = String(data.get("name")).trim();
+    const message = String(data.get("message")).trim();
+
+    setSending(true);
+    setStatus("Sending your message...", "sending");
+
+    try {
+      await sendMessage(data);
+      form.reset();
+      for (const field of fields) field.removeAttribute("aria-invalid");
+      setStatus(
+        `Thank you, ${name}. Ama has your message and will reply soon.`,
+        "success",
+      );
+    } catch (error) {
+      console.error(error);
+      setStatus(
+        "Sorry, your message did not send. Everything you typed is still here, so you can try again, or ",
+        "error",
+      );
+      const backup = document.createElement("a");
+      backup.href = whatsappLink(message);
+      backup.target = "_blank";
+      backup.rel = "noopener noreferrer";
+      backup.textContent = "send the same question on WhatsApp";
+      status.append(backup, ".");
+    } finally {
+      setSending(false);
+    }
+  });
+}
