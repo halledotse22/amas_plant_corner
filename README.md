@@ -80,6 +80,10 @@ lab2/               Lab 2: accessibility audit and fixes
   partner_audit.md  my accessibility audit of my partner's site
   testing_log.md    the checks behind that audit
 docs/               write-ups for later labs, with their screenshots
+js/main.js          loads each feature's script and runs it
+js/shop.js          browsing What Ama sells by category
+js/data/products.js Ama's stock list (placeholder items and prices until she confirms them)
+images/products/    a picture for each item in the stock list
 README.md           this file
 package.json        the tools and npm scripts; package-lock.json pins their exact versions
 .github/workflows/  CI: the checks and the Vite build that run on every push and pull request
