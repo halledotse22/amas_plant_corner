@@ -36,6 +36,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/main.js"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -325,6 +326,64 @@
               >Or call Ama on 0244 000 000</a
             >
           </div>
+
+          <!-- Feature 1: hidden until js/form.js runs, because without JavaScript the form has nowhere to send to -->
+          <form
+            id="contact-form"
+            class="ask-form"
+            data-js="contact-form"
+            novalidate
+            hidden
+          >
+            <p class="form-lead">Or leave your question here:</p>
+
+            <div class="field-group">
+              <label for="visitor-name">Your name</label>
+              <input
+                id="visitor-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                aria-describedby="visitor-name-error"
+              />
+              <p id="visitor-name-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field-group">
+              <label for="visitor-reply">Phone number or email</label>
+              <input
+                id="visitor-reply"
+                name="reply"
+                type="text"
+                autocomplete="tel"
+                required
+                aria-describedby="visitor-reply-hint visitor-reply-error"
+              />
+              <p id="visitor-reply-hint" class="hint">
+                So Ama can reply to you.
+              </p>
+              <p id="visitor-reply-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field-group">
+              <label for="visitor-question">Your question</label>
+              <textarea
+                id="visitor-question"
+                name="message"
+                rows="4"
+                required
+                aria-describedby="visitor-question-error"
+                data-js="contact-message"
+              ></textarea>
+              <p id="visitor-question-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-moss" type="submit">Send question</button>
+              <p class="form-status" role="status" data-js="contact-status"></p>
+            </div>
+          </form>
         </section>
       </div>
     </main>
