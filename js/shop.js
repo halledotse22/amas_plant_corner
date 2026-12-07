@@ -3,8 +3,6 @@
 // not exist, it shows every category, so the page is never blank.
 import { categories, products } from "./data/products.js";
 
-// 0244 000 000 is the placeholder number from the brief, as in index.html
-const WHATSAPP_NUMBER = "233244000000";
 const SITE_NAME = "Ama's Plant Corner";
 
 const priceFormat = new Intl.NumberFormat("en-GH", {
@@ -42,25 +40,11 @@ function createProductCard(product, headingLevel) {
   photo.height = 800;
   photo.loading = "lazy";
 
-  const message = `Hello Ama, I'm interested in the ${product.name}.`;
-  const ask = createElement("a", "btn btn-outline", "Ask Ama about this");
-  ask.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  ask.target = "_blank";
-  ask.rel = "noopener noreferrer";
-  ask.append(
-    createElement(
-      "span",
-      "visually-hidden",
-      ` (${product.name}, opens WhatsApp)`,
-    ),
-  );
-
   const body = createElement("div", "shop-item-body");
   body.append(
     createElement(`h${headingLevel}`, "", product.name),
     createElement("p", "price", priceFormat.format(product.price)),
     createElement("p", "", product.description),
-    ask,
   );
 
   card.append(photo, body);

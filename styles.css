@@ -627,12 +627,6 @@ main {
 .shop-item :is(h2, h3) {
   font-size: var(--step-1);
 }
-
-.shop-item-body .btn {
-  align-self: flex-start;
-  margin-top: auto; /* lines the buttons up along the bottom of each row */
-}
-
 /* ---------- 4. Plant care tips ---------- */
 .care-list {
   display: flex;
