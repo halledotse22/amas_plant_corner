@@ -91,9 +91,11 @@ JavaScript finds elements by a `data-js` attribute, never by class.
 
 If one of us wrote `data-js="menu-btn"` and the other `data-js="nav-toggle"`, every one of those would conflict when we merge. Agreed names:
 
-`nav-toggle`, `nav-menu`, `contact-form`, `contact-message`, `contact-status`, `theme-toggle`, `theme-status`, `shop-heading`, `shop-tabs`, `shop-grid`, `shop-status`, `ask-about`
+`nav-toggle`, `nav-menu`, `contact-form`, `contact-message`, `contact-status`, `theme-toggle`, `theme-status`, `shop-heading`, `shop-tabs`, `shop-grid`, `shop-status`, `ask-about`, `contact-whatsapp`
 
 `contact-message` goes on the form's message box. Both of our forms need it, so Halle's "Ask about this" button (feature 7) works whichever form we keep.
+
+`contact-whatsapp` goes on the "Chat with Ama on WhatsApp" button in Ask Ama. A form can use it to point that button at the customer's question when sending fails (section 6, feature 1). A form that adds its own WhatsApp link doesn't need it.
 
 `ask-about` goes on the "Ask about this" button of every shop item, with the item's name in `data-product`:
 
@@ -138,10 +140,10 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
 ## 6. Feature scope
 
 1. **Form:** name, email or phone, and message, each with a visible label. Validate before sending.
-   - While sending, disable the submit button and show "Sending...".
+   - While sending, set `aria-disabled="true"` on the submit button, ignore repeat clicks, and show "Sending...". Not `disabled`: a disabled button loses keyboard focus, which sends it back to the top of the page.
    - On success, show a confirmation and reset the form.
-   - On failure, keep what the customer typed, show the error and offer WhatsApp as a backup.
-   - Always re-enable the button afterwards, so a second try works.
+   - On failure, keep what the customer typed, show the error and offer WhatsApp as a backup, with their question already typed in.
+   - Always remove `aria-disabled` afterwards, so a second try works.
 2. **Display options:** replace the checkbox with a single Dim on/off button (`aria-pressed`) and remember the choice across reloads. A small inline script in `<head>` applies the saved theme before the page paints, so there is no flash of the wrong colours.
 3. **What Ama sells category pages:**
    - **Category names, fixed:** `houseplants`, `pots`, `soil`. These are used in the links and in the data.
