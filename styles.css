@@ -302,6 +302,7 @@ img {
 
 /* Three lines drawn with CSS: the middle bar and two shadows */
 .menu-icon {
+  position: relative;
   width: 20px;
   height: 2px;
   background-color: currentColor;
@@ -350,6 +351,63 @@ img {
   justify-content: flex-end;
   margin-bottom: var(--space-1);
   color: var(--bark);
+}
+
+/* With JavaScript (class="js" on <html>), a real button replaces the link menu above.
+   The panel opens just below the top bar, so the button stays visible and closes it. */
+.menu-button {
+  display: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.js .menu-button {
+  display: inline-flex;
+}
+
+.js .menu-link,
+.js .menu-close {
+  display: none;
+}
+
+/* The open button shows a cross: the middle bar turns, and a second bar crosses it */
+.menu-button[aria-expanded="true"] {
+  background-color: var(--sage);
+}
+
+.menu-button[aria-expanded="true"] .menu-icon {
+  box-shadow: none;
+  transform: rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] .menu-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  transform: rotate(90deg);
+}
+
+.js .site-nav {
+  position: absolute; /* placed against the sticky top bar */
+  top: calc(100% + var(--space-2));
+  max-height: 70vh;
+}
+
+.js .site-nav:target {
+  display: none; /* JavaScript decides when the menu is open */
+}
+
+.js .site-nav.is-open {
+  display: block;
+}
+
+/* The section on screen, set by js/nav.js */
+.nav-list a[aria-current="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 /* ---------- Page rhythm ---------- */
@@ -622,8 +680,14 @@ main {
     display: none;
   }
 
+  .js .menu-button {
+    display: none;
+  }
+
   .site-nav,
-  .site-nav:target {
+  .site-nav:target,
+  .js .site-nav,
+  .js .site-nav:target {
     display: block;
     position: static;
     padding: 0;
