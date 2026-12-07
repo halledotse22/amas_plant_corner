@@ -98,9 +98,9 @@ export const products = [
     name: "Medium moss green pot (18 cm)",
     price: 30,
     description:
-      "A clay pot with a soft moss green finish, sized for a snake plant or a peace lily. Comes with a saucer.",
+      "A matte moss green pot with a matching saucer, sized for a snake plant or a peace lily.",
     image: "images/products/moss-green-pot-medium.jpg",
-    alt: "A medium moss green clay pot standing on a matching saucer",
+    alt: "A medium matte moss green pot standing on a matching saucer",
   },
   {
     id: "ceramic-pot-cream",
