@@ -649,7 +649,8 @@ textarea.field-input {
 }
 
 .field-error::before {
-  content: "! ";
+  content: "! "; /* for browsers that don't support alt text on content */
+  content: "! " / ""; /* shown, but not read aloud: the error text says it all */
 }
 
 .contact-submit {
