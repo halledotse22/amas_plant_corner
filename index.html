@@ -36,6 +36,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/main.js"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -158,8 +159,9 @@
       <!-- 3. What Ama sells -->
       <section
         id="what-we-sell"
-        class="section-stack"
+        class="section-stack shop"
         aria-labelledby="shop-heading"
+        data-js="shop"
       >
         <div class="section-intro">
           <h2 id="shop-heading">What Ama sells</h2>
@@ -170,52 +172,76 @@
           </p>
         </div>
 
-        <ul class="cards-grid">
-          <li class="product-card">
-            <img
-              class="card-photo"
-              src="images/plants.jpg"
-              alt="A snake plant, a pothos and a monstera in pots on a wooden table"
-              width="900"
-              height="491"
-              loading="lazy"
-            />
-            <div class="card-body">
-              <h3>Houseplants</h3>
-              <p class="price">From GH&#x20B5; 25</p>
-            </div>
-          </li>
+        <div class="shop-layout">
+          <ul class="cards-grid shop-categories" data-js="shop-categories">
+            <li class="product-card" data-category="houseplants">
+              <img
+                class="card-photo"
+                src="images/plants.jpg"
+                alt="A snake plant, a pothos and a monstera in pots on a wooden table"
+                width="900"
+                height="491"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <h3>Houseplants</h3>
+                <p class="price">From GH&#x20B5; 25</p>
+              </div>
+            </li>
 
-          <li class="product-card">
-            <img
-              class="card-photo"
-              src="images/pots.jpg"
-              alt="Terracotta, cream and green ceramic pots in different sizes"
-              width="900"
-              height="491"
-              loading="lazy"
-            />
-            <div class="card-body">
-              <h3>Pots &amp; Planters</h3>
-              <p class="price">From GH&#x20B5; 15</p>
-            </div>
-          </li>
+            <li class="product-card" data-category="pots">
+              <img
+                class="card-photo"
+                src="images/pots.jpg"
+                alt="Terracotta, cream and green ceramic pots in different sizes"
+                width="900"
+                height="491"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <h3>Pots &amp; Planters</h3>
+                <p class="price">From GH&#x20B5; 15</p>
+              </div>
+            </li>
 
-          <li class="product-card">
-            <img
-              class="card-photo"
-              src="images/soil.jpg"
-              alt="A bag of potting soil with a watering can, a trowel and gardening gloves"
-              width="900"
-              height="491"
-              loading="lazy"
-            />
-            <div class="card-body">
-              <h3>Soil &amp; Accessories</h3>
-              <p class="price">From GH&#x20B5; 10</p>
+            <li class="product-card" data-category="soil">
+              <img
+                class="card-photo"
+                src="images/soil.jpg"
+                alt="A bag of potting soil with a watering can, a trowel and gardening gloves"
+                width="900"
+                height="491"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <h3>Soil &amp; Accessories</h3>
+                <p class="price">From GH&#x20B5; 10</p>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Filled by js/shop.js when a category is chosen -->
+          <div
+            id="shop-products"
+            class="shop-products"
+            data-js="shop-products"
+            hidden
+          >
+            <div class="shop-products-header">
+              <h3 data-js="shop-title">Items in this category</h3>
+              <p data-js="shop-intro"></p>
             </div>
-          </li>
-        </ul>
+            <ul class="shop-items" data-js="shop-items"></ul>
+            <p class="shop-empty" data-js="shop-empty" hidden>
+              Nothing here right now. Ask Ama what's coming in.
+            </p>
+            <button type="button" class="btn btn-outline" data-js="shop-back">
+              Show all categories
+            </button>
+          </div>
+        </div>
+
+        <p class="visually-hidden" aria-live="polite" data-js="shop-status"></p>
       </section>
 
       <!-- 4. Plant care tips: opens one guide at a time, no JavaScript -->
