@@ -1,1 +1,17 @@
-node_modules
+# Installed tools: recreated by npm install
+node_modules/
+
+# Logs
+npm-debug.log*
+
+# Files the operating system or editor creates
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Vite build output: recreated by npm run build
+dist/
+
+
+# Vite build output: recreated by npm run build
+dist/

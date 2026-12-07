@@ -40,6 +40,24 @@
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <!-- Seasonal promotion: hidden until promotions.js finds one running today.
+         Promotions and their dates are listed in promotions.js. -->
+    <aside
+      id="promo-banner"
+      class="promo-banner"
+      aria-label="Seasonal promotion"
+      hidden
+    >
+      <div class="container">
+        <p>
+          <strong class="promo-title"></strong>
+          <span class="promo-text"></span>
+        </p>
+      </div>
+    </aside>
+    <!-- Loaded straight after the banner, so it appears before the rest of the page is drawn and nothing jumps down -->
+    <script src="promotions.js"></script>
+
     <!-- Lab 2 additional improvement. "Dim this page": a tick box that switches the page to dark colours.
          Screen readers announce its checked state; there is no aria-live message, because that would need JavaScript. -->
     <aside class="dim-switch" aria-label="Display options">
@@ -114,9 +132,6 @@
               <p class="find-us-note">Closed on Sundays</p>
             </div>
             <div class="find-us-actions">
-              <a class="btn btn-cream" href="tel:+233244000000"
-                >Call 0244 000 000</a
-              >
               <a
                 class="btn btn-cream"
                 href="https://www.google.com/maps/search/?api=1&amp;query=14+Okaishie+Lane+Accra+Ghana"
