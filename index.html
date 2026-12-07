@@ -156,12 +156,12 @@
         />
       </section>
 
-      <!-- 3. What Ama sells -->
+      <!-- 3. What Ama sells: each card opens shop.html with only that category's items.
+           The name is a link, stretched over the whole card by CSS, so screen readers hear one link per card. -->
       <section
         id="what-we-sell"
-        class="section-stack shop"
+        class="section-stack"
         aria-labelledby="shop-heading"
-        data-js="shop"
       >
         <div class="section-intro">
           <h2 id="shop-heading">What Ama sells</h2>
@@ -172,76 +172,64 @@
           </p>
         </div>
 
-        <div class="shop-layout">
-          <ul class="cards-grid shop-categories" data-js="shop-categories">
-            <li class="product-card" data-category="houseplants">
-              <img
-                class="card-photo"
-                src="images/plants.jpg"
-                alt="A snake plant, a pothos and a monstera in pots on a wooden table"
-                width="900"
-                height="491"
-                loading="lazy"
-              />
-              <div class="card-body">
-                <h3>Houseplants</h3>
-                <p class="price">From GH&#x20B5; 25</p>
-              </div>
-            </li>
-
-            <li class="product-card" data-category="pots">
-              <img
-                class="card-photo"
-                src="images/pots.jpg"
-                alt="Terracotta, cream and green ceramic pots in different sizes"
-                width="900"
-                height="491"
-                loading="lazy"
-              />
-              <div class="card-body">
-                <h3>Pots &amp; Planters</h3>
-                <p class="price">From GH&#x20B5; 15</p>
-              </div>
-            </li>
-
-            <li class="product-card" data-category="soil">
-              <img
-                class="card-photo"
-                src="images/soil.jpg"
-                alt="A bag of potting soil with a watering can, a trowel and gardening gloves"
-                width="900"
-                height="491"
-                loading="lazy"
-              />
-              <div class="card-body">
-                <h3>Soil &amp; Accessories</h3>
-                <p class="price">From GH&#x20B5; 10</p>
-              </div>
-            </li>
-          </ul>
-
-          <!-- Filled by js/shop.js when a category is chosen -->
-          <div
-            id="shop-products"
-            class="shop-products"
-            data-js="shop-products"
-            hidden
-          >
-            <div class="shop-products-header">
-              <h3 data-js="shop-title">Items in this category</h3>
-              <p data-js="shop-intro"></p>
+        <ul class="cards-grid shop-categories">
+          <li class="product-card">
+            <img
+              class="card-photo"
+              src="images/plants.jpg"
+              alt="A snake plant, a pothos and a monstera in pots on a wooden table"
+              width="900"
+              height="491"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>
+                <a class="card-link" href="shop.html?category=houseplants"
+                  >Houseplants</a
+                >
+              </h3>
+              <p class="price">From GH&#x20B5; 25</p>
             </div>
-            <ul class="shop-items" data-js="shop-items"></ul>
-            <p class="shop-empty" data-js="shop-empty" hidden>
-              Nothing here right now. Ask Ama what's coming in.
-            </p>
-            <button type="button" class="btn btn-outline" data-js="shop-back">
-              Show all categories
-            </button>
-          </div>
-        </div>
+          </li>
 
-        <p class="visually-hidden" aria-live="polite" data-js="shop-status"></p>
+          <li class="product-card">
+            <img
+              class="card-photo"
+              src="images/pots.jpg"
+              alt="Terracotta, cream and green ceramic pots in different sizes"
+              width="900"
+              height="491"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>
+                <a class="card-link" href="shop.html?category=pots"
+                  >Pots &amp; Planters</a
+                >
+              </h3>
+              <p class="price">From GH&#x20B5; 15</p>
+            </div>
+          </li>
+
+          <li class="product-card">
+            <img
+              class="card-photo"
+              src="images/soil.jpg"
+              alt="A bag of potting soil with a watering can, a trowel and gardening gloves"
+              width="900"
+              height="491"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>
+                <a class="card-link" href="shop.html?category=soil"
+                  >Soil &amp; Accessories</a
+                >
+              </h3>
+              <p class="price">From GH&#x20B5; 10</p>
+            </div>
+          </li>
+        </ul>
       </section>
 
       <!-- 4. Plant care tips: opens one guide at a time, no JavaScript -->
