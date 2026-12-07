@@ -91,9 +91,19 @@ JavaScript finds elements by a `data-js` attribute, never by class.
 
 If one of us wrote `data-js="menu-btn"` and the other `data-js="nav-toggle"`, every one of those would conflict when we merge. Agreed names:
 
-`nav-toggle`, `nav-menu`, `contact-form`, `contact-message`, `contact-status`, `theme-toggle`, `theme-status`, `shop-heading`, `shop-tabs`, `shop-grid`, `shop-status`
+`nav-toggle`, `nav-menu`, `contact-form`, `contact-message`, `contact-status`, `theme-toggle`, `theme-status`, `shop-heading`, `shop-tabs`, `shop-grid`, `shop-status`, `ask-about`
 
 `contact-message` goes on the form's message box. Both of our forms need it, so Halle's "Ask about this" button (feature 7) works whichever form we keep.
+
+`ask-about` goes on the "Ask about this" button of every shop item, with the item's name in `data-product`:
+
+```html
+<button type="button" data-js="ask-about" data-product="Item name">
+  Ask about this
+</button>
+```
+
+Each shop builds its own items, so each shop adds this button. `js/ask-about.js` handles the clicks, so feature 7 works whichever shop we keep. The button stays hidden until `ask-about.js` adds `ask-about-ready` to `<html>`, so it never appears without working.
 
 `main.js` adds `class="js"` to `<html>`. CSS uses it to hide the no-JavaScript fallbacks only when JavaScript is running:
 
@@ -162,6 +172,7 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
   - **What:** each item in the shop gets an "Ask about this" button. It opens the Ask Ama form with the message already started, for example "Hi Ama, I'd like to ask about the Medium moss green pot (18 cm).", and moves focus to the message box so the customer can add their question.
   - **Why:** customers often want to check stock, size or care before buying, and this saves them typing out what they are asking about.
   - **Files:** `js/ask-about.js` with `initAskAbout()`, using the shared `contact-message` hook (section 3).
+  - **Works with either shop** through the `ask-about` hook (section 3). On `shop.html`, it goes to `index.html?ask=<item>#ask-ama` and starts the question in the form.
 
 ## 8. Git conventions (from EE-03)
 
