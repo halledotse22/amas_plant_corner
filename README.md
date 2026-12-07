@@ -17,12 +17,11 @@ The page is built with HTML and CSS. The care guides and the phone menu open and
 
 The banner at the top of the page shows whichever promotion is running today. Promotions are listed in `promotions.js`. To add one, copy an entry, change the title, text and dates (written `year-month-day`), and open a pull request. The banner appears on the start date and disappears after the end date by itself, so old promotions never need removing by hand. When no promotion is running, the banner is hidden.
 
-
 ## Before launch
 
 - **Replace the phone number.** 0244 000 000 is the placeholder number from the brief. It appears in the Call buttons and the WhatsApp link in `index.html`.
 - **Add social links if wanted.** The Facebook and Instagram links were removed because Ama's real pages are not known.
-- **Make form active:** The form on the site has been taken down because the responses on the form do not go anywhere. When that is worked on, the form feature will be added again. 
+- **Make form active:** The form on the site has been taken down because the responses on the form do not go anywhere. When that is worked on, the form feature will be added again.
 
 ## Working on the code
 
@@ -33,7 +32,7 @@ npm install
 npm start
 ```
 
-`npm install` installs the exact tool versions from `package-lock.json` and sets up the pre-commit hook. `npm start` starts Vite's development server at http://localhost:5173 and reloads the page whenever you save a file. Use it rather than opening `index.html` from the folder: scripts loaded as modules do not run from a file.
+`npm install` installs the exact tool versions from `package-lock.json` and sets up the pre-commit hook. `npm start` starts Vite's development server at <http://localhost:5173> and reloads the page whenever you save a file. Use it rather than opening `index.html` from the folder: scripts loaded as modules do not run from a file.
 
 | Command | What it does |
 | --- | --- |
@@ -60,12 +59,11 @@ Before each commit, the hook stops leftover conflict markers, fixes formatting a
 
 [Ama's Plant Corner Sketch.png](lab1/Ama%27s%20Plant%20Corner%20Sketch.png)
 
-
-
 ## File map
 
 ```
-index.html          the page
+index.html          the home page
+shop.html           What Ama sells, one category at a time
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
 promotions.js       the list of seasonal promotions and the script that shows the current one
 images/             five photos, each 900 × 491 pixel files; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
@@ -81,7 +79,7 @@ lab2/               Lab 2: accessibility audit and fixes
   testing_log.md    the checks behind that audit
 docs/               write-ups for later labs, with their screenshots
 js/main.js          loads each feature's script and runs it
-js/shop.js          browsing What Ama sells by category
+js/shop.js          fills shop.html with the category in the address
 js/data/products.js Ama's stock list (placeholder items and prices until she confirms them)
 images/products/    a picture for each item in the stock list
 README.md           this file
@@ -91,6 +89,7 @@ package.json        the tools and npm scripts; package-lock.json pins their exac
 .lintstagedrc.json  which check the hook runs on which kind of file
 .prettierrc, .prettierignore, .htmlvalidate.json, eslint.config.mjs   settings for each check
 .editorconfig, .gitattributes   indentation and line endings, the same on every machine
+vite.config.mjs     tells Vite to build both pages
 ```
 
 Not in the repository: `node_modules/` (recreated by `npm install`) and `dist/` (recreated by `npm run build`).
