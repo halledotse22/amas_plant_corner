@@ -103,8 +103,17 @@
 
         <div class="header-actions">
           <!-- On phones this list is a pop-up panel, opened by the menu icon below. On wider screens it shows in the bar. -->
-          <nav id="site-menu" class="site-nav" aria-label="Main navigation">
+          <nav
+            id="site-menu"
+            class="site-nav"
+            aria-label="Main navigation"
+            data-js="nav-menu"
+          >
             <a class="menu-close" href="#menu-toggle">Close menu</a>
+            <!-- Feature 5: with JavaScript, a real button replaces the link above (js/nav.js) -->
+            <button type="button" class="menu-close" data-js="nav-close" hidden>
+              Close menu
+            </button>
             <ul class="nav-list">
               <li><a href="#what-we-sell">Shop</a></li>
               <li><a href="#plant-care-tips">Care tips</a></li>
@@ -121,13 +130,26 @@
                No aria-expanded: without JavaScript it cannot change to "true", and a fixed "false" would be wrong while the menu is open. -->
           <a
             id="menu-toggle"
-            class="menu-toggle"
+            class="menu-toggle menu-link"
             href="#site-menu"
             aria-controls="site-menu"
           >
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Menu</span>
           </a>
+
+          <!-- Phone menu with JavaScript (js/nav.js): this button replaces the link above.
+               CSS shows it only once main.js has added class="js" to <html>. -->
+          <button
+            class="menu-toggle menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-menu"
+            data-js="nav-toggle"
+          >
+            <span class="menu-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Menu</span>
+          </button>
         </div>
       </div>
     </header>
@@ -424,6 +446,76 @@
               >Or call Ama on 0244 000 000</a
             >
           </div>
+
+          <!-- Feature 1: hidden until js/form.js runs, because without JavaScript the form has nowhere to send. WhatsApp and Call above still work -->
+          <form
+            id="contact-form"
+            class="contact-form"
+            data-js="contact-form"
+            novalidate
+            hidden
+          >
+            <h3 class="contact-form-title">Or leave Ama a message</h3>
+            <p class="hint">All three boxes are needed.</p>
+
+            <div class="field">
+              <label class="field-label" for="visitor-name">Your name</label>
+              <input
+                id="visitor-name"
+                class="field-input"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                aria-describedby="visitor-name-error"
+              />
+              <p id="visitor-name-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="visitor-reply"
+                >Phone number or email</label
+              >
+              <p id="visitor-reply-hint" class="hint">
+                So Ama can reply to you, for example 024 400 0000.
+              </p>
+              <input
+                id="visitor-reply"
+                class="field-input"
+                name="reply"
+                type="text"
+                autocomplete="tel"
+                required
+                aria-describedby="visitor-reply-hint visitor-reply-error"
+              />
+              <p id="visitor-reply-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="visitor-question"
+                >Your question</label
+              >
+              <textarea
+                id="visitor-question"
+                class="field-input"
+                name="message"
+                rows="4"
+                required
+                aria-describedby="visitor-question-error"
+                data-js="contact-message"
+              ></textarea>
+              <p id="visitor-question-error" class="field-error" hidden></p>
+            </div>
+
+            <button class="btn btn-moss contact-submit" type="submit">
+              Send message
+            </button>
+            <div
+              class="contact-status"
+              role="status"
+              data-js="contact-status"
+            ></div>
+          </form>
         </section>
       </div>
     </main>
