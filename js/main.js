@@ -1,7 +1,17 @@
-// Entry point for both pages: imports each feature and calls its init function.
-// Each init function returns early when its elements are not on the page.
+// The one script every page loads. Each feature has its own init function,
+// which does nothing if its part of the page isn't there.
+
+import { initDisplayOptions } from "./display.js";
 import { initShop } from "./shop.js";
 
+// Lets CSS hide the no-JavaScript fallbacks once this script is running.
 document.documentElement.classList.add("js");
 
-initShop();
+// Run each feature on its own, so an error in one can't stop the others.
+for (const init of [initDisplayOptions, initShop]) {
+  try {
+    init();
+  } catch (error) {
+    console.error(error);
+  }
+}
