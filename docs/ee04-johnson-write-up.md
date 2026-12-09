@@ -1,7 +1,7 @@
 # EE-04 Write-up: Johnson
 
 **Pair:** Halle (`halledotse22`) and Johnson (`JohnsonWalker-cmd`)
-**Shared contract:** [`docs/ee04-shared-contract.md`](https://github.com/halledotse22/amas_plant_corner/pull/9)
+**Shared contract:** [`docs/ee04-shared-contract.md`](ee04-shared-contract.md), agreed in [#9](https://github.com/halledotse22/amas_plant_corner/pull/9)
 
 Halle and I each built features 1 to 5 on our own branches. We reviewed each other's pull requests and then kept one version of each feature. The pull requests we didn't keep were closed, and their review comments are still visible. GitHub shows my navigation PR, #18, as merged: its branch was merged into Halle's #15 while we resolved conflicts, but only Halle's menu code is on the site.
 
