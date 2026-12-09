@@ -123,7 +123,12 @@
           </nav>
 
           <!-- 0244 000 000 is the placeholder number from the brief. Replace it with Ama's real number before launch. -->
-          <a class="btn btn-moss" href="tel:+233244000000">Call</a>
+          <a
+            class="btn btn-moss"
+            href="tel:+233244000000"
+            aria-label="Call 0244 000 000"
+            >Call</a
+          >
 
           <!-- Phone menu without JavaScript: this link opens the menu by targeting #site-menu.
                Choosing a section link changes the target, so the menu closes by itself.
@@ -189,6 +194,7 @@
           </section>
         </div>
 
+        <!-- Not lazy-loaded: it is in the first screen on laptops, so it should load straight away -->
         <img
           class="shop-photo"
           src="images/shop.jpg"
