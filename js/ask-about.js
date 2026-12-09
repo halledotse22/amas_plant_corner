@@ -12,7 +12,7 @@
 //   and fill it in on arrival
 // - form there but its JavaScript failed: open WhatsApp with the same words
 
-const whatsappNumber = "https://wa.me/233244000000";
+const whatsappUrl = "https://wa.me/233244000000";
 
 export function initAskAbout() {
   // Lets CSS show the "Ask about this" buttons, now that clicks are handled.
@@ -55,7 +55,7 @@ function askAbout(productName) {
 
   // The form is here but couldn't start: use WhatsApp instead.
   const text = encodeURIComponent(opening(productName).trim());
-  window.open(`${whatsappNumber}?text=${text}`, "_blank", "noopener");
+  window.open(`${whatsappUrl}?text=${text}`, "_blank", "noopener");
 }
 
 // Fills in the form's question box. Returns false if there's no form to use.
