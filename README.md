@@ -42,7 +42,7 @@ npm start
 | `npm run preview` | Serves the built `dist/` folder, to check it before release |
 | `npm run format` | Fixes formatting with Prettier |
 | `npm run lint` | Checks the JavaScript with ESLint |
-| `npm run validate` | Checks `index.html` with html-validate |
+| `npm run validate` | Checks `index.html` and `shop.html` with html-validate |
 
 Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks on every push and pull request, then builds the site with `npm run build`.
 
@@ -65,10 +65,15 @@ Before each commit, the hook stops leftover conflict markers, fixes formatting a
 ## File map
 
 ```
-index.html          the page
+index.html          the home page
+shop.html           the shop page; shop.html?category=pots shows only pots (also houseplants, soil)
+js/main.js          entry point for both pages: imports each feature and calls its init function
+js/shop.js          fills the shop page from js/data/products.js
+js/data/products.js the categories and every item Ama sells, with prices in cedis
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
 promotions.js       the list of seasonal promotions and the script that shows the current one
-images/             five photos, each 900 × 491 pixels and compressed to 45 to 82 KB; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
+images/             five photos, each 900 × 491 pixel files; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
+images/products/    one square 800 × 800 photo per shop item, named <item-id>.jpg; Ama's own photos replace them if she sends any
 evidence/           screenshots and Lighthouse report for my audit of my partner's site
 lab1/               Lab 1: building the page
   Ama's Plant Corner Sketch.png   the sketch
