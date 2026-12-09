@@ -1296,3 +1296,9 @@ textarea.field-input {
     transition: none;
   }
 }
+
+/* Feature 7: when "Ask about this" moves the cursor into the question box,
+   stop it below the sticky top bar, with its label still in view */
+[data-js="contact-message"] {
+  scroll-margin-top: 10rem;
+}
