@@ -33,6 +33,17 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <!-- Feature 2: apply a saved Dim choice before the page paints, so there is no flash of the wrong colours -->
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("apc-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Storage is blocked (some private modes): the page follows the phone.
+      }
+    </script>
     <script type="module" src="js/main.js"></script>
   </head>
   <body id="top">
@@ -56,8 +67,20 @@
     <!-- Loaded straight after the banner, so it appears before the rest of the page is drawn and nothing jumps down -->
     <script src="promotions.js"></script>
 
+    <!-- Feature 2: same Dim button as index.html (js/display.js); the tick box is the no-JavaScript fallback -->
     <aside class="dim-switch" aria-label="Display options">
       <div class="container">
+        <button
+          type="button"
+          class="dim-toggle"
+          data-js="theme-toggle"
+          aria-pressed="false"
+          aria-describedby="dim-hint"
+          hidden
+        >
+          <span class="dim-track" aria-hidden="true"></span>
+          Dim this page
+        </button>
         <label class="dim-label">
           <input type="checkbox" id="dim-page" aria-describedby="dim-hint" />
           Dim this page
@@ -65,6 +88,7 @@
         <p id="dim-hint" class="hint">
           Softer colours, easier on sensitive eyes.
         </p>
+        <p class="visually-hidden" role="status" data-js="theme-status"></p>
       </div>
     </aside>
 
@@ -80,6 +104,7 @@
               <li><a href="index.html#what-we-sell">Shop</a></li>
               <li><a href="index.html#plant-care-tips">Care tips</a></li>
               <li><a href="index.html#ask-ama">Ask Ama</a></li>
+              <li><a href="index.html#faq">Questions</a></li>
             </ul>
           </nav>
 

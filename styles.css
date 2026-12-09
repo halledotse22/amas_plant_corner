@@ -124,6 +124,7 @@ img {
 #main-content,
 #what-we-sell,
 #plant-care-tips,
+#faq,
 #ask-ama {
   scroll-margin-top: 6rem; /* in rem, so the gap grows with the text size, like the header does */
 }
@@ -798,6 +799,56 @@ main {
   }
 }
 
+/* ---------- Feature 7: Questions people ask Ama ---------- */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.faq-item {
+  background-color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+.faq-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-panel);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--moss);
+  font-size: var(--step-2);
+  line-height: 1;
+}
+
+.faq-item[open] .faq-summary::after {
+  content: "\2212"; /* minus sign */
+}
+
+.faq-answer {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.faq-more {
+  color: var(--bark);
+}
+
 /* ---------- 5. About Ama and Ask Ama ---------- */
 .ama-panel {
   display: grid;
@@ -835,6 +886,95 @@ main {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
+}
+
+/* Feature 1: Ask Ama form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--field);
+}
+
+.contact-form[hidden] {
+  display: none;
+}
+
+.contact-form-title {
+  font-family: var(--font-heading);
+  font-size: var(--step-1);
+  line-height: 1.3;
+  color: var(--moss);
+}
+
+.contact-form-title + .hint {
+  margin-top: calc(-1 * var(--space-3));
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field-label {
+  font-weight: 600;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3);
+  background-color: var(--cream);
+  border: 1px solid var(--field);
+  border-radius: var(--radius-control);
+  color: var(--soil);
+  font: inherit;
+}
+
+textarea.field-input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field-input[aria-invalid="true"] {
+  border: 2px solid var(--terracotta);
+}
+
+.field-error {
+  color: var(--terracotta);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.contact-submit {
+  align-self: flex-start;
+}
+
+.contact-submit[aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.contact-status:empty {
+  display: none;
+}
+
+.contact-status {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background-color: var(--cream);
+  border-left: 4px solid var(--field);
+}
+
+.contact-status[data-tone="success"] {
+  border-left-color: var(--moss);
+}
+
+.contact-status[data-tone="error"] {
+  border-left-color: var(--terracotta);
 }
 
 /* ---------- 6. Footer ---------- */
@@ -1148,4 +1288,10 @@ main {
   .dim-track::after {
     transition: none;
   }
+}
+
+/* Feature 7: when "Ask about this" moves the cursor into the question box,
+   stop it below the sticky top bar, with its label still in view */
+[data-js="contact-message"] {
+  scroll-margin-top: 10rem;
 }
