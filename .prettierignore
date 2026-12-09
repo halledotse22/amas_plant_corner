@@ -1,0 +1,11 @@
+# Not code: written documents, evidence and generated files
+package-lock.json
+node_modules/
+lab1/
+lab2/
+evidence/
+docs/
+*.md
+dist/
+
+dist/

@@ -1,0 +1,41 @@
+{
+  "name": "amas_plant_corner",
+  "version": "1.0.0",
+  "description": "A phone-first website for Ama's Plant Corner, a plant shop in Accra",
+  "scripts": {
+    "start": "vite",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "html-validate index.html shop.html",
+    "check": "npm run format:check && npm run validate && npm run lint",
+    "prepare": "husky",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/halledotse22/amas_plant_corner.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/halledotse22/amas_plant_corner/issues"
+  },
+  "homepage": "https://github.com/halledotse22/amas_plant_corner#readme",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "html-validate": "11.23.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
+    "prettier": "3.10.1",
+    "vite": "8.4.1"
+  },
+  "engines": {
+    "node": "^22.22.1 || >=24.8.0"
+  }
+}

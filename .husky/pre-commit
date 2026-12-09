@@ -1,0 +1,5 @@
+# Stop the commit if it would add leftover conflict markers or broken whitespace
+git diff --cached --check
+
+# Format and check only the files being committed
+npx lint-staged

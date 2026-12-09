@@ -7,15 +7,44 @@ A rebuild of the website for Ama's Plant Corner, a small plant shop at 14 Okaish
 ## How to view it
 
 - **Online:** open the live site link above.
-- **On your computer:** download or clone the repository and open `index.html` in a browser. There is no build step, no JavaScript and nothing to install.
+- **On your computer:** clone the repository, open the project folder, and launch `index.html` in your preferred browser. There is no build step and nothing to install.
 
-The page uses only HTML and CSS. The care guides and the phone menu open and close using built-in HTML and CSS features. 
+The page is built with HTML and CSS. The care guides and the phone menu open and close using built-in HTML and CSS features. One small script, `promotions.js`, shows the seasonal promotion banner; if JavaScript is off, the page works the same without the banner.
+
+**External dependency:** the two fonts (Lora and Nunito Sans) load from Google Fonts. If Google Fonts cannot be reached, for example offline, the browser falls back to the serif and sans-serif fonts set in `styles.css`, and the page still works.
+
+## Updating seasonal promotions
+
+The banner at the top of the page shows whichever promotion is running today. Promotions are listed in `promotions.js`. To add one, copy an entry, change the title, text and dates (written `year-month-day`), and open a pull request. The banner appears on the start date and disappears after the end date by itself, so old promotions never need removing by hand. When no promotion is running, the banner is hidden.
+
 
 ## Before launch
 
 - **Replace the phone number.** 0244 000 000 is the placeholder number from the brief. It appears in the Call buttons and the WhatsApp link in `index.html`.
 - **Add social links if wanted.** The Facebook and Instagram links were removed because Ama's real pages are not known.
-- **Make form active** The form on the site have been taken down because the responses on the form do not go anywhere. When that is worked on, the form feature will be added again. 
+- **Make form active:** The form on the site has been taken down because the responses on the form do not go anywhere. When that is worked on, the form feature will be added again. 
+
+## Working on the code
+
+You need [Node.js](https://nodejs.org/) (version 22.22.1 or later, or 24.8 or later). Then two commands:
+
+```
+npm install
+npm start
+```
+
+`npm install` installs the exact tool versions from `package-lock.json` and sets up the pre-commit hook. `npm start` starts Vite's development server at http://localhost:5173 and reloads the page whenever you save a file. Use it rather than opening `index.html` from the folder: scripts loaded as modules do not run from a file.
+
+| Command | What it does |
+| --- | --- |
+| `npm run check` | Runs the checks: formatting, HTML validation and ESLint |
+| `npm run build` | Builds the finished site into `dist/` with Vite, as CI does |
+| `npm run preview` | Serves the built `dist/` folder, to check it before release |
+| `npm run format` | Fixes formatting with Prettier |
+| `npm run lint` | Checks the JavaScript with ESLint |
+| `npm run validate` | Checks `index.html` and `shop.html` with html-validate |
+
+Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks on every push and pull request, then builds the site with `npm run build`.
 
 ## Documents
 
@@ -24,7 +53,7 @@ The page uses only HTML and CSS. The care guides and the phone menu open and clo
 | [lab1/decisions.md](lab1/decisions.md) | Diagnosis of the original site: each defect, its root cause and who it affects |
 | [lab1/audit.md](lab1/audit.md) | Audit of the finished page: semantic HTML, accessibility and visual consistency, with measured contrast and the gaps that were left out |
 | [lab1/improvement.md](lab1/improvement.md) | The additional improvement for Lab 1 (Chat with Ama on WhatsApp): what it is and why I added it |
-| [lab2/write-up.md](lab2/write-up.md) | **What changed after my partner's audit, and why**, including the additional improvement (dark mode and a "Dim this page" switch for people sensitive to light) |
+| [lab2/write-up.md](lab2/write-up.md) | **What changed after my partner's audit, and why**, including the additional improvement for Lab 2 (dark mode and a "Dim this page" switch for people sensitive to light) |
 | [lab2/partner_audit.md](lab2/partner_audit.md) and [lab2/testing_log.md](lab2/testing_log.md) | My accessibility audit of my partner's site, with screenshots in [evidence](evidence) |
 
 ## Sketches
@@ -36,18 +65,33 @@ The page uses only HTML and CSS. The care guides and the phone menu open and clo
 ## File map
 
 ```
-index.html          the page
+index.html          the home page
+shop.html           the shop page; shop.html?category=pots shows only pots (also houseplants, soil)
+js/main.js          entry point for both pages: imports each feature and calls its init function
+js/shop.js          fills the shop page from js/data/products.js
+js/data/products.js the categories and every item Ama sells, with prices in cedis
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
-images/             five photos, each 900 × 491 pixels
+promotions.js       the list of seasonal promotions and the script that shows the current one
+images/             five photos, each 900 × 491 pixel files; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
+images/products/    one square 800 × 800 photo per shop item, named <item-id>.jpg; Ama's own photos replace them if she sends any
 evidence/           screenshots and Lighthouse report for my audit of my partner's site
 lab1/               Lab 1: building the page
   Ama's Plant Corner Sketch.png   the sketch
   decisions.md      diagnosis of the original site
   audit.md          audit of the finished page
-  improvement.md    the WhatsApp improvement
+  improvement.md    the Lab 1 additional improvement (WhatsApp)
 lab2/               Lab 2: accessibility audit and fixes
   write-up.md       what changed after my partner's audit, and why
   partner_audit.md  my accessibility audit of my partner's site
   testing_log.md    the checks behind that audit
+docs/               write-ups for later labs, with their screenshots
 README.md           this file
+package.json        the tools and npm scripts; package-lock.json pins their exact versions
+.github/workflows/  CI: the checks and the Vite build that run on every push and pull request
+.husky/pre-commit   the checks that run before every commit
+.lintstagedrc.json  which check the hook runs on which kind of file
+.prettierrc, .prettierignore, .htmlvalidate.json, eslint.config.mjs   settings for each check
+.editorconfig, .gitattributes   indentation and line endings, the same on every machine
 ```
+
+Not in the repository: `node_modules/` (recreated by `npm install`) and `dist/` (recreated by `npm run build`).
