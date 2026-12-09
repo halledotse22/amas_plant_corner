@@ -131,22 +131,21 @@
                No aria-expanded: without JavaScript it cannot change to "true", and a fixed "false" would be wrong while the menu is open. -->
           <a
             id="menu-toggle"
-            class="menu-toggle menu-link"
+            class="menu-toggle"
             href="#site-menu"
             aria-controls="site-menu"
           >
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Menu</span>
           </a>
-
-          <!-- Phone menu with JavaScript (js/nav.js): this button replaces the link above.
-               CSS shows it only once main.js has added class="js" to <html>. -->
+          <!-- Feature 5: with JavaScript, this button replaces the link above. It can say open or closed (aria-expanded). -->
           <button
-            class="menu-toggle menu-button"
             type="button"
+            class="menu-toggle"
+            data-js="nav-toggle"
             aria-expanded="false"
             aria-controls="site-menu"
-            data-js="nav-toggle"
+            hidden
           >
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Menu</span>
