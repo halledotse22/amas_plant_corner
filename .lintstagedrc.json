@@ -1,5 +1,5 @@
 {
   "*.{js,mjs}": ["eslint --max-warnings=0", "prettier --write"],
   "*.{html,css,json,yml}": "prettier --write",
-  "index.html": "html-validate"
+  "{index,shop}.html": "html-validate"
 }
