@@ -17,12 +17,6 @@ Halle and I each built features 1 to 5 on our own branches. We reviewed each oth
 | 6. Remove the repeated Call button | Not built                                                             | [#11](https://github.com/halledotse22/amas_plant_corner/pull/11)                 | Halle's                                              |
 | 7. Own improvement (each)          | FAQ, [#20](https://github.com/halledotse22/amas_plant_corner/pull/20) | Ask about this, [#23](https://github.com/halledotse22/amas_plant_corner/pull/23) | Both                                                 |
 
-Follow-ups I made after the main merges:
-
-- [#26](https://github.com/halledotse22/amas_plant_corner/pull/26): the shop page still had the old Dim tick box, so I gave it the same remembered Dim button as the home page.
-- [#27](https://github.com/halledotse22/amas_plant_corner/pull/27): removed the "!" before each form error, because the error text already says what is wrong.
-- [#28](https://github.com/halledotse22/amas_plant_corner/pull/28): the FAQ now opens one question at a time and sits below Ask Ama.
-
 Still open: [#24](https://github.com/halledotse22/amas_plant_corner/pull/24), the findings from an automated code review.
 
 ## 1. My decisions
