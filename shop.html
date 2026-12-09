@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Lets the phone match its browser bar and scrollbars to the page in light or dark -->
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#F4EEE2"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#1C1915"
+      media="(prefers-color-scheme: dark)"
+    />
+    <title>What Ama sells | Ama's Plant Corner</title>
+    <meta
+      name="description"
+      content="Houseplants, pots, soil and accessories at Ama's Plant Corner, 14 Okaishie Lane, Accra, with prices in cedis."
+    />
+    <meta property="og:title" content="What Ama sells | Ama's Plant Corner" />
+    <meta
+      property="og:description"
+      content="Houseplants, pots, soil and accessories at Ama's Plant Corner, 14 Okaishie Lane, Accra."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Nunito+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Feature 2: apply a saved Dim choice before the page paints, so there is no flash of the wrong colours -->
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("apc-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Storage is blocked (some private modes): the page follows the phone.
+      }
+    </script>
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Seasonal promotion: hidden until promotions.js finds one running today.
+         Promotions and their dates are listed in promotions.js. -->
+    <aside
+      id="promo-banner"
+      class="promo-banner"
+      aria-label="Seasonal promotion"
+      hidden
+    >
+      <div class="container">
+        <p>
+          <strong class="promo-title"></strong>
+          <span class="promo-text"></span>
+        </p>
+      </div>
+    </aside>
+    <!-- Loaded straight after the banner, so it appears before the rest of the page is drawn and nothing jumps down -->
+    <script src="promotions.js"></script>
+
+    <!-- Feature 2: same Dim button as index.html (js/display.js); the tick box is the no-JavaScript fallback -->
+    <aside class="dim-switch" aria-label="Display options">
+      <div class="container">
+        <button
+          type="button"
+          class="dim-toggle"
+          data-js="theme-toggle"
+          aria-pressed="false"
+          aria-describedby="dim-hint"
+          hidden
+        >
+          <span class="dim-track" aria-hidden="true"></span>
+          Dim this page
+        </button>
+        <label class="dim-label">
+          <input type="checkbox" id="dim-page" aria-describedby="dim-hint" />
+          Dim this page
+        </label>
+        <p id="dim-hint" class="hint">
+          Softer colours, easier on sensitive eyes.
+        </p>
+        <p class="visually-hidden" role="status" data-js="theme-status"></p>
+      </div>
+    </aside>
+
+    <!-- Same top bar as index.html; the section links point back to the home page -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="index.html">Ama's Plant Corner</a>
+
+        <div class="header-actions">
+          <nav id="site-menu" class="site-nav" aria-label="Main navigation">
+            <a class="menu-close" href="#menu-toggle">Close menu</a>
+            <ul class="nav-list">
+              <li><a href="index.html#what-we-sell">Shop</a></li>
+              <li><a href="index.html#plant-care-tips">Care tips</a></li>
+              <li><a href="index.html#ask-ama">Ask Ama</a></li>
+              <li><a href="index.html#faq">Questions</a></li>
+            </ul>
+          </nav>
+
+          <!-- 0244 000 000 is the placeholder number from the brief. Replace it with Ama's real number before launch. -->
+          <a class="btn btn-moss" href="tel:+233244000000">Call</a>
+
+          <a
+            id="menu-toggle"
+            class="menu-toggle"
+            href="#site-menu"
+            aria-controls="site-menu"
+          >
+            <span class="menu-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Menu</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="container">
+      <section class="shop-page" aria-labelledby="shop-page-heading">
+        <a class="back-link" href="index.html#what-we-sell"
+          >Back to the home page</a
+        >
+
+        <!-- shop.js changes this heading to the category being shown -->
+        <h1 id="shop-page-heading" data-js="shop-heading">What Ama sells</h1>
+
+        <!-- Ordinary links, so the Back button works and a category can be shared -->
+        <nav class="shop-tabs" aria-label="Categories" data-js="shop-tabs">
+          <ul>
+            <li><a href="shop.html">Everything</a></li>
+            <li><a href="shop.html?category=houseplants">Houseplants</a></li>
+            <li><a href="shop.html?category=pots">Pots &amp; Planters</a></li>
+            <li>
+              <a href="shop.html?category=soil">Soil &amp; Accessories</a>
+            </li>
+          </ul>
+        </nav>
+
+        <p class="shop-status" role="status" data-js="shop-status"></p>
+
+        <noscript>
+          <p class="shop-noscript">
+            The list of items needs JavaScript, which is not running in your
+            browser. You can
+            <a href="index.html">go back to the home page</a>, call Ama on
+            <a href="tel:+233244000000">0244 000 000</a> or
+            <a
+              href="https://wa.me/233244000000?text=Hello%20Ama%2C%20what%20do%20you%20have%20in%20stock%3F"
+              >ask her on WhatsApp</a
+            >
+            what is in stock.
+          </p>
+        </noscript>
+
+        <!-- shop.js fills this with the items in data/products.js -->
+        <div class="shop-grid" data-js="shop-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>14 Okaishie Lane, Accra</p>
+        <p>&copy; 2026 Ama's Plant Corner. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

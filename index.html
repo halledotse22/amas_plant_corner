@@ -36,6 +36,18 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <!-- Feature 2: apply a saved Dim choice before the page paints, so there is no flash of the wrong colours -->
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("apc-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Storage is blocked (some private modes): the page follows the phone.
+      }
+    </script>
+    <script type="module" src="js/main.js"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -58,10 +70,21 @@
     <!-- Loaded straight after the banner, so it appears before the rest of the page is drawn and nothing jumps down -->
     <script src="promotions.js"></script>
 
-    <!-- Lab 2 additional improvement. "Dim this page": a tick box that switches the page to dark colours.
-         Screen readers announce its checked state; there is no aria-live message, because that would need JavaScript. -->
+    <!-- Feature 2: "Dim this page". With JavaScript, an on/off button that remembers the choice (js/display.js).
+         Without JavaScript, the Lab 2 tick box still works through CSS :has(), but does not remember. -->
     <aside class="dim-switch" aria-label="Display options">
       <div class="container">
+        <button
+          type="button"
+          class="dim-toggle"
+          data-js="theme-toggle"
+          aria-pressed="false"
+          aria-describedby="dim-hint"
+          hidden
+        >
+          <span class="dim-track" aria-hidden="true"></span>
+          Dim this page
+        </button>
         <label class="dim-label">
           <input type="checkbox" id="dim-page" aria-describedby="dim-hint" />
           Dim this page
@@ -69,6 +92,7 @@
         <p id="dim-hint" class="hint">
           Softer colours, easier on sensitive eyes.
         </p>
+        <p class="visually-hidden" role="status" data-js="theme-status"></p>
       </div>
     </aside>
 
@@ -79,12 +103,22 @@
 
         <div class="header-actions">
           <!-- On phones this list is a pop-up panel, opened by the menu icon below. On wider screens it shows in the bar. -->
-          <nav id="site-menu" class="site-nav" aria-label="Main navigation">
+          <nav
+            id="site-menu"
+            class="site-nav"
+            aria-label="Main navigation"
+            data-js="nav-menu"
+          >
             <a class="menu-close" href="#menu-toggle">Close menu</a>
+            <!-- Feature 5: with JavaScript, a real button replaces the link above (js/nav.js) -->
+            <button type="button" class="menu-close" data-js="nav-close" hidden>
+              Close menu
+            </button>
             <ul class="nav-list">
               <li><a href="#what-we-sell">Shop</a></li>
               <li><a href="#plant-care-tips">Care tips</a></li>
               <li><a href="#ask-ama">Ask Ama</a></li>
+              <li><a href="#faq">Questions</a></li>
             </ul>
           </nav>
 
@@ -97,13 +131,26 @@
                No aria-expanded: without JavaScript it cannot change to "true", and a fixed "false" would be wrong while the menu is open. -->
           <a
             id="menu-toggle"
-            class="menu-toggle"
+            class="menu-toggle menu-link"
             href="#site-menu"
             aria-controls="site-menu"
           >
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Menu</span>
           </a>
+
+          <!-- Phone menu with JavaScript (js/nav.js): this button replaces the link above.
+               CSS shows it only once main.js has added class="js" to <html>. -->
+          <button
+            class="menu-toggle menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-menu"
+            data-js="nav-toggle"
+          >
+            <span class="menu-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Menu</span>
+          </button>
         </div>
       </div>
     </header>
@@ -178,7 +225,11 @@
               loading="lazy"
             />
             <div class="card-body">
-              <h3>Houseplants</h3>
+              <h3>
+                <a class="card-link" href="shop.html?category=houseplants"
+                  >Houseplants</a
+                >
+              </h3>
               <p class="price">From GH&#x20B5; 25</p>
             </div>
           </li>
@@ -193,7 +244,11 @@
               loading="lazy"
             />
             <div class="card-body">
-              <h3>Pots &amp; Planters</h3>
+              <h3>
+                <a class="card-link" href="shop.html?category=pots"
+                  >Pots &amp; Planters</a
+                >
+              </h3>
               <p class="price">From GH&#x20B5; 15</p>
             </div>
           </li>
@@ -208,7 +263,11 @@
               loading="lazy"
             />
             <div class="card-body">
-              <h3>Soil &amp; Accessories</h3>
+              <h3>
+                <a class="card-link" href="shop.html?category=soil"
+                  >Soil &amp; Accessories</a
+                >
+              </h3>
               <p class="price">From GH&#x20B5; 10</p>
             </div>
           </li>
@@ -226,53 +285,119 @@
           <p>Tap a topic to read Ama's care guide for that type of plant.</p>
         </div>
 
+        <!-- Feature 4: every guide has the same three parts (Light, Water, Watch out for), so customers can compare plants at a glance.
+             Still no JavaScript: name="care-guide" opens one guide at a time. -->
         <div class="care-list">
           <details class="care-item" name="care-guide">
             <summary class="care-summary">
               <span class="care-title">Houseplants</span>
             </summary>
-            <p class="care-content">
-              Most houseplants prefer indirect sunlight and do well near a
-              window that does not get direct afternoon sun. Water when the top
-              inch of soil feels dry, usually every 5 to 7 days. Avoid leaving
-              them in standing water as this causes root rot.
-            </p>
+            <dl class="care-content care-facts">
+              <div class="care-fact care-fact-light">
+                <dt>Light</dt>
+                <dd>
+                  Bright, indirect light. A spot near a window that doesn't get
+                  direct afternoon sun is ideal.
+                </dd>
+              </div>
+              <div class="care-fact care-fact-water">
+                <dt>Water</dt>
+                <dd>
+                  When the top 2 to 3 cm of soil feels dry, usually every 5 to 7
+                  days.
+                </dd>
+              </div>
+              <div class="care-fact care-fact-watch">
+                <dt>Watch out for</dt>
+                <dd>
+                  Standing water. It causes root rot, so empty the saucer after
+                  watering.
+                </dd>
+              </div>
+            </dl>
           </details>
 
           <details class="care-item" name="care-guide">
             <summary class="care-summary">
               <span class="care-title">Succulents &amp; Cacti</span>
             </summary>
-            <p class="care-content">
-              Succulents and cacti store water in their leaves and stems, so
-              they need very little watering. Water deeply once every two to
-              three weeks and let the soil dry out completely between waterings.
-              They love bright, direct sunlight.
-            </p>
+            <dl class="care-content care-facts">
+              <div class="care-fact care-fact-light">
+                <dt>Light</dt>
+                <dd>Bright, direct sunlight. A sunny windowsill is perfect.</dd>
+              </div>
+              <div class="care-fact care-fact-water">
+                <dt>Water</dt>
+                <dd>
+                  Deeply, once every 2 to 3 weeks. Let the soil dry out
+                  completely in between.
+                </dd>
+              </div>
+              <div class="care-fact care-fact-watch">
+                <dt>Watch out for</dt>
+                <dd>
+                  Overwatering. They store water in their leaves and stems, so
+                  soggy soil rots them.
+                </dd>
+              </div>
+            </dl>
           </details>
 
           <details class="care-item" name="care-guide">
             <summary class="care-summary">
               <span class="care-title">Tropical Plants</span>
             </summary>
-            <p class="care-content">
-              Tropical plants like high humidity and warm temperatures. Mist the
-              leaves regularly or place a tray of water near the plant to keep
-              moisture in the air. Keep away from cold drafts and air
-              conditioning vents.
-            </p>
+            <dl class="care-content care-facts">
+              <div class="care-fact care-fact-light">
+                <dt>Light</dt>
+                <dd>Bright, indirect light, in a warm spot.</dd>
+              </div>
+              <div class="care-fact care-fact-water">
+                <dt>Water</dt>
+                <dd>
+                  Keep the soil lightly moist. Mist the leaves often, or stand a
+                  tray of water nearby, for humidity.
+                </dd>
+              </div>
+              <div class="care-fact care-fact-watch">
+                <dt>Watch out for</dt>
+                <dd>
+                  Cold draughts and air conditioning vents. Keep them well away
+                  from both.
+                </dd>
+              </div>
+            </dl>
           </details>
 
           <details class="care-item" name="care-guide">
             <summary class="care-summary">
               <span class="care-title">Outdoor Plants</span>
             </summary>
-            <p class="care-content">
-              Outdoor plants need regular watering, especially in the dry
-              season. Water in the early morning or late evening to reduce
-              evaporation. Feed with a general-purpose fertiliser every four to
-              six weeks during the growing season.
-            </p>
+            <dl class="care-content care-facts">
+              <div class="care-fact care-fact-light">
+                <dt>Light</dt>
+                <dd>
+                  Most like full sun to part shade. Ask Ama about a particular
+                  plant.
+                </dd>
+              </div>
+              <div class="care-fact care-fact-water">
+                <dt>Water</dt>
+                <dd>
+                  Regularly, more often in the dry season. Water early in the
+                  morning or late in the evening, so less is lost to the heat.
+                  Feed with a general-purpose fertiliser every 4 to 6 weeks in
+                  the growing season.
+                </dd>
+              </div>
+              <div class="care-fact care-fact-watch">
+                <dt>Watch out for</dt>
+                <dd>
+                  Pots drying out fast in the harmattan. Check the soil every
+                  day.
+                </dd>
+              </div>
+            </dl>
           </details>
         </div>
       </section>
@@ -322,8 +447,153 @@
               >Or call Ama on 0244 000 000</a
             >
           </div>
+
+          <!-- Feature 1: hidden until js/form.js runs, because without JavaScript the form has nowhere to send. WhatsApp and Call above still work -->
+          <form
+            id="contact-form"
+            class="contact-form"
+            data-js="contact-form"
+            novalidate
+            hidden
+          >
+            <h3 class="contact-form-title">Or leave Ama a message</h3>
+            <p class="hint">All three boxes are needed.</p>
+
+            <div class="field">
+              <label class="field-label" for="visitor-name">Your name</label>
+              <input
+                id="visitor-name"
+                class="field-input"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                aria-describedby="visitor-name-error"
+              />
+              <p id="visitor-name-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="visitor-reply"
+                >Phone number or email</label
+              >
+              <p id="visitor-reply-hint" class="hint">
+                So Ama can reply to you, for example 024 400 0000.
+              </p>
+              <input
+                id="visitor-reply"
+                class="field-input"
+                name="reply"
+                type="text"
+                autocomplete="tel"
+                required
+                aria-describedby="visitor-reply-hint visitor-reply-error"
+              />
+              <p id="visitor-reply-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="visitor-question"
+                >Your question</label
+              >
+              <textarea
+                id="visitor-question"
+                class="field-input"
+                name="message"
+                rows="4"
+                required
+                aria-describedby="visitor-question-error"
+                data-js="contact-message"
+              ></textarea>
+              <p id="visitor-question-error" class="field-error" hidden></p>
+            </div>
+
+            <button class="btn btn-moss contact-submit" type="submit">
+              Send message
+            </button>
+            <div
+              class="contact-status"
+              role="status"
+              data-js="contact-status"
+            ></div>
+          </form>
         </section>
       </div>
+
+      <!-- Feature 7: answers to the questions Ama is asked most, so customers are not left waiting on WhatsApp. Plain <details>, no JavaScript -->
+      <section id="faq" class="section-stack" aria-labelledby="faq-heading">
+        <div class="section-intro">
+          <h2 id="faq-heading">Questions people ask Ama</h2>
+          <p>
+            Quick answers about delivery, paying and choosing plants, any time
+            of day.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" name="faq">
+            <summary class="faq-summary">Do you deliver?</summary>
+            <p class="faq-answer">
+              Yes, anywhere in Accra, usually within 1 to 2 days. Message Ama
+              with your area and she will tell you the delivery price and day.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-summary">How can I pay?</summary>
+            <p class="faq-answer">
+              Cash or mobile money (MTN MoMo or Telecel Cash), in the shop or
+              before your delivery leaves.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-summary">
+              Can I order without coming in?
+            </summary>
+            <p class="faq-answer">
+              Yes. Message Ama on WhatsApp with what you would like, or call
+              0244 000 000, and she will confirm the price and delivery.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-summary">Can I return a plant?</summary>
+            <p class="faq-answer">
+              If a plant arrives unhealthy, send Ama a photo within 3 days and
+              she will replace it. Pots and accessories can be swapped within 7
+              days if they are unused.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-summary">
+              Which plants are easy for beginners?
+            </summary>
+            <p class="faq-answer">
+              The snake plant, golden pothos and spider plant cope with low
+              light and the odd missed watering, so they are a good place to
+              start.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-summary">
+              Are your plants safe for pets and children?
+            </summary>
+            <p class="faq-answer">
+              The spider plant is safe for cats, dogs and children. The golden
+              pothos, snake plant, peace lily and monstera can upset a pet or
+              child who chews them, so keep those out of reach.
+            </p>
+          </details>
+        </div>
+
+        <p class="faq-more">
+          Question not here? <a href="#ask-ama">Ask Ama above</a> and she will
+          reply.
+        </p>
+      </section>
     </main>
 
     <!-- 6. Slim footer -->
