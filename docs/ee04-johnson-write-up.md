@@ -17,8 +17,6 @@ Halle and I each built features 1 to 5 on our own branches. We reviewed each oth
 | 6. Remove the repeated Call button | Not built                                                             | [#11](https://github.com/halledotse22/amas_plant_corner/pull/11)                 | Halle's                                              |
 | 7. Own improvement (each)          | FAQ, [#20](https://github.com/halledotse22/amas_plant_corner/pull/20) | Ask about this, [#23](https://github.com/halledotse22/amas_plant_corner/pull/23) | Both                                                 |
 
-Still open: [#24](https://github.com/halledotse22/amas_plant_corner/pull/24), the findings from an automated code review.
-
 ## 1. My decisions
 
 ### What I found on the site
