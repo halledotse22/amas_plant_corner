@@ -1,155 +1,172 @@
 # EE-04 Write-up: Johnson
 
 **Pair:** Halle (`halledotse22`) and Johnson (`JohnsonWalker-cmd`)
-**Plan we agreed before starting:** [`docs/ee04-shared-contract.md`](https://github.com/halledotse22/amas_plant_corner/pull/9)
+**Shared contract:** [`docs/ee04-shared-contract.md`](https://github.com/halledotse22/amas_plant_corner/pull/9)
 
-> **Status:** Halle and I each built features 1 to 5 on our own branches, reviewed each other's pull requests, and chose one version of each feature for the final site. The version we kept is marked in the table below. The pull request we didn't keep was closed with the reason, and the review comments on both stay visible.
+Halle and I each built features 1 to 5 on our own branches. We reviewed each other's pull requests and then kept one version of each feature. The pull requests we didn't keep were closed, and their review comments are still visible. GitHub shows my navigation PR, #18, as merged: its branch was merged into Halle's #15 while we resolved conflicts, but only Halle's menu code is on the site.
 
 ## Pull requests
 
-| Feature                            | Mine                                                             | Halle's                                                          | Kept         |
-| ---------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ------------ |
-| 1. Ask Ama form                    | [#22](https://github.com/halledotse22/amas_plant_corner/pull/22) | [#21](https://github.com/halledotse22/amas_plant_corner/pull/21) | _to fill in_ |
-| 2. Dim button                      | [#19](https://github.com/halledotse22/amas_plant_corner/pull/19) | [#13](https://github.com/halledotse22/amas_plant_corner/pull/13) | _to fill in_ |
-| 3. What Ama sells category pages   | [#16](https://github.com/halledotse22/amas_plant_corner/pull/16) | [#12](https://github.com/halledotse22/amas_plant_corner/pull/12) | _to fill in_ |
-| 4. Care guide format               | [#17](https://github.com/halledotse22/amas_plant_corner/pull/17) | [#14](https://github.com/halledotse22/amas_plant_corner/pull/14) | _to fill in_ |
-| 5. Navigation                      | [#18](https://github.com/halledotse22/amas_plant_corner/pull/18) | [#15](https://github.com/halledotse22/amas_plant_corner/pull/15) | _to fill in_ |
-| 6. Remove the repeated Call button | Not built                                                        | [#11](https://github.com/halledotse22/amas_plant_corner/pull/11) | Halle's      |
-| 7. Own improvement (each)          | FAQ, [#20](https://github.com/halledotse22/amas_plant_corner/pull/20) | Ask about this, [#23](https://github.com/halledotse22/amas_plant_corner/pull/23) | Both         |
+| Feature                            | Mine                                                                  | Halle's                                                                          | Kept                                                 |
+| ---------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 1. Ask Ama form                    | [#22](https://github.com/halledotse22/amas_plant_corner/pull/22)      | [#21](https://github.com/halledotse22/amas_plant_corner/pull/21)                 | Mine                                                 |
+| 2. Dim button                      | [#19](https://github.com/halledotse22/amas_plant_corner/pull/19)      | [#13](https://github.com/halledotse22/amas_plant_corner/pull/13)                 | Halle's                                              |
+| 3. What Ama sells category pages   | [#16](https://github.com/halledotse22/amas_plant_corner/pull/16)      | [#12](https://github.com/halledotse22/amas_plant_corner/pull/12)                 | Mine                                                 |
+| 4. Care guide format               | [#17](https://github.com/halledotse22/amas_plant_corner/pull/17)      | [#14](https://github.com/halledotse22/amas_plant_corner/pull/14)                 | Halle's                                              |
+| 5. Navigation                      | [#18](https://github.com/halledotse22/amas_plant_corner/pull/18)      | [#15](https://github.com/halledotse22/amas_plant_corner/pull/15)                 | Halle's                                              |
+| 6. Remove the repeated Call button | Not built                                                             | [#11](https://github.com/halledotse22/amas_plant_corner/pull/11)                 | Halle's                                              |
+| 7. Own improvement (each)          | FAQ, [#20](https://github.com/halledotse22/amas_plant_corner/pull/20) | Ask about this, [#23](https://github.com/halledotse22/amas_plant_corner/pull/23) | Both                                                 |
 
-Also: [#9](https://github.com/halledotse22/amas_plant_corner/pull/9), the shared contract, and `fix/code-review-findings`, the open findings from an automated code review.
+Follow-ups I made after the main merges:
 
-## 1. What I found on the site
+- [#26](https://github.com/halledotse22/amas_plant_corner/pull/26): the shop page still had the old Dim tick box, so I gave it the same remembered Dim button as the home page.
+- [#27](https://github.com/halledotse22/amas_plant_corner/pull/27): removed the "!" before each form error, because the error text already says what is wrong.
+- [#28](https://github.com/halledotse22/amas_plant_corner/pull/28): the FAQ now opens one question at a time and sits below Ask Ama.
 
-The site loaded and looked finished, but nothing a customer tried to do worked:
+Still open: [#24](https://github.com/halledotse22/amas_plant_corner/pull/24), the findings from an automated code review.
 
-- **The form went nowhere.** The Lab form reloaded the page and sent nothing, and it had since been taken off the page. This is exactly what Ama describes: customers say they sent her a message and never heard back.
-- **The menu wasn't a real button.** On phones, the menu was a `:target` link. Screen readers couldn't tell whether it was open, it didn't close with Escape or an outside click, and nothing showed which section you were in.
-- **Dim forgot the choice.** "Dim this page" was a tick box that reset on every reload, and it was hidden on phones already in dark mode.
-- **The What Ama sells cards led nowhere.** Customers could see three categories, but not what was for sale or what anything cost.
-- **The care guides were hard to scan.** Each guide was one paragraph covering different things in a different order. Tropical Plants had no light advice, and Outdoor Plants had no light advice and no warning.
-- **The Find us card repeated the Call button** from the header.
-- **Common questions had no answers.** Nothing said whether Ama delivers, how to pay or whether plants can be returned, so every customer with those questions had to message her and wait.
+## 1. My decisions
 
-## 2. What I chose to address and why
+### What I found on the site
 
-Halle and I listed these findings together and turned them into a shared contract before writing any code. It fixes file names, `data-js` hooks, function names and the behaviour each feature must have, so the merge conflicts left are about real choices, not two names for the same thing. Then each of us built the features separately, so each review compares two real attempts.
+The site looked finished, but most of the things a customer would try to do did not work:
 
-- **Feature 1, the form,** comes first: it is the problem Ama raised. A message must never seem to send and then go nowhere.
-- **Features 2, 3 and 5** turn things that only looked interactive into things that work: a button that remembers, cards that open, and a menu that behaves like a menu.
-- **Feature 4** is HTML and CSS only, but it makes the advice usable. A first-time plant owner can go straight to Water.
-- **Feature 6** I didn't build. It was a one-line fix, and Halle's version was already merged, so a second copy would only cause a conflict.
-- **Feature 7** is the FAQ (section 4). We checked our ideas first so they don't overlap: mine answers questions before they are asked, and Halle's helps a customer ask about one item.
+- **The form sent nothing.** The Lab form reloaded the page and had since been removed. This matches Ama's complaint that customers say they messaged her and never heard back.
+- **The phone menu was a link, not a button.** Screen readers could not tell if it was open, and it did not close with Escape or a click outside.
+- **Dim did not remember the choice.** It was a tick box that reset on every reload.
+- **The What Ama sells cards went nowhere.** Customers could not see what was for sale or what it cost.
+- **The care guides were hard to scan.** Each guide was one paragraph, and some were missing light advice or a warning.
+- **The Find us card repeated the header's Call button.**
+- **Common questions had no answers.** Nothing said if Ama delivers, how to pay or if plants can be returned.
 
-The contract changed during review where the code was better than the plan, and each change is recorded on #9:
+### What I chose to address and why
 
-- **Dim** follows the phone's light or dark setting until the visitor chooses. Halle's version did this, and a dark-mode phone no longer gets a bright page first.
-- **The form button** uses `aria-disabled`, not `disabled`, so keyboard focus stays on it while sending.
-- **New shared hooks:** `ask-about` (each shop renders the button for Halle's feature 7), `contact-whatsapp` and `nav-close`.
+Before writing any code, Halle and I agreed a shared contract. It sets the file names, `data-js` hooks, function names and the behaviour each feature must have. This meant that when we compared our versions, we were comparing real choices, not two names for the same thing.
 
-## 3. What the behaviour does under the surface
+- **Feature 1, the form,** came first, because it is the problem Ama raised. A message should never look sent when it was not.
+- **Features 2, 3 and 5** make things that only looked interactive actually work.
+- **Feature 4** needs only HTML and CSS, but it makes the advice easy to find.
+- **Feature 6** I did not build. It was a one-line fix and Halle's version was already merged.
+- **Feature 7** is my FAQ (section 4). Halle and I checked our ideas first so they would not overlap.
 
-### Shared structure
+We changed the contract during review when the code turned out better than the plan:
 
-- **One entry point.** Both pages load `js/main.js` as a module. It adds the `js` class to `<html>`, then starts each feature through its init function. `main.js` holds no feature code.
-- **Each feature starts inside `try/catch`.** The `js` class has already hidden the no-JavaScript fallbacks, so if one feature failed and stopped the rest, those features would be dead with no fallback.
-- **Each init function stops when its element isn't on the page,** so one `main.js` serves both pages. Nothing runs when a file is imported.
-- **JavaScript finds elements by `data-js`, never by class.** Classes are for CSS and safe to rename. A `data-js` hook tells the next person that code depends on it.
-- **The fallbacks stay.** The `:target` menu, the Dim tick box and `<details>` still work if JavaScript fails to load.
-- **Results are announced** in `role="status"` elements, and data is written with `textContent`, never `innerHTML`.
+- **Dim** follows the phone's light or dark setting until the visitor chooses. This came from Halle's version.
+- **The form button** uses `aria-disabled` instead of `disabled`, so keyboard focus stays on it while sending.
+- **New shared hooks:** `ask-about`, `contact-whatsapp` and `nav-close`.
 
-### Feature 1: Ask Ama form ([#22](https://github.com/halledotse22/amas_plant_corner/pull/22))
+### What the behaviour does under the surface
 
-- **One rule per box.** The name is required. The reply box is checked as an email when it contains `@`, and otherwise as a phone number of 9 to 15 digits. The question needs at least 5 characters.
-- **Checked before sending.** Wrong boxes get `aria-invalid`, and each error is linked to its box with `aria-describedby`, so a screen reader reads them together. Focus moves to the first wrong box. A box marked wrong is checked again as the customer types, so the error clears once it's fixed. The "!" before each error is hidden from screen readers, because the error's words already say what's wrong.
-- **While sending,** the button gets `aria-disabled` and reads "Sending...", and repeat clicks are ignored.
-- **Only one file talks to the form service.** `js/send-message.js` exports `sendMessage(formData)`, so connecting a real service changes one file. For now it's a placeholder that fails when the address has `?send=fail`, so the failure path can be tested.
-- **On success,** a thank-you names the customer and the form clears.
-- **On failure,** nothing typed is lost, the button works again, and a WhatsApp link opens with the question already typed in.
+**Shared structure**
 
-### Feature 2: Dim button ([#19](https://github.com/halledotse22/amas_plant_corner/pull/19))
+- Both pages load one script, `js/main.js`. It adds a `js` class to `<html>` and starts each feature through its init function.
+- Each feature starts inside `try/catch`, so an error in one feature cannot stop the others.
+- Each init function does nothing if its part of the page is missing. This lets one `main.js` work on both pages.
+- JavaScript finds elements by `data-js`, not by class. Classes are for styling and can be renamed safely.
+- The no-JavaScript versions still work: the `:target` menu, the Dim tick box and `<details>`.
+- Results are announced in `role="status"` elements, and text is written with `textContent`, never `innerHTML`.
 
-- **One button** with `aria-pressed`, drawn as a switch with CSS.
-- **Remembered** in `localStorage` under `apc-theme`, as `"light"` or `"dark"`.
-- **No flash.** A small inline script in `<head>` applies a saved choice before the page is drawn. With nothing saved, or storage blocked, it leaves `data-theme` unset and the page follows the phone. The button follows the phone too, and keeps up if the phone switches.
+**Feature 1: Ask Ama form ([#22](https://github.com/halledotse22/amas_plant_corner/pull/22))**
 
-### Feature 3: What Ama sells category pages ([#16](https://github.com/halledotse22/amas_plant_corner/pull/16))
+- The name is required. The reply box is checked as an email if it contains `@`, and otherwise as a phone number of 9 to 15 digits. The question needs at least 5 characters.
+- Wrong boxes get `aria-invalid`, and each error is linked to its box with `aria-describedby`. Focus moves to the first wrong box, and the error clears as soon as it is fixed.
+- While sending, the button reads "Sending..." and extra clicks are ignored.
+- Only `js/send-message.js` talks to the form service, so connecting a real service means changing one file. For now it is a placeholder that fails when the address contains `?send=fail`, so the failure can be tested.
+- On success, a thank-you message uses the customer's name and the form clears.
+- On failure, nothing typed is lost, and a WhatsApp link opens with the question already filled in.
 
-- **Whole-card links.** Each card's heading links to `shop.html?category=...` and is stretched over the card with CSS, so screen readers still hear one link.
-- **One stock list,** `js/data/products.js`, shared by both shops.
-- **`initShop()`** reads `?category=` with `URLSearchParams`. A wrong or missing category shows everything, so the page is never blank, and an empty category links to the form.
-- **Tabs are ordinary links** with `aria-current="page"`, so Back works and links can be shared.
-- **Each item has an "Ask about this" button** (the `ask-about` hook). Halle's feature 7 handles the click, and the button stays hidden until her script is running, so it never appears without working.
-- **Photos** are 800 × 800 and under 100 KB, because many customers browse on mobile data.
+**Feature 2: Dim button ([#19](https://github.com/halledotse22/amas_plant_corner/pull/19), not kept)**
 
-### Feature 4: Care guide format ([#17](https://github.com/halledotse22/amas_plant_corner/pull/17))
+- One button with `aria-pressed`, styled as a switch.
+- The choice is saved in `localStorage` under `apc-theme`.
+- A small script in `<head>` applies the saved choice before the page is drawn, so there is no flash.
 
-- **The same three parts in every guide:** Light, Water and Watch out for, as a description list, so screen readers hear each label with its advice.
-- **Layout:** stacked on phones, side by side from 768px.
-- **One guide at a time:** `<details name="care-guide">`, with no JavaScript.
+**Feature 3: What Ama sells category pages ([#16](https://github.com/halledotse22/amas_plant_corner/pull/16))**
 
-### Feature 5: Navigation ([#18](https://github.com/halledotse22/amas_plant_corner/pull/18))
+- Each card links to `shop.html?category=...`. The whole card can be clicked, but screen readers hear only one link.
+- One stock list, `js/data/products.js`, is used by the shop page.
+- `initShop()` reads the category from the address with `URLSearchParams`. A missing or wrong category shows everything, so the page is never blank.
+- The category tabs are normal links, so the Back button works and links can be shared.
+- Each item has an "Ask about this" button, which stays hidden until Halle's feature 7 script is running.
+- Photos are 800 × 800 and under 100 KB, because many customers use mobile data.
 
-- **A real button** with `aria-expanded`, which turns into a ✕ while the menu is open.
-- **Closes the ways people expect:** Escape (focus returns to the button), a click outside, choosing a section, or tabbing out.
-- **Shows where you are.** On scroll, at most once per frame, the section crossing the middle of the screen gets `aria-current` on its link. Ask Ama is too close to the bottom to reach the middle, so it's marked once the page reaches the end.
+**Feature 4: Care guide format ([#17](https://github.com/halledotse22/amas_plant_corner/pull/17), not kept)**
 
-## 4. My additional improvement: FAQ ([#20](https://github.com/halledotse22/amas_plant_corner/pull/20))
+- Every guide has the same three parts: Light, Water and Watch out for.
+- Only one guide opens at a time, using `<details name="care-guide">`, with no JavaScript.
 
-**What it is.** A "Questions people ask Ama" section (`#faq`) answering the six questions customers ask most: delivery, payment, ordering without coming in, returns, beginner plants, and plants safe for pets and children. Each is a `<details>`, there's a "Questions" link in the menu, and a line at the end points to the form for anything else.
+**Feature 5: Navigation ([#18](https://github.com/halledotse22/amas_plant_corner/pull/18), not kept)**
 
-**The gap it fills.** The site said where the shop is and when it opens, but nothing about delivery, payment, returns or which plants suit a customer. The only way to find out was to message Ama and wait, often after hours. Customers with pets or small children couldn't tell which plants were safe, so they either didn't buy or bought the wrong one.
+- A real Menu button with `aria-expanded`.
+- It closes on Escape, a click outside, choosing a section, or tabbing out.
+- The link for the section on screen is marked with `aria-current`. Ask Ama is marked when the page reaches the bottom, because it is too short to reach the middle of the screen.
 
-**Why it belongs permanently.** These questions never go away: every new customer has them. Answering them on the site gives an answer straight away, at any hour, and saves Ama typing the same replies. When a policy changes, she updates one answer instead of repeating it in every chat. It also helps feature 1: the messages that reach the form are the ones that really need her.
+## 2. Quality checks and conventions
 
-**How it works.** HTML and CSS only, so it works with JavaScript off and has nothing to break. Several answers can be open at once, so customers can compare.
+- Every branch follows our EE-03 conventions: created from `develop`, merged back through a pull request, named like `feature/short-description`, with Conventional Commit messages such as `feat(form): ...` and `fix(shop): ...`.
+- `npm run check` (ESLint, Prettier and html-validate) and `npm run build` pass locally and in CI. html-validate checks both `index.html` and `shop.html`.
+- Each pull request description explains what changed, why, how it works, how to test it, and what happens without JavaScript.
 
-## 5. My review of Halle's pull requests
+## 3. My review of Halle's pull requests
 
-I tested each pull request in the browser from a separate copy of her branch and checked it against the contract. Each comment sits on the line it is about and is labelled **Must fix before merge** or **Note for later**. When she pushed fixes, I checked each one in the code and, where it changes behaviour, in the browser again.
+I tested each pull request in the browser and checked it against the contract. I labelled each comment **Blocking**, **Optional** or **Note for later**. When Halle pushed fixes, I checked them again.
 
-**How I drew the line.** _Must fix_ is for something a customer would hit, something that fails silently, or something that breaks a rule we agreed in the contract, because the other version follows that rule and the merged site would be inconsistent. _Note for later_ is for something that works today but could be clearer, sturdier or easier to maintain, where waiting costs nothing.
+**How I decided.** _Blocking_ means a customer would hit the problem, it fails silently, or it breaks a rule in our contract, so it must be fixed before merge. _Optional_ means it works today, but a small change would make it clearer, more accessible or easier to maintain; the author decides. _Note for later_ means it is worth knowing but doesn't belong in this pull request, so waiting costs nothing.
 
 ### [#12](https://github.com/halledotse22/amas_plant_corner/pull/12): shop (feature 3)
 
-- **Must fix:** the categories opened on the same page, but the contract describes `shop.html?category=`. _Resolved:_ rebuilt as category pages, and CI now checks `shop.html`.
-- **Must fix:** the "Ask about this" button had no click handler, so it did nothing. _Resolved:_ it is hidden until her feature 7 script is running.
-- **Must fix:** the photos were 165 to 537 KB, and one wasn't square. _Resolved:_ all are now 800 × 800 and under 100 KB.
-- **Notes:** price rounding (`maximumFractionDigits: 0` would show GH₵12.50 as GH₵13), `aria-live` instead of `role="status"`, and the empty-category message not linking to the form. _All resolved._ Prices now use `trailingZeroDisplay: "stripIfInteger"`, which fits both our concerns.
+- **Blocking:** the categories opened on the same page, but the contract says `shop.html?category=`. _Fixed._
+- **Blocking:** the "Ask about this" button did nothing when clicked. _Fixed:_ it is hidden until her feature 7 script runs.
+- **Blocking:** the photos were 165 to 537 KB, and one was not square. _Fixed:_ all are now 800 × 800 and under 100 KB.
+- **Optional:** prices could round wrongly (GH₵12.50 would show as GH₵13), it used `aria-live` instead of `role="status"`, and the empty-category message did not link to the form. _All fixed._
 
 ### [#13](https://github.com/halledotse22/amas_plant_corner/pull/13): Dim (feature 2)
 
-- **Must fix:** with nothing saved, the page followed the phone, but the contract said it starts light. Her way was better, so I suggested changing the contract. _Resolved:_ the contract changed, and my #19 now does the same.
-- **Notes:** `matchMedia` ran when the file was imported, and "This device will remember it" showed even when storage was blocked. _Both resolved._
+- **Blocking:** the page followed the phone's setting, but the contract said it should start light. Her way was better, so we changed the contract instead, and I updated my #19 to match.
+- **Optional:** `matchMedia` ran as soon as the file loaded, and "This device will remember it" showed even when storage was blocked. _Both fixed._
 
 ### [#14](https://github.com/halledotse22/amas_plant_corner/pull/14): care guide (feature 4)
 
-**Nothing needed fixing before merge.** It follows the contract and works without JavaScript.
+**Nothing blocking.** It follows the contract and works without JavaScript.
 
-- **Notes:** add `-webkit-mask` so the icons show on older Android browsers instead of solid squares, and "Hungry soil" read like a task, not a warning. _Both resolved._
+- **Optional:** the icons needed `-webkit-mask` to show on older Android browsers, and "Hungry soil" read like a task, not a warning. _Both fixed._
 
 ### [#15](https://github.com/halledotse22/amas_plant_corner/pull/15): navigation (feature 5)
 
-- **Must fix:** on a 1920 × 1080 screen, Ask Ama was never highlighted. Its top stopped at 613 px, below the band that counts (486 to 540 px), so the menu pointed to the wrong section. _Resolved:_ retested at 1920 × 1080, and Ask Ama is marked at the bottom.
-- **Notes:** focus was lost after an outside click, and `nav-close` wasn't in the contract. _Both resolved._ Retested at phone width: focus returns to Menu, and `nav-close` is now in the contract.
+- **Blocking:** on a 1920 × 1080 screen, Ask Ama was never marked as the current section. _Fixed:_ I retested at 1920 × 1080 and it is marked at the bottom of the page.
+- **Optional:** focus was lost after a click outside the menu, and `nav-close` was not in the contract. _Both fixed._
 
 ### [#21](https://github.com/halledotse22/amas_plant_corner/pull/21): Ask Ama form (feature 1)
 
-**Nothing needed fixing before merge. The implementation was sound.** Empty and wrong answers were caught, focus moved to the right box, a second click while sending did nothing, a failed send kept everything typed, and nothing personal reached the address bar. Her two changes from the contract were reasoned, so the contract changed to match.
+**Nothing blocking. The implementation was sound.** Empty and wrong answers were caught, focus moved to the right box, a second click while sending did nothing, a failed send kept everything typed, and no personal details appeared in the address bar.
 
-- **Notes:** the status said "answer the question above" when the phone box was wrong, the WhatsApp backup made customers retype their question, the failure test depended on the words "test-fail" in the customer's own message, and `console.info` printed the customer's name and phone. _All resolved,_ and retested on her latest commit.
+- **Note for later:** one status message pointed to the wrong box, the WhatsApp backup made customers type their question again, the failure test depended on words in the customer's message, and `console.info` printed the customer's name and phone. _All fixed._
 
-## 6. Reviews of my pull requests
+### [#23](https://github.com/halledotse22/amas_plant_corner/pull/23): Ask about this (Halle's feature 7)
 
-Halle's comments on my pull requests, and what changed:
+I tested it with `develop` merged in, so with my shop page and form, on desktop and at 390 px wide. From `shop.html`, the button opened the home page with "Hi Ama, I have a question about the cream ceramic pot (15 cm)." already typed and the cursor at the end. A second item was added on a new line, the same item was not added twice, and an old error cleared.
 
-- **#16 (must fix):** each shop item needed the shared "Ask about this" button. I added it, hidden until her script runs, and added the `ask-about` hook to the contract.
-- **#17 (must fix):** Tropical Plants' Water part gave only humidity advice, so a first-time owner could mist the leaves and never water the soil. It now starts with the soil.
+- **Blocking:** the branch conflicted with `develop` in `index.html`, `styles.css` and `js/main.js`. _Fixed:_ `initAskAbout` is now last in the `try/catch` list.
+- **Blocking:** the `scroll-margin-top` rule targeted `.field-group`, which the merged form doesn't use. On a phone, the question box stopped under the sticky top bar and its label was off screen. _Fixed:_ the rule now targets the `contact-message` hook, and I retested at 390 px.
+- **Optional:** the description was out of date, and `whatsappNumber` held a full URL. _Fixed:_ renamed to `whatsappUrl`, and the description was updated.
+- **Note for later:** the WhatsApp fallback could read its number from the page's WhatsApp link, once that link has the `contact-whatsapp` hook.
+
+### Halle's review of my pull requests
+
+- **#16 (blocking):** each shop item needed the shared "Ask about this" button. I added it and added the `ask-about` hook to the contract.
+- **#17 (blocking):** the Tropical Plants Water advice only mentioned humidity, so a new owner might mist the leaves and never water the soil. It now starts with the soil.
 - **#19 (optional):** start each feature inside `try/catch`. Done.
-- **#22 (optional):** screen readers read the "!" before each error aloud. It is now hidden from them.
+- **#20 (optional):** open one FAQ question at a time and move the FAQ below Ask Ama. #20 was already merged, so I did both in #28.
+- **#22 (optional):** screen readers read the "!" before each error aloud. I removed the "!" completely in #27.
 
-## 7. Quality checks and conventions
+## 4. My additional improvement: FAQ ([#20](https://github.com/halledotse22/amas_plant_corner/pull/20), [#28](https://github.com/halledotse22/amas_plant_corner/pull/28))
 
-- Every branch follows the EE-03 conventions: branched from `develop`, a pull request back into `develop`, names like `type/short-description`, and Conventional Commits such as `feat(form): ...` and `fix(shop): ...`.
-- `npm run check` (ESLint, Prettier and html-validate) and `npm run build` pass locally and in CI on every branch. html-validate checks `shop.html` as well as `index.html`.
-- Each pull request description says what changed, why, how it works, how to test it, and what happens without JavaScript.
+**What it is.** A "Questions people ask Ama" section (`#faq`) that answers six common questions: delivery, payment, ordering without visiting, returns, plants for beginners, and plants that are safe for pets and children. It sits below Ask Ama, has a "Questions" link in the menu on both pages, and ends with "Question not here? Ask Ama above and she will reply."
+
+**The gap it fills.** The site said where the shop is and when it opens, but nothing about delivery, payment, returns or which plants suit a customer. The only way to find out was to message Ama and wait, often outside opening hours. Customers with pets or small children could not tell which plants were safe.
+
+**Why it should stay.** Every new customer has these questions. Answering them on the site gives an instant answer at any time and saves Ama from typing the same replies. If a policy changes, she updates one answer. It also helps the form: the messages Ama receives are the ones that really need her.
+
+**How it works.** Each question is a `<details name="faq">`, so it needs only HTML and CSS and still works with JavaScript off. Opening one question closes the previous one, so answers do not pile up on a phone screen.
+
+**Testing.** I opened "Do you deliver?" and then "How can I pay?", and only the second stayed open. "Ask Ama above" scrolls to the Ask Ama section, and the pre-commit checks pass.
