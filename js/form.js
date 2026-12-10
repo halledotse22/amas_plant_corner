@@ -55,6 +55,19 @@ function joinNames(names) {
   return `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
 }
 
+// Empty fields need to be provided; filled but wrong ones need checking.
+// For example "provide your name, then check your question".
+function whatToFix(wrong) {
+  const namesOf = (list) =>
+    joinNames(list.map((field) => fieldNames[field.name]));
+  const empty = wrong.filter((field) => !field.value.trim());
+  const filled = wrong.filter((field) => field.value.trim());
+  const parts = [];
+  if (empty.length > 0) parts.push(`provide ${namesOf(empty)}`);
+  if (filled.length > 0) parts.push(`check ${namesOf(filled)}`);
+  return parts.join(", then ");
+}
+
 function whatsappLink(message) {
   const text = `Hello Ama,\n\n${message}`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -130,8 +143,7 @@ export function initContactForm() {
 
     const wrong = fields.filter((field) => !check(field));
     if (wrong.length > 0) {
-      const names = joinNames(wrong.map((field) => fieldNames[field.name]));
-      setStatus(`Please fix ${names} before sending.`, "error");
+      setStatus(`Please ${whatToFix(wrong)} before sending.`, "error");
       wrong[0].focus();
       return;
     }
