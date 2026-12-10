@@ -92,11 +92,18 @@ export function initContactForm() {
     status.dataset.tone = tone;
   }
 
+  // Looks unavailable while sending or while a field is empty. aria-disabled, not disabled:
+  // the button keeps focus, and a click still runs the checks, so it says what is missing.
+  function updateSubmit() {
+    const empty = fields.some((field) => !field.value.trim());
+    submit.setAttribute("aria-disabled", String(sending || empty));
+  }
+
   function setSending(isSending) {
     sending = isSending;
-    // aria-disabled keeps keyboard focus on the button; a disabled button would drop it to the page
-    submit.setAttribute("aria-disabled", String(isSending));
+    submit.dataset.sending = String(isSending);
     submit.textContent = isSending ? "Sending..." : submitLabel;
+    updateSubmit();
   }
 
   function showCount() {
@@ -106,6 +113,7 @@ export function initContactForm() {
   form.hidden = false;
   count.hidden = false;
   showCount();
+  updateSubmit();
 
   // A field already marked wrong is checked again as it is fixed, so the error clears straight away
   form.addEventListener("input", (event) => {
@@ -113,6 +121,7 @@ export function initContactForm() {
       check(event.target);
     }
     showCount();
+    updateSubmit();
   });
 
   form.addEventListener("submit", async (event) => {
