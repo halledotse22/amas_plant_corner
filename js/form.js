@@ -41,6 +41,20 @@ const rules = {
   },
 };
 
+// How the status message names each field, in page order
+const fieldNames = {
+  name: "your name",
+  reply: "your phone number or email",
+  message: "your question",
+};
+
+// ["a"] -> "a", ["a", "b"] -> "a and b", ["a", "b", "c"] -> "a, b, and c".
+// The comma before "and" keeps "phone number or email" from running into the next name.
+function joinNames(names) {
+  if (names.length <= 2) return names.join(" and ");
+  return `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
+}
+
 function whatsappLink(message) {
   const text = `Hello Ama,\n\n${message}`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -107,12 +121,8 @@ export function initContactForm() {
 
     const wrong = fields.filter((field) => !check(field));
     if (wrong.length > 0) {
-      setStatus(
-        wrong.length === 1
-          ? "One box needs fixing before this can send."
-          : `${wrong.length} boxes need fixing before this can send.`,
-        "error",
-      );
+      const names = joinNames(wrong.map((field) => fieldNames[field.name]));
+      setStatus(`Please fix ${names} before sending.`, "error");
       wrong[0].focus();
       return;
     }
