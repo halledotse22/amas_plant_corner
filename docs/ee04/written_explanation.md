@@ -6,17 +6,19 @@
 **Repository:** <https://github.com/halledotse22/amas_plant_corner>\
 **My pull requests (into `develop`):**
 
-| Feature | Branch | Pull request |
-| --- | --- | --- |
-| 1. Ask Ama form | `feature/ask-ama-form` | [#21](https://github.com/halledotse22/amas_plant_corner/pull/21) |
-| 2. Dim button | `feature/dim-button` | [#13](https://github.com/halledotse22/amas_plant_corner/pull/13) |
-| 3. Shop categories | `feature/shop-categories` | [#12](https://github.com/halledotse22/amas_plant_corner/pull/12) |
-| 4. Care guides | `feature/care-guide-format` | [#14](https://github.com/halledotse22/amas_plant_corner/pull/14) |
-| 5. Menu | `feature/nav-menu` | [#15](https://github.com/halledotse22/amas_plant_corner/pull/15) |
-| 6. Remove the Find us Call | `feature/remove-find-us-call` | [#11](https://github.com/halledotse22/amas_plant_corner/pull/11) |
-| 7. My improvement: Ask about this | `feature/ask-about-this` | [#23](https://github.com/halledotse22/amas_plant_corner/pull/23) |
+| Feature | Branch | Pull request | In `main` |
+| --- | --- | --- | --- |
+| 1. Ask Ama form | `feature/ask-ama-form` | [#21](https://github.com/halledotse22/amas_plant_corner/pull/21) | No: we kept Johnson's form ([#22](https://github.com/halledotse22/amas_plant_corner/pull/22)) |
+| 2. Dim button | `feature/dim-button` | [#13](https://github.com/halledotse22/amas_plant_corner/pull/13) | Yes |
+| 3. Shop categories | `feature/shop-categories` | [#12](https://github.com/halledotse22/amas_plant_corner/pull/12) | No: we kept Johnson's shop ([#16](https://github.com/halledotse22/amas_plant_corner/pull/16)) |
+| 4. Care guides | `feature/care-guide-format` | [#14](https://github.com/halledotse22/amas_plant_corner/pull/14) | Yes |
+| 5. Menu | `feature/nav-menu` | [#15](https://github.com/halledotse22/amas_plant_corner/pull/15) | Yes |
+| 6. Remove the Find us Call | `feature/remove-find-us-call` | [#11](https://github.com/halledotse22/amas_plant_corner/pull/11) | Yes |
+| 7. My improvement: Ask about this | `feature/ask-about-this` | [#23](https://github.com/halledotse22/amas_plant_corner/pull/23) | Yes |
 
-**Pull requests I reviewed (Johnson's):** [#16](https://github.com/halledotse22/amas_plant_corner/pull/16) shop pages, [#17](https://github.com/halledotse22/amas_plant_corner/pull/17) care guides, [#18](https://github.com/halledotse22/amas_plant_corner/pull/18) menu, [#19](https://github.com/halledotse22/amas_plant_corner/pull/19) Dim, [#22](https://github.com/halledotse22/amas_plant_corner/pull/22) form. The review is summarised in section 5.
+Everything reached `main` together in the release pull request [#32](https://github.com/halledotse22/amas_plant_corner/pull/32), with Johnson's improvement (the FAQ) and mine.
+
+**Pull requests I reviewed (Johnson's):** [#16](https://github.com/halledotse22/amas_plant_corner/pull/16) shop pages, [#17](https://github.com/halledotse22/amas_plant_corner/pull/17) care guides, [#18](https://github.com/halledotse22/amas_plant_corner/pull/18) menu, [#19](https://github.com/halledotse22/amas_plant_corner/pull/19) Dim, [#22](https://github.com/halledotse22/amas_plant_corner/pull/22) form, [#20](https://github.com/halledotse22/amas_plant_corner/pull/20) FAQ, [#24](https://github.com/halledotse22/amas_plant_corner/pull/24) Call button name, [#30](https://github.com/halledotse22/amas_plant_corner/pull/30) menu leftovers. The review is summarised in section 5.
 
 ---
 
@@ -86,6 +88,12 @@ The only Console message on every visit was Edge's note "Images loaded lazily an
 | **Cause** | **Question 1, is anything attached at all? No.** The switch is a checkbox styled with CSS (`:has(#dim-page:checked)`). It works while the page is open, but no code saves the choice anywhere, so the browser starts fresh on every load. |
 | **Not the cause** | The switch isn't broken. Ticking it dims the page straight away, exactly as it did in Lab 2. I built it with CSS only (:has(#dim-page:checked)) because JavaScript wasn't part of that lab. CSS can react to the tick, but it can't save anything, so remembering the choice was never possible without JavaScript. |
 
+### A list the owner adds to: why delegation matters
+
+Ama's stock is one list (`js/data/products.js`) that she will keep adding to. `shop.html` builds an item for each entry, and each item has an "Ask about this" button (my improvement).
+
+Delegation is not an optimisation here, it is the correct implementation. Those buttons are made by `js/shop.js`, not written in the HTML. A listener attached to each button would only work if the buttons already existed when `js/ask-about.js` ran, and only until the shop rebuilt its list. Instead, one listener on the page checks which button was clicked (`event.target.closest(...)`). Without it, the buttons could look exactly right and do nothing when tapped, with nothing in the Console to say why. One listener also covers every item Ama adds later.
+
 ---
 
 ## 2. What I chose to address and why
@@ -102,7 +110,15 @@ Johnson and I agreed six features to build on our own branches, plus one improve
 | 6 | **Remove the Call button in Find us** | Rows 5 and 9: two Call buttons near the top do the same thing | Keeps the header Call, which is always one tap away |
 | 7 | **My improvement: Ask about this** | Section 4 below | Each item gets a button that starts the customer's question about it in the Ask Ama form |
 
-Feature 6 was the first to reach `develop`. Johnson didn't build his own version, because it's a small fix, so he approved and merged my [#11](https://github.com/halledotse22/amas_plant_corner/pull/11). Every other feature has two versions, and we choose between them when we merge, as the shared contract plans.
+Feature 6 was the first to reach `develop`. Johnson didn't build his own version, because it's a small fix, so he approved and merged my [#11](https://github.com/halledotse22/amas_plant_corner/pull/11). Every other feature had two versions, and we chose one of each when we merged, as the shared contract planned (the table at the top shows which). The pull requests we didn't keep were closed, and their review comments are still visible.
+
+### How the contract changed during review
+
+We agreed the shared contract ([#9](https://github.com/halledotse22/amas_plant_corner/pull/9)) before writing any code, so when we compared our versions we were comparing real choices. Where the code turned out better than the plan, we changed the contract instead of the code:
+
+- **Dim follows the phone's light or dark setting until the visitor chooses.** The contract said the page should start light. My [#13](https://github.com/halledotse22/amas_plant_corner/pull/13) followed the phone instead; Johnson agreed it was better, so the contract changed and he updated his [#19](https://github.com/halledotse22/amas_plant_corner/pull/19) to match.
+- **The form's button uses `aria-disabled`, not `disabled`, while sending,** so keyboard focus stays on it.
+- **New shared hooks:** `ask-about` (so either shop could carry my improvement), `contact-whatsapp` and `nav-close`.
 
 ## 3. What the behaviour does under the surface
 
@@ -164,12 +180,12 @@ Each guide is a `<details>` with `name="care-guide"`, so the browser itself open
 
 | What happens | Concept | What the customer experiences |
 | --- | --- | --- |
-| One click listener on the whole page finds the button with `closest('[data-js="ask-about"]')` | Event delegation | It works on every item the shop builds, however many Ama adds, and with either of our shops |
+| One click listener on the whole page finds the button with `closest('[data-js="ask-about"]')` | Event delegation | It works on every item the shop builds, however many Ama adds |
 | The buttons are hidden until `initAskAbout()` adds `ask-about-ready` to `<html>` | Progressive enhancement | A button that would do nothing never appears, even if the script fails to load |
 | The item's name travels on the button as `data-product` | Data attributes | The question names exactly the item they were looking at |
-| If the form is on another page, it goes to `index.html?ask=<item>#ask-ama`, reads the item with `URLSearchParams`, then removes it from the address with `history.replaceState` | Passing data between pages | It works whichever shop design we keep, and a reload doesn't add the item again |
+| If the form is on another page, it goes to `index.html?ask=<item>#ask-ama`, reads the item with `URLSearchParams`, then removes it from the address with `history.replaceState` | Passing data between pages | It worked with either of our shops, so it didn't matter which we kept, and a reload doesn't add the item again |
 | It adds to the question box instead of replacing it | Respecting user input | Nothing the customer typed is lost |
-| It fires an `input` event after filling the box | Dispatching events | An old "Please type your question" error clears, because the form re-checks |
+| It fires an `input` event after filling the box | Dispatching events | An old "Type your question for Ama." error clears, because the form re-checks |
 | It scrolls the box under the top bar and puts the cursor at the end | Focus management | They can start typing straight away |
 
 ---
@@ -193,9 +209,9 @@ Picture a first-time plant owner on her phone, looking at pots. She likes one, g
 - **Ama gets questions she can answer straight away.** Every message names the exact item, so she can reply with the price, stock or care advice without a back-and-forth. That saves her time on every enquiry and makes her look quick and helpful.
 - **It fits how Ama works.** She built her shop on friendly advice for first-time plant owners. This makes asking her the easiest thing on the page.
 - **It grows with her stock.** Every item she adds to her list gets the button automatically. Nobody has to maintain it.
-- **It works with either shop.** Johnson's shop and mine both use the same button (the `ask-about` hook in the shared contract), so it stays whichever design we keep.
+- **It didn't depend on which shop we kept.** Both of our shops used the same button (the `ask-about` hook in the shared contract), so when we kept Johnson's shop, it worked with no changes.
 
-If someone were cutting scope next month, removing this would put back the gap between seeing an item and asking about it, on a site where asking is the only way to buy.
+If this feature is not implemented, it would put back the gap between seeing an item and asking about it, on a site where asking is the only way to buy.
 
 ---
 
@@ -205,10 +221,35 @@ Labels follow Conventional Comments. **issue (blocking)** means the contract's "
 
 | Pull request | Blocking | Optional | Outcome |
 | --- | --- | --- | --- |
-| [#16](https://github.com/halledotse22/amas_plant_corner/pull/16) shop pages | Items had no way to ask about them | Prices show pesewas (GH₵30.00) | Fixed: he added the shared "Ask about this" button. Approval to follow |
-| [#17](https://github.com/halledotse22/amas_plant_corner/pull/17) care guides | Tropical Plants' "Water" didn't say how to water them | List the new care advice for Ama to confirm; "inch" vs cm | Fixed in `07a8bba` with my wording. Approved |
-| [#18](https://github.com/halledotse22/amas_plant_corner/pull/18) menu | After opening the menu with the keyboard, Tab skipped past the menu | Focus lost after a click outside; `try`/`catch` in `main.js` | Waiting for his fix |
-| [#19](https://github.com/halledotse22/amas_plant_corner/pull/19) Dim | None | Dark colours written three times; `try`/`catch` in `main.js` | He added `try`/`catch` in `6731a71`. Approved: sound |
-| [#22](https://github.com/halledotse22/amas_plant_corner/pull/22) form | None | Status box hidden while empty, so screen readers can miss "Sending…"; "Ama has your message" isn't true yet; "!" read aloud | Nothing blocking: sound. Approval to follow |
+| [#16](https://github.com/halledotse22/amas_plant_corner/pull/16) shop pages | Items had no way to ask about them | Prices show pesewas (GH₵30.00) | Fixed: he added the shared "Ask about this" button. Approved and merged: we kept his shop |
+| [#17](https://github.com/halledotse22/amas_plant_corner/pull/17) care guides | Tropical Plants' "Water" didn't say how to water them | List the new care advice for Ama to confirm; "inch" vs cm | Fixed in `07a8bba` with my wording. Approved; not merged, because we kept my care guides ([#14](https://github.com/halledotse22/amas_plant_corner/pull/14)) |
+| [#18](https://github.com/halledotse22/amas_plant_corner/pull/18) menu | After opening the menu with the keyboard, Tab skipped past the menu | Focus lost after a click outside; `try`/`catch` in `main.js` | Not kept: only my menu ([#15](https://github.com/halledotse22/amas_plant_corner/pull/15)) is on the site. GitHub shows #18 as merged, because its branch was merged into my #15 while we resolved conflicts |
+| [#19](https://github.com/halledotse22/amas_plant_corner/pull/19) Dim | None | Dark colours written three times; `try`/`catch` in `main.js` | He added `try`/`catch` in `6731a71`. Approved; not merged, because we kept my Dim button ([#13](https://github.com/halledotse22/amas_plant_corner/pull/13)) |
+| [#22](https://github.com/halledotse22/amas_plant_corner/pull/22) form | None | Status box hidden while empty, so screen readers can miss "Sending…"; "Ama has your message" isn't true yet; "!" read aloud | "!" no longer read aloud (`a72c48c`), then removed completely in [#27](https://github.com/halledotse22/amas_plant_corner/pull/27). Approved and merged: we kept his form. The placeholder sender is listed as a known limitation in the release |
+| [#20](https://github.com/halledotse22/amas_plant_corner/pull/20) FAQ (his improvement) | None | Open one question at a time; move the FAQ below Ask Ama | #20 was already merged, so he did both in [#28](https://github.com/halledotse22/amas_plant_corner/pull/28) (`25fbd6d`). Merged |
+| [#24](https://github.com/halledotse22/amas_plant_corner/pull/24) Call button name | None | His README line on photo sizes was lost in a merge; the shop page's Call button had no name | Shop page fixed in `a2bf6e0`. Approved and merged |
+| [#30](https://github.com/halledotse22/amas_plant_corner/pull/30) menu leftovers | None for the PR | The shop page had no menu on phones (already in develop, but blocking for the release) | Fixed in `ed14c25` before the release. Approved and merged |
 
-**How I decided blocking or optional.** Blocking meant a customer could be stuck or harmed right. Optional meant nothing breaks today: consistency, wording, or something that only matters before release, like the placeholder sender.
+**How I decided blocking or optional.** Blocking meant a customer could be stuck or harmed right away. Optional meant nothing breaks today: consistency, wording, or something that only matters before release, like the placeholder sender.
+
+### Johnson's review of my pull requests
+
+He tested each one in the browser against the contract, and checked again after each fix.
+
+| Pull request | What he flagged | What I did |
+| --- | --- | --- |
+| [#12](https://github.com/halledotse22/amas_plant_corner/pull/12) shop | **Blocking:** categories opened on the same page, not `shop.html?category=`; the "Ask about this" button did nothing; photos were 165 to 537 KB and one wasn't square. **Optional:** prices could round wrongly (GH₵12.50 as GH₵13), `aria-live` instead of `role="status"`, and the empty-category message didn't link to the form | Fixed all of them: the button stays hidden until my feature 7 script runs, and every photo is now 800 × 800 and under 100 KB. We kept his shop ([#16](https://github.com/halledotse22/amas_plant_corner/pull/16)) |
+| [#13](https://github.com/halledotse22/amas_plant_corner/pull/13) Dim | **Blocking:** it followed the phone's setting, but the contract said start light. **Optional:** `matchMedia` ran as soon as the file loaded; "This device will remember it" showed even when storage was blocked | We changed the contract, because following the phone was better. Fixed both optional points. Kept |
+| [#14](https://github.com/halledotse22/amas_plant_corner/pull/14) care guides | **Optional:** the icons needed `-webkit-mask` for older Android browsers; "Hungry soil" read like a task, not a warning | Fixed both. Kept |
+| [#15](https://github.com/halledotse22/amas_plant_corner/pull/15) menu | **Blocking:** on a 1920 × 1080 screen, Ask Ama was never marked as the current section. **Optional:** focus was lost after a click outside; `nav-close` wasn't in the contract | Fixed: Ask Ama is marked at the bottom of the page, and he retested at 1920 × 1080. `nav-close` was added to the contract. Kept |
+| [#21](https://github.com/halledotse22/amas_plant_corner/pull/21) form | Nothing blocking. **Note for later:** one status message pointed to the wrong box; the WhatsApp backup made customers type their question again; the failure test depended on words in the message; `console.info` printed the customer's name and phone | Fixed all of them. We kept his form ([#22](https://github.com/halledotse22/amas_plant_corner/pull/22)) |
+| [#23](https://github.com/halledotse22/amas_plant_corner/pull/23) Ask about this | **Blocking:** conflicts with `develop` in `index.html`, `styles.css` and `js/main.js`; the `scroll-margin-top` rule targeted `.field-group`, which the merged form doesn't use, so on a phone the question box stopped under the top bar. **Optional:** the description was out of date; `whatsappNumber` held a full URL | Merged `develop` in, with `initAskAbout` last in the `try`/`catch` list. The rule now targets the `contact-message` hook, and he retested at 390 px. Renamed to `whatsappUrl` and updated the description. Kept |
+
+---
+
+## 6. Quality checks and conventions
+
+- **Branches:** every feature branch was made from `develop` and merged back through a pull request, named like `feature/short-description`, with Conventional Commit messages such as `feat(ask): …` and `fix(ask): …`.
+- **Before each commit:** a pre-commit hook stops any commit with leftover conflict markers or trailing spaces, then checks only the staged files: ESLint and Prettier on JavaScript, Prettier on HTML, CSS, JSON and YAML, and html-validate on `index.html` and `shop.html`.
+- **On every push:** CI runs the format check, html-validate on `index.html` and `shop.html`, ESLint, and the Vite build.
+- **Release:** `develop` went into `main` through [#32](https://github.com/halledotse22/amas_plant_corner/pull/32), merged with a merge commit so the two branches stay in step.
