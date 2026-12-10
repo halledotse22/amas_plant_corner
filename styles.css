@@ -946,6 +946,11 @@ textarea.field-input {
   border: 2px solid var(--terracotta);
 }
 
+/* A wrong field with focus: one terracotta ring, not the green focus ring around the error border */
+.field-input[aria-invalid="true"]:focus-visible {
+  outline-color: var(--terracotta);
+}
+
 .field-error {
   color: var(--terracotta);
   font-size: var(--step--1);
