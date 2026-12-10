@@ -1,7 +1,8 @@
 import { sendMessage } from "./send-message.js";
 
 const WHATSAPP_NUMBER = "233244000000";
-const MIN_QUESTION_LENGTH = 5;
+const MIN_QUESTION_LENGTH = 10;
+const MAX_QUESTION_LENGTH = 500; // matches maxlength on the textarea
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_CHARACTERS = /^\+?[\d\s()-]+$/;
@@ -30,9 +31,13 @@ const rules = {
   },
   message(value) {
     if (!value) return "Type your question for Ama.";
-    return value.length >= MIN_QUESTION_LENGTH
-      ? ""
-      : "Add a little more to your question, so Ama can help.";
+    if (value.length < MIN_QUESTION_LENGTH) {
+      return `Your question needs at least ${MIN_QUESTION_LENGTH} characters. You have ${value.length}.`;
+    }
+    if (value.length > MAX_QUESTION_LENGTH) {
+      return `Your question can be up to ${MAX_QUESTION_LENGTH} characters. You have ${value.length}.`;
+    }
+    return "";
   },
 };
 
@@ -47,6 +52,8 @@ export function initContactForm() {
 
   const status = form.querySelector('[data-js="contact-status"]');
   const submit = form.querySelector('[type="submit"]');
+  const question = form.querySelector('[data-js="contact-message"]');
+  const count = form.querySelector('[data-js="contact-count"]');
   const submitLabel = submit.textContent.trim();
   const fields = [...form.elements].filter((field) =>
     Object.hasOwn(rules, field.name),
@@ -78,13 +85,20 @@ export function initContactForm() {
     submit.textContent = isSending ? "Sending..." : submitLabel;
   }
 
+  function showCount() {
+    count.textContent = `${question.value.length} / ${MAX_QUESTION_LENGTH}`;
+  }
+
   form.hidden = false;
+  count.hidden = false;
+  showCount();
 
   // A field already marked wrong is checked again as it is fixed, so the error clears straight away
   form.addEventListener("input", (event) => {
     if (event.target.getAttribute("aria-invalid") === "true") {
       check(event.target);
     }
+    showCount();
   });
 
   form.addEventListener("submit", async (event) => {
@@ -114,6 +128,7 @@ export function initContactForm() {
       await sendMessage(data);
       form.reset();
       for (const field of fields) field.removeAttribute("aria-invalid");
+      showCount();
       setStatus(
         `Thank you, ${name}. Ama has your message and will reply soon.`,
         "success",

@@ -938,6 +938,10 @@ textarea.field-input {
   resize: vertical;
 }
 
+.field-count {
+  text-align: end;
+}
+
 .field-input[aria-invalid="true"] {
   border: 2px solid var(--terracotta);
 }
