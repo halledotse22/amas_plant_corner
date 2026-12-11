@@ -462,7 +462,9 @@
             hidden
           >
             <h3 class="contact-form-title">Or leave Ama a message</h3>
-            <p class="hint">All three boxes are needed.</p>
+            <p class="hint">
+              Fill in your name, your phone number or email, and your question.
+            </p>
 
             <div class="field">
               <label class="field-label" for="visitor-name">Your name</label>
@@ -501,15 +503,21 @@
               <label class="field-label" for="visitor-question"
                 >Your question</label
               >
+              <p id="visitor-question-hint" class="hint">
+                Between 10 and 500 characters.
+              </p>
               <textarea
                 id="visitor-question"
                 class="field-input"
                 name="message"
                 rows="4"
+                maxlength="500"
                 required
-                aria-describedby="visitor-question-error"
+                aria-describedby="visitor-question-hint visitor-question-error"
                 data-js="contact-message"
               ></textarea>
+              <!-- Not a live region: announcing every keystroke would drown out typing -->
+              <p class="hint field-count" data-js="contact-count" hidden></p>
               <p id="visitor-question-error" class="field-error" hidden></p>
             </div>
 

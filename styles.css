@@ -938,8 +938,20 @@ textarea.field-input {
   resize: vertical;
 }
 
+.field-count {
+  text-align: end;
+}
+
 .field-input[aria-invalid="true"] {
   border: 2px solid var(--terracotta);
+}
+
+/* A wrong field with focus: the outline sits flush on the error border, so it reads as one
+   thicker border. An outline, not a wider border, so the text doesn't shift and focus still
+   shows in Windows high contrast mode */
+.field-input[aria-invalid="true"]:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 0;
 }
 
 .field-error {
@@ -954,7 +966,6 @@ textarea.field-input {
 }
 
 .contact-submit[aria-disabled="true"] {
-  opacity: 0.7;
   cursor: progress;
 }
 
