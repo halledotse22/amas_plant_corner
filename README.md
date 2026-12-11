@@ -13,6 +13,14 @@ The page is built with HTML and CSS. The care guides and the phone menu open and
 
 **External dependency:** the two fonts (Lora and Nunito Sans) load from Google Fonts. If Google Fonts cannot be reached, for example offline, the browser falls back to the serif and sans-serif fonts set in `styles.css`, and the page still works.
 
+## Not tested yet
+
+- **The Dim this page switch has not been tested with a screen reader** (Narrator, NVDA, VoiceOver or TalkBack). What a screen reader should say ("Dim this page, toggle button, pressed") comes from the standard toggle button pattern, not from a test.
+- **The Dim switch has not been tested on a real phone.** It was checked in desktop browsers, including DevTools phone sizes from 320 to 390px wide.
+- **No one who is sensitive to light has tried it.** Whether the dark colours are comfortable enough is still a guess.
+
+See the limitations in [lab2/write-up.md](lab2/write-up.md#limitations-and-future-work).
+
 ## Updating seasonal promotions
 
 The banner at the top of the page shows whichever promotion is running today. Promotions are listed in `promotions.js`. To add one, copy an entry, change the title, text and dates (written `year-month-day`), and open a pull request. The banner appears on the start date and disappears after the end date by itself, so old promotions never need removing by hand. When no promotion is running, the banner is hidden.
