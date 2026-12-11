@@ -585,32 +585,22 @@ main {
   margin-right: var(--space-2);
 }
 
-.shop-tabs ul {
+/* The list needs JavaScript, so the filter only shows when it can work */
+.shop-filter {
+  display: none;
+}
+
+.js .shop-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.shop-tabs a {
-  display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  padding: var(--space-2) var(--space-4);
-  background-color: var(--cream);
-  border: 1px solid var(--field);
-  border-radius: var(--radius-control);
-  font-weight: 600;
-  text-decoration: none;
+  gap: var(--space-2) var(--space-3);
 }
 
-.shop-tabs a:hover {
-  background-color: var(--sage);
-}
-
-.shop-tabs a[aria-current="page"] {
-  background-color: var(--action);
-  border-color: var(--action);
-  color: var(--on-action);
+.shop-filter .shop-filter-select {
+  width: auto;
+  min-width: min(100%, 16rem);
+  cursor: pointer;
 }
 
 .shop-status:empty {

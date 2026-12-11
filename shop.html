@@ -159,17 +159,21 @@
         <!-- shop.js changes this heading to the category being shown -->
         <h1 id="shop-page-heading" data-js="shop-heading">What Ama sells</h1>
 
-        <!-- Ordinary links, so the Back button works and a category can be shared -->
-        <nav class="shop-tabs" aria-label="Categories" data-js="shop-tabs">
-          <ul>
-            <li><a href="shop.html">Everything</a></li>
-            <li><a href="shop.html?category=houseplants">Houseplants</a></li>
-            <li><a href="shop.html?category=pots">Pots &amp; Planters</a></li>
-            <li>
-              <a href="shop.html?category=soil">Soil &amp; Accessories</a>
-            </li>
-          </ul>
-        </nav>
+        <!-- shop.js filters the list in place and puts the choice in the address (?category=pots),
+             so the Back button works and a category can be shared -->
+        <div class="shop-filter">
+          <label class="field-label" for="shop-category">Show</label>
+          <select
+            id="shop-category"
+            class="field-input shop-filter-select"
+            data-js="shop-filter"
+          >
+            <option value="">Everything</option>
+            <option value="houseplants">Houseplants</option>
+            <option value="pots">Pots &amp; Planters</option>
+            <option value="soil">Soil &amp; Accessories</option>
+          </select>
+        </div>
 
         <p class="shop-status" role="status" data-js="shop-status"></p>
 
