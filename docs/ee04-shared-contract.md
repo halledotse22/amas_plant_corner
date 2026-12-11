@@ -91,7 +91,7 @@ JavaScript finds elements by a `data-js` attribute, never by class.
 
 If one of us wrote `data-js="menu-btn"` and the other `data-js="nav-toggle"`, every one of those would conflict when we merge. Agreed names:
 
-`nav-toggle`, `nav-menu`, `contact-form`, `contact-message`, `contact-status`, `theme-toggle`, `theme-status`, `shop-heading`, `shop-tabs`, `shop-grid`, `shop-status`, `ask-about`, `contact-whatsapp`, `nav-close`
+`nav-toggle`, `nav-menu`, `contact-form`, `contact-message`, `contact-status`, `theme-toggle`, `theme-status`, `shop-heading`, `shop-filter`, `shop-grid`, `shop-status`, `ask-about`, `contact-whatsapp`, `nav-close`
 
 `contact-message` goes on the form's message box. Both of our forms need it, so Halle's "Ask about this" button (feature 7) works whichever form we keep.
 
@@ -159,7 +159,7 @@ The fallbacks stay in the code for visitors whose JavaScript fails to load: the 
      - For a known category, it sets the page heading and tab title, then lists only that category's items.
      - With no category or a wrong one (for example `?category=xyz`), it shows all three categories. It never shows a blank page.
      - If a category has no items, it shows "Nothing here right now, ask Ama" with a link to `index.html#ask-ama`.
-   - **Tabs on `shop.html`:** ordinary links (`?category=pots`), with `aria-current="page"` on the active one. The Back button works and links can be shared.
+   - **Category filter on `shop.html`:** a "Show" dropdown. Choosing a category filters the list without reloading and puts it in the address (`?category=pots`), so the Back button works and links can be shared. The status line says what is showing.
    - **Without JavaScript:** a `<noscript>` message points back to the home page and the Call or WhatsApp options.
    - **Photos:** one per item in `images/products/`, all the same shape, each under about 100 KB, with the alt text stored in the data. The images are generated; Ama's own photos replace them if she sends any.
    - **CI:** add `shop.html` to the html-validate step, because CI currently checks only `index.html`.
