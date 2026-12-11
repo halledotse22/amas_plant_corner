@@ -603,6 +603,20 @@ main {
   cursor: pointer;
 }
 
+/* A thinner ring than other controls, shown for the keyboard only (shop.js sets data-pointer) */
+.shop-filter-select:focus-visible {
+  outline-width: 2px;
+}
+
+.shop-filter-select[data-pointer="true"]:focus-visible {
+  outline: none;
+}
+
+/* Sits closer to the description below than the page's usual gap */
+.shop-status {
+  margin-block-end: calc(var(--space-2) * -1);
+}
+
 .shop-status:empty {
   display: none;
 }

@@ -5,6 +5,13 @@ import { categories, products } from "./data/products.js";
 
 const SITE_NAME = "Ama's Plant Corner";
 
+// What the status line calls the items in each category, as in "Showing 5 plants"
+const itemWords = {
+  houseplants: ["plant", "plants"],
+  pots: ["pot", "pots"],
+  soil: ["item", "items"],
+};
+
 const priceFormat = new Intl.NumberFormat("en-GH", {
   style: "currency",
   currency: "GHS",
@@ -169,9 +176,21 @@ export function initShop() {
     if (!chosen) {
       status.textContent = "Showing everything Ama sells.";
     } else if (count > 0) {
-      status.textContent = `Showing ${count} items in ${categories[chosen].title}.`;
+      const [one, many] = itemWords[chosen] ?? ["item", "items"];
+      status.textContent = `Showing ${count} ${count === 1 ? one : many}.`;
     }
   });
+
+  // Chrome treats a dropdown as keyboard-focused even after a click or tap, so the
+  // focus ring would stay after every choice. Hide it only while the pointer is in use.
+  filter.addEventListener("pointerdown", () => {
+    filter.dataset.pointer = "true";
+  });
+  for (const type of ["keydown", "blur"]) {
+    filter.addEventListener(type, () => {
+      delete filter.dataset.pointer;
+    });
+  }
 
   // Back and Forward change the address without reloading, so draw the list again
   window.addEventListener("popstate", () => {
