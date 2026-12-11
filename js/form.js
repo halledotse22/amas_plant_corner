@@ -41,33 +41,6 @@ const rules = {
   },
 };
 
-// How the status message names each field, in page order
-const fieldNames = {
-  name: "your name",
-  reply: "your phone number or email",
-  message: "your question",
-};
-
-// ["a"] -> "a", ["a", "b"] -> "a and b", ["a", "b", "c"] -> "a, b, and c".
-// The comma before "and" keeps "phone number or email" from running into the next name.
-function joinNames(names) {
-  if (names.length <= 2) return names.join(" and ");
-  return `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
-}
-
-// Empty fields need to be provided; filled but wrong ones need checking.
-// For example "provide your name, then check your question".
-function whatToFix(wrong) {
-  const namesOf = (list) =>
-    joinNames(list.map((field) => fieldNames[field.name]));
-  const empty = wrong.filter((field) => !field.value.trim());
-  const filled = wrong.filter((field) => field.value.trim());
-  const parts = [];
-  if (empty.length > 0) parts.push(`provide ${namesOf(empty)}`);
-  if (filled.length > 0) parts.push(`check ${namesOf(filled)}`);
-  return parts.join(", then ");
-}
-
 function whatsappLink(message) {
   const text = `Hello Ama,\n\n${message}`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -141,9 +114,11 @@ export function initContactForm() {
     event.preventDefault();
     if (sending) return;
 
+    // Each wrong field shows its own error and focus moves to the first one, so the
+    // status line stays empty here; an earlier message there would no longer apply
     const wrong = fields.filter((field) => !check(field));
     if (wrong.length > 0) {
-      setStatus(`Please ${whatToFix(wrong)} before sending.`, "error");
+      setStatus("", "");
       wrong[0].focus();
       return;
     }
