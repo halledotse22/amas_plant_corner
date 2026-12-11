@@ -965,12 +965,7 @@ textarea.field-input {
   align-self: flex-start;
 }
 
-/* Dimmed while a field is empty or while sending; still clickable, so a click explains what is missing */
 .contact-submit[aria-disabled="true"] {
-  opacity: 0.7;
-}
-
-.contact-submit[data-sending="true"] {
   cursor: progress;
 }
 
