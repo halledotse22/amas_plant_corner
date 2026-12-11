@@ -90,6 +90,7 @@ function showCategory(category, heading, grid, status) {
   } else {
     showNothingHere(status);
   }
+  return items.length;
 }
 
 // Every category: each gets its own h2, so each item is an h3
@@ -114,38 +115,66 @@ function showAllCategories(grid) {
   }
 }
 
-// The tabs are ordinary links; the one for the category on screen is marked current
-function markCurrentTab(tabs, category) {
-  for (const link of tabs.querySelectorAll("a")) {
-    const linkCategory = new URL(link.href).searchParams.get("category");
-    if (linkCategory === category) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  }
+// The ?category= in the address, and the category it names (null for everything)
+function categoryInAddress() {
+  const requested = new URLSearchParams(window.location.search).get("category");
+  const category = Object.hasOwn(categories, requested) ? requested : null;
+  return { requested, category };
 }
 
 export function initShop() {
   const heading = document.querySelector('[data-js="shop-heading"]');
-  const tabs = document.querySelector('[data-js="shop-tabs"]');
+  const filter = document.querySelector('[data-js="shop-filter"]');
   const grid = document.querySelector('[data-js="shop-grid"]');
   const status = document.querySelector('[data-js="shop-status"]');
-  if (!heading || !tabs || !grid || !status) return; // not on the shop page
+  if (!heading || !filter || !grid || !status) return; // not on the shop page
 
-  const requested = new URLSearchParams(window.location.search).get("category");
-  const category = Object.hasOwn(categories, requested) ? requested : null;
+  const allHeading = heading.textContent;
+  const allTitle = document.title;
 
-  markCurrentTab(tabs, category);
+  // Draws the list for one category, or for everything when category is null.
+  // Returns how many items are on screen when it is one category.
+  function show(category) {
+    grid.replaceChildren();
+    status.replaceChildren();
+    filter.value = category ?? "";
 
-  if (category) {
-    showCategory(category, heading, grid, status);
-    return;
+    if (category) return showCategory(category, heading, grid, status);
+
+    heading.textContent = allHeading;
+    document.title = allTitle;
+    showAllCategories(grid);
+    return null;
   }
 
-  showAllCategories(grid);
-  if (requested) {
+  const { requested, category } = categoryInAddress();
+  show(category);
+  if (requested && !category) {
     status.textContent =
       "We couldn't find that category, so here is everything Ama sells.";
   }
+
+  // Filtering in place keeps focus on the dropdown; the status line says what changed
+  filter.addEventListener("change", () => {
+    const chosen = filter.value || null;
+    const address = new URL(window.location.href);
+    if (chosen) {
+      address.searchParams.set("category", chosen);
+    } else {
+      address.searchParams.delete("category");
+    }
+    history.pushState(null, "", address);
+
+    const count = show(chosen);
+    if (!chosen) {
+      status.textContent = "Showing everything Ama sells.";
+    } else if (count > 0) {
+      status.textContent = `Showing ${count} items in ${categories[chosen].title}.`;
+    }
+  });
+
+  // Back and Forward change the address without reloading, so draw the list again
+  window.addEventListener("popstate", () => {
+    show(categoryInAddress().category);
+  });
 }
