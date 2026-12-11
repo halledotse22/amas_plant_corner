@@ -7,9 +7,11 @@ A rebuild of the website for Ama's Plant Corner, a small plant shop at 14 Okaish
 ## How to view it
 
 - **Online:** open the live site link above.
-- **On your computer:** clone the repository, open the project folder, and launch `index.html` in your preferred browser. There is no build step and nothing to install.
+- **On your computer:** clone the repository and follow [Working on the code](#working-on-the-code). Opening `index.html` straight from the folder shows the page, but the scripts in `js/` do not run from a file, so the JavaScript features are missing.
 
-The page is built with HTML and CSS. The care guides and the phone menu open and close using built-in HTML and CSS features. One small script, `promotions.js`, shows the seasonal promotion banner; if JavaScript is off, the page works the same without the banner.
+The page is built with HTML and CSS, with JavaScript added on top. `promotions.js` shows the seasonal promotion banner, and `js/main.js` loads the other features: the Dim button that remembers its setting, the phone menu button, the Ask Ama form, the shop page and the "Ask about this" buttons.
+
+Without JavaScript, the home page still works. The care guides and FAQ open with plain HTML, the phone menu opens with links and CSS, and the Dim tick box still works but forgets its setting. The banner and the Ask Ama form are hidden, and WhatsApp and Call still reach Ama. The shop page cannot list items without JavaScript, so it shows a message pointing to those instead.
 
 **External dependency:** the two fonts (Lora and Nunito Sans) load from Google Fonts. If Google Fonts cannot be reached, for example offline, the browser falls back to the serif and sans-serif fonts set in `styles.css`, and the page still works.
 
@@ -28,9 +30,9 @@ The banner at the top of the page shows whichever promotion is running today. Pr
 
 ## Before launch
 
-- **Replace the phone number.** 0244 000 000 is the placeholder number from the brief. It appears in the Call buttons and the WhatsApp link in `index.html`.
+- **Replace the phone number.** 0244 000 000 is the placeholder number from the brief. It appears in the Call buttons and WhatsApp links in `index.html` and `shop.html`, and in `js/form.js` and `js/ask-about.js`.
 - **Add social links if wanted.** The Facebook and Instagram links were removed because Ama's real pages are not known.
-- **Make form active:** The form on the site has been taken down because the responses on the form do not go anywhere. When that is worked on, the form feature will be added again. 
+- **Connect the Ask Ama form.** `js/send-message.js` is a placeholder: it waits as a real send would, but sends nothing. Replace it with a real form service before launch, or customers' questions will not reach Ama.
 
 ## Working on the code
 
@@ -76,6 +78,11 @@ Before each commit, the hook stops leftover conflict markers, fixes formatting a
 index.html          the home page
 shop.html           the shop page; shop.html?category=pots shows only pots (also houseplants, soil)
 js/main.js          entry point for both pages: imports each feature and calls its init function
+js/display.js       the Dim this page button, saved in localStorage
+js/nav.js           the phone menu button, and the underline on the section on screen
+js/form.js          checks the Ask Ama form and shows errors and the result
+js/send-message.js  sends the form; a placeholder until a form service is chosen
+js/ask-about.js     "Ask about this" buttons: start a question in the form, naming the item
 js/shop.js          fills the shop page from js/data/products.js
 js/data/products.js the categories and every item Ama sells, with prices in cedis
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
