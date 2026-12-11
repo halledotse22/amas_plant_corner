@@ -72,7 +72,7 @@
 
     <!-- Feature 2: "Dim this page". With JavaScript, an on/off button that remembers the choice (js/display.js).
          Without JavaScript, the Lab 2 tick box still works through CSS :has(), but does not remember. -->
-    <aside class="dim-switch" aria-label="Display options">
+    <div class="dim-switch" role="group" aria-label="Display options">
       <div class="container">
         <button
           type="button"
@@ -94,7 +94,7 @@
         </p>
         <p class="visually-hidden" role="status" data-js="theme-status"></p>
       </div>
-    </aside>
+    </div>
 
     <!-- 1. Top bar: shop name and Call -->
     <header class="site-header">
@@ -235,7 +235,7 @@
                   >Houseplants</a
                 >
               </h3>
-              <p class="price">From GH&#x20B5; 25</p>
+              <p class="price">From GH₵ 25</p>
             </div>
           </li>
 
@@ -254,7 +254,7 @@
                   >Pots &amp; Planters</a
                 >
               </h3>
-              <p class="price">From GH&#x20B5; 15</p>
+              <p class="price">From GH₵ 15</p>
             </div>
           </li>
 
@@ -273,7 +273,7 @@
                   >Soil &amp; Accessories</a
                 >
               </h3>
-              <p class="price">From GH&#x20B5; 10</p>
+              <p class="price">From GH₵ 10</p>
             </div>
           </li>
         </ul>

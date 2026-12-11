@@ -63,7 +63,7 @@ These figures are for my site. The figures in [testing_log.md](testing_log.md) (
    - Photos are dimmed by 12%, and `color-scheme` and `theme-color` tags make the phone's browser bar match the page.
 2. **A "Dim this page" switch.** A tick box in a thin row at the top, with the hint "Softer colours, easier on sensitive eyes." Ticking it gives the page the same dark colours straight away. It works with no JavaScript, using the CSS `:has()` selector.
    - It is a real checkbox: Space works, and a screen reader says "Dim this page, checkbox, not checked" and reads the hint.
-   - The row is 48px tall, the box grows with the text size, and the row is a labelled landmark ("Display options").
+   - The row is 48px tall, the box grows with the text size, and the row is a labelled group ("Display options").
    - It is hidden where it could not work: in browsers that do not understand `:has()`, and when the phone is already in dark mode.
 
 **Why this improvement matters:** Dark mode only helps people who already have it switched on. The people who most need a gentler page are often the least likely to know how to change their phone's settings, so the switch puts the control where they are already looking. The normal page does not change at all, so nobody else is affected.
