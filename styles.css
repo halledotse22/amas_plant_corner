@@ -946,9 +946,12 @@ textarea.field-input {
   border: 2px solid var(--terracotta);
 }
 
-/* A wrong field with focus: one terracotta ring, not the green focus ring around the error border */
+/* A wrong field with focus: the outline sits flush on the error border, so it reads as one
+   thicker border. An outline, not a wider border, so the text doesn't shift and focus still
+   shows in Windows high contrast mode */
 .field-input[aria-invalid="true"]:focus-visible {
-  outline-color: var(--terracotta);
+  outline: 2px solid var(--terracotta);
+  outline-offset: 0;
 }
 
 .field-error {
