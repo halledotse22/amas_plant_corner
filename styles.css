@@ -585,32 +585,36 @@ main {
   margin-right: var(--space-2);
 }
 
-.shop-tabs ul {
+/* The list needs JavaScript, so the filter only shows when it can work */
+.shop-filter {
+  display: none;
+}
+
+.js .shop-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.shop-tabs a {
-  display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  padding: var(--space-2) var(--space-4);
-  background-color: var(--cream);
-  border: 1px solid var(--field);
-  border-radius: var(--radius-control);
-  font-weight: 600;
-  text-decoration: none;
+  gap: var(--space-2) var(--space-3);
 }
 
-.shop-tabs a:hover {
-  background-color: var(--sage);
+.shop-filter .shop-filter-select {
+  width: auto;
+  min-width: min(100%, 16rem);
+  cursor: pointer;
 }
 
-.shop-tabs a[aria-current="page"] {
-  background-color: var(--action);
-  border-color: var(--action);
-  color: var(--on-action);
+/* A thinner ring than other controls, shown for the keyboard only (shop.js sets data-pointer) */
+.shop-filter-select:focus-visible {
+  outline-width: 2px;
+}
+
+.shop-filter-select[data-pointer="true"]:focus-visible {
+  outline: none;
+}
+
+/* Sits closer to the description below than the page's usual gap */
+.shop-status {
+  margin-block-end: calc(var(--space-2) * -1);
 }
 
 .shop-status:empty {
@@ -938,8 +942,20 @@ textarea.field-input {
   resize: vertical;
 }
 
+.field-count {
+  text-align: end;
+}
+
 .field-input[aria-invalid="true"] {
   border: 2px solid var(--terracotta);
+}
+
+/* A wrong field with focus: the outline sits flush on the error border, so it reads as one
+   thicker border. An outline, not a wider border, so the text doesn't shift and focus still
+   shows in Windows high contrast mode */
+.field-input[aria-invalid="true"]:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 0;
 }
 
 .field-error {
@@ -954,7 +970,6 @@ textarea.field-input {
 }
 
 .contact-submit[aria-disabled="true"] {
-  opacity: 0.7;
   cursor: progress;
 }
 
