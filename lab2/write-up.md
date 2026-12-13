@@ -1,6 +1,6 @@
 # EE02 Accessibility Improvements — Ama's Plant Corner
 
-**Website:** https://halledotse22.github.io/amas_plant_corner/
+**Website:** <https://halledotse22.github.io/amas_plant_corner/>
 
 ## Fixes made in response to the partner audit
 
@@ -15,6 +15,7 @@ These figures are for my site. The figures in [testing_log.md](testing_log.md) (
 **Problem identified:** After a customer submitted the Ask Ama form, the page reloaded with no confirmation, so they could not tell whether Ama had received the question. My partner rated this Moderate and recommended providing a clear confirmation and making sure the form submits to a real destination.
 
 **Changes made:**
+
 - Removed the form and its styles.
 - Replaced it with two routes that work today: "Chat with Ama on WhatsApp" (which also takes photos) and "Or call Ama on 0244 000 000".
 - Added `aria-describedby` so the hint "You can send a photo of your plant too" is read out with the WhatsApp link.
@@ -46,10 +47,10 @@ These figures are for my site. The figures in [testing_log.md](testing_log.md) (
 - **Contrast alert on the "Find us" heading:** This `h2` is hidden visually on purpose, so screen reader users still get a heading for the section. It shows no text, so there is nothing to read and nothing to fix.
 - **Duplicate telephone links:** Calling Ama should be possible from the top of the page and from the Find us card, so two links are intended.
 
-
 ## Lab 2 Additional Improvement: Dark Mode and a "Dim this page" Switch for People Sensitive to Light
 
 **User group:** People who are sensitive to light, and anyone who finds a bright phone screen uncomfortable:
+
 - people with migraines, photophobia or other eye conditions, for whom a bright white screen can be painful, especially in the dark;
 - anyone using their phone at night or in a dim room;
 - people who would use dark mode if they knew their phone had it, such as older customers.
@@ -57,12 +58,16 @@ These figures are for my site. The figures in [testing_log.md](testing_log.md) (
 **Barrier identified:** The page had one look: a pale cream background with a large bright green block at the top. It ignored a phone's dark mode setting and gave a visitor no way to make it softer. My partner's audit checked contrast with WAVE, which shows that text is readable against its background but says nothing about how bright the page is, so this group was not considered. In the brief, Ama's worry is the visitors who open the site, cannot use it, and close it without saying anything. A visitor whose eyes hurt from a bright screen does exactly that. The brief does not mention light sensitivity, so this is my reading of a category of who the silent visitors might be.
 
 **Improvement implemented:**
+
 1. **Dark mode that follows the phone.** It switches on with `prefers-color-scheme: dark`, which iPhones and Android phones support, with no JavaScript.
+
    - Text is off-white (`#E6E0D4`) on a warm dark grey (`#1C1915`), not pure white on pure black, which can feel harsh to sensitive eyes.
    - The buttons and the Find us card are a deep green (`#204A37`), so there are no large bright blocks.
    - Photos are dimmed by 12%, and `color-scheme` and `theme-color` tags make the phone's browser bar match the page.
+
 2. **A "Dim this page" switch.** A tick box in a thin row at the top, with the hint "Softer colours, easier on sensitive eyes." Ticking it gives the page the same dark colours straight away. It works with no JavaScript, using the CSS `:has()` selector.
-   - It is a real checkbox: Space works, and a screen reader says "Dim this page, checkbox, not checked" and reads the hint.
+
+   - It is a real checkbox: Space works, and a screen reader should say "Dim this page, checkbox, not checked" and read the hint (expected from the checkbox pattern; not yet tested with a screen reader).
    - The row is 48px tall, the box grows with the text size, and the row is a labelled group ("Display options").
    - It is hidden where it could not work: in browsers that do not understand `:has()`, and when the phone is already in dark mode.
 
@@ -73,6 +78,7 @@ These figures are for my site. The figures in [testing_log.md](testing_log.md) (
 **WCAG criterion supported:** No criterion requires a dark mode or a dimming control, so I record this as best practice. The dark colours keep text contrast above 1.4.3 — Contrast (Minimum) (Level AA), the checkbox has a proper label (1.3.1 and 4.1.2, Level A), and its 48px row meets 2.5.8 — Target Size (Minimum) (Level AA).
 
 **Testing performed:**
+
 - Rendered the original page and the new page, with only the switch row hidden, at 390px wide and compared them. They are identical.
 - Measured every distinct text and background combination with the switch ticked and the care guides open.
 - Tab goes to the skip link, then the switch, then the rest of the page. Space ticks it and the page turns dark.
@@ -84,6 +90,7 @@ These figures are for my site. The figures in [testing_log.md](testing_log.md) (
 ## Additional testing
 
 After the changes, I rechecked the ten things my partner found working, to make sure my fixes did not break them:
+
 - **Skip link:** The first Tab stop is "Skip to main content". It is visible when focused and Enter goes to the main content.
 - **Keyboard access and visible focus:** Every control can be reached with Tab and every stop shows an outline.
 - **Product information:** All 5 photos have descriptive alt text and the headings run in order.
@@ -91,7 +98,6 @@ After the changes, I rechecked the ten things my partner found working, to make 
 - **Zoom:** No sideways scroll at 200% zoom.
 - **Target sizes:** The smallest control is the Menu icon at 48 × 48px, twice the 24px minimum.
 - **Focus not hidden by the sticky top bar:** I tabbed through every stop at 390px wide, and at 375 × 667 with text at 200%. No focused item sits under the bar.
-- **Form labels and native validation:** No longer applies, because the form was removed (Finding 1).
 
 ## Limitations and future work
 

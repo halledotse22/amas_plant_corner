@@ -17,6 +17,7 @@
   --on-action-muted: var(--sage);
   --action-hover: var(--soil);
   --on-action-hover: var(--cream);
+  --shadow: 0 2px 8px rgb(58 46 37 / 0.08); /* soft soil-coloured shadow */
 
   /* Fonts */
   --font-heading: "Lora", Georgia, serif;
@@ -318,13 +319,16 @@ img {
   left: var(--space-4);
   right: var(--space-4);
   max-height: calc(100vh - var(--space-4));
+  max-height: calc(
+    100dvh - var(--space-4)
+  ); /* dvh ignores the phone's browser bar; older browsers use the line above */
   overflow-y: auto;
   z-index: 60;
   padding: var(--space-2);
   background-color: var(--cream);
   border: 1px solid var(--field);
   border-radius: var(--radius-panel);
-  box-shadow: 0 2px 8px rgba(58, 46, 37, 0.08);
+  box-shadow: var(--shadow);
 }
 
 .site-nav:target {
@@ -434,7 +438,7 @@ main {
   color: var(--bark);
 }
 
-/* Hours, address, Call, Directions Section */
+/* Hours, address, call and directions */
 .find-us {
   display: flex;
   flex-direction: column;

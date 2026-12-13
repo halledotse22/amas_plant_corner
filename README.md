@@ -1,6 +1,6 @@
-**Live site:** [https://halledotse22.github.io/amas_plant_corner/](https://halledotse22.github.io/amas_plant_corner/)
-
 # Ama's Plant Corner
+
+**Live site:** [https://halledotse22.github.io/amas_plant_corner/](https://halledotse22.github.io/amas_plant_corner/)
 
 A rebuild of the website for Ama's Plant Corner, a small plant shop at 14 Okaishie Lane, Accra. Most of Ama's customers are first-time plant owners who find her on their phones while running errands nearby, so the page is built phone first and has one job: turn a phone search into a visit.
 
@@ -27,7 +27,6 @@ See the limitations in [lab2/write-up.md](lab2/write-up.md#limitations-and-futur
 
 The banner at the top of the page shows whichever promotion is running today. Promotions are listed in `promotions.js`. To add one, copy an entry, change the title, text and dates (written `year-month-day`), and open a pull request. The banner appears on the start date and disappears after the end date by itself, so old promotions never need removing by hand. When no promotion is running, the banner is hidden.
 
-
 ## Before launch
 
 - **Replace the phone number.** 0244 000 000 is the placeholder number from the brief. It appears in the Call buttons and WhatsApp links in `index.html` and `shop.html`, and in `js/form.js` and `js/ask-about.js`.
@@ -38,12 +37,12 @@ The banner at the top of the page shows whichever promotion is running today. Pr
 
 You need [Node.js](https://nodejs.org/) (version 22.22.1 or later, or 24.8 or later). Then two commands:
 
-```
+```bash
 npm install
 npm start
 ```
 
-`npm install` installs the exact tool versions from `package-lock.json` and sets up the pre-commit hook. `npm start` starts Vite's development server at http://localhost:5173 and reloads the page whenever you save a file. Use it rather than opening `index.html` from the folder: scripts loaded as modules do not run from a file.
+`npm install` installs the exact tool versions from `package-lock.json` and sets up the pre-commit hook. `npm start` starts Vite's development server at <http://localhost:5173> and reloads the page whenever you save a file. Use it rather than opening `index.html` from the folder: scripts loaded as modules do not run from a file.
 
 | Command | What it does |
 | --- | --- |
@@ -68,13 +67,13 @@ Before each commit, the hook stops leftover conflict markers, fixes formatting a
 
 ## Sketches
 
-[Ama's Plant Corner Sketch.png](lab1/Ama%27s%20Plant%20Corner%20Sketch.png)
+My hand-drawn sketch of the home page layout from Lab 1, which the page was built from.
 
-
+![Sketch of the Ama's Plant Corner home page layout](<lab1/Ama's Plant Corner Sketch.png>)
 
 ## File map
 
-```
+```text
 index.html          the home page
 shop.html           the shop page; shop.html?category=pots shows only pots (also houseplants, soil)
 js/main.js          entry point for both pages: imports each feature and calls its init function
