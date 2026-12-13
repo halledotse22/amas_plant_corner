@@ -63,7 +63,7 @@ These figures are for my site. The figures in [testing_log.md](testing_log.md) (
    - Photos are dimmed by 12%, and `color-scheme` and `theme-color` tags make the phone's browser bar match the page.
 2. **A "Dim this page" switch.** A tick box in a thin row at the top, with the hint "Softer colours, easier on sensitive eyes." Ticking it gives the page the same dark colours straight away. It works with no JavaScript, using the CSS `:has()` selector.
    - It is a real checkbox: Space works, and a screen reader says "Dim this page, checkbox, not checked" and reads the hint.
-   - The row is 48px tall, the box grows with the text size, and the row is a labelled landmark ("Display options").
+   - The row is 48px tall, the box grows with the text size, and the row is a labelled group ("Display options").
    - It is hidden where it could not work: in browsers that do not understand `:has()`, and when the phone is already in dark mode.
 
 **Why this improvement matters:** Dark mode only helps people who already have it switched on. The people who most need a gentler page are often the least likely to know how to change their phone's settings, so the switch puts the control where they are already looking. The normal page does not change at all, so nobody else is affected.
@@ -98,3 +98,5 @@ After the changes, I rechecked the ten things my partner found working, to make 
 The Ask Ama form was removed rather than made to send, because the project has no way to process a form yet. If Ama gets a form service and an email address to receive questions, a form with a real confirmation message could come back. The social media links were removed because Ama does not have real pages yet.
 
 The Dim switch forgets its setting after a reload, because remembering it would need JavaScript. For the same reason there is no `aria-live` message when the page changes colour; a screen reader announces the checkbox as "checked" or "not checked", and that is the only status. The phone Menu link has no `aria-expanded` either, because without JavaScript it could not change to "true" when the menu opens, and a fixed "false" would be wrong. I have not tested with people who are light sensitive, with a screen reader such as Narrator, or on a real phone; my checks used a browser at phone sizes and automated tools.
+
+**Update after EE04:** JavaScript was added in EE04, which fixed two of these limits. The Dim switch is now a button that remembers its setting (`js/display.js`) and announces the change in a status message. The phone menu is now a button with `aria-expanded` (`js/nav.js`). Without JavaScript, both work as described above. The testing gaps are unchanged and are listed in the [README](../README.md#not-tested-yet).
