@@ -86,7 +86,7 @@ js/shop.js          fills the shop page from js/data/products.js
 js/data/products.js the categories and every item Ama sells, with prices in cedis
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
 promotions.js       the list of seasonal promotions and the script that shows the current one
-images/             five photos, each 900 × 491 pixel files; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
+images/             shop.jpg (1600 × 900) at the top of the home page; plants.jpg, pots.jpg and soil.jpg (1200 × 800 each) for the category cards; ama.jpg (900 × 491) for Ama's photo; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
 images/products/    one square 800 × 800 photo per shop item, named <item-id>.jpg; Ama's own photos replace them if she sends any
 evidence/           screenshots and Lighthouse report for my audit of my partner's site
 lab1/               Lab 1: building the page
