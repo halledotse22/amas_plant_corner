@@ -32,10 +32,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Nunito+Sans:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
     <!-- Feature 2: apply a saved Dim choice before the page paints, so there is no flash of the wrong colours -->
     <script>
       try {
@@ -99,7 +100,40 @@
     <!-- 1. Top bar: shop name and Call -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand-link" href="#top">Ama's Plant Corner</a>
+        <!-- The logo -->
+        <a class="brand-link" href="#top">
+          <svg
+            class="logo-mark"
+            aria-hidden="true"
+            width="27"
+            height="40"
+            viewBox="140 160 262 386"
+          >
+            <rect class="logo-stem" x="261" y="300" width="26" height="66" />
+            <path
+              class="logo-leaf"
+              d="M272 344C256 272 216 220 146 208C140 276 184 330 272 344Z"
+            />
+            <path
+              class="logo-leaf-light"
+              d="M276 300C286 228 330 178 400 166C404 236 366 292 276 300Z"
+            />
+            <path
+              class="logo-pot"
+              d="M167 414H366L346 527Q343 542 328 542H207Q192 542 189 527Z"
+            />
+            <rect class="logo-band" x="167" y="412" width="199" height="14" />
+            <rect
+              class="logo-rim"
+              x="144"
+              y="360"
+              width="245"
+              height="56"
+              rx="16"
+            />
+          </svg>
+          <span class="brand-name">Ama's Plant Corner</span>
+        </a>
 
         <div class="header-actions">
           <!-- On phones this list is a pop-up panel, opened by the menu icon below. On wider screens it shows in the bar. -->
@@ -613,6 +647,39 @@
     <!-- 6. Slim footer -->
     <footer class="site-footer">
       <div class="container footer-inner">
+        <p class="footer-brand">
+          <svg
+            class="logo-mark"
+            aria-hidden="true"
+            width="20"
+            height="30"
+            viewBox="140 160 262 386"
+          >
+            <rect class="logo-stem" x="261" y="300" width="26" height="66" />
+            <path
+              class="logo-leaf"
+              d="M272 344C256 272 216 220 146 208C140 276 184 330 272 344Z"
+            />
+            <path
+              class="logo-leaf-light"
+              d="M276 300C286 228 330 178 400 166C404 236 366 292 276 300Z"
+            />
+            <path
+              class="logo-pot"
+              d="M167 414H366L346 527Q343 542 328 542H207Q192 542 189 527Z"
+            />
+            <rect class="logo-band" x="167" y="412" width="199" height="14" />
+            <rect
+              class="logo-rim"
+              x="144"
+              y="360"
+              width="245"
+              height="56"
+              rx="16"
+            />
+          </svg>
+          <span class="brand-name">Ama's Plant Corner</span>
+        </p>
         <p>14 Okaishie Lane, Accra</p>
         <p>&copy; 2026 Ama's Plant Corner. All rights reserved.</p>
       </div>
