@@ -53,24 +53,6 @@
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Seasonal promotion: hidden until promotions.js finds one running today.
-         Promotions and their dates are listed in promotions.js. -->
-    <aside
-      id="promo-banner"
-      class="promo-banner"
-      aria-label="Seasonal promotion"
-      hidden
-    >
-      <div class="container">
-        <p>
-          <strong class="promo-title"></strong>
-          <span class="promo-text"></span>
-        </p>
-      </div>
-    </aside>
-    <!-- Loaded straight after the banner, so it appears before the rest of the page is drawn and nothing jumps down -->
-    <script src="promotions.js"></script>
-
     <!-- Feature 2: "Dim this page". With JavaScript, an on/off button that remembers the choice (js/display.js).
          Without JavaScript, the Lab 2 tick box still works through CSS :has(), but does not remember. -->
     <div class="dim-switch" role="group" aria-label="Display options">
@@ -238,6 +220,52 @@
           height="900"
         />
       </section>
+
+      <!-- Seasonal promotion: a card with a countdown, hidden until promotions.js finds one
+           running today. Promotions, their dates and pictures are listed in promotions.js. -->
+      <aside
+        id="promo-banner"
+        class="promo"
+        aria-label="Seasonal promotion"
+        hidden
+      >
+        <img
+          class="promo-photo"
+          src="images/plants.jpg"
+          alt=""
+          width="1200"
+          height="800"
+          loading="lazy"
+        />
+        <div class="promo-body">
+          <span class="promo-tag">
+            <svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14" />
+              <path d="M5 19 13 11" />
+            </svg>
+            Seasonal offer
+          </span>
+          <p class="promo-title"></p>
+          <p class="promo-text"></p>
+          <p class="promo-ends">Ends <time class="promo-end"></time></p>
+        </div>
+        <!-- The countdown: how many days are left, worked out by promotions.js -->
+        <p class="promo-countdown">
+          <span class="promo-days"></span>
+          <span class="promo-days-label"></span>
+        </p>
+      </aside>
+      <script src="promotions.js"></script>
 
       <!-- 3. What Ama sells -->
       <section

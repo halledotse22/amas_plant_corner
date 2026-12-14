@@ -9,9 +9,9 @@ A rebuild of the website for Ama's Plant Corner, a small plant shop at 14 Okaish
 - **Online:** open the live site link above.
 - **On your computer:** clone the repository and follow [Working on the code](#working-on-the-code). Opening `index.html` straight from the folder shows the page, but the scripts in `js/` do not run from a file, so the JavaScript features are missing.
 
-The page is built with HTML and CSS, with JavaScript added on top. `promotions.js` shows the seasonal promotion banner, and `js/main.js` loads the other features: the Dim button that remembers its setting, the phone menu button, the Ask Ama form, the shop page and the "Ask about this" buttons.
+The page is built with HTML and CSS, with JavaScript added on top. `promotions.js` shows the seasonal offer card, and `js/main.js` loads the other features: the Dim button that remembers its setting, the phone menu button, the Ask Ama form, the shop page and the "Ask about this" buttons.
 
-Without JavaScript, the home page still works. The care guides and FAQ open with plain HTML, the phone menu opens with links and CSS, and the Dim tick box still works but forgets its setting. The banner and the Ask Ama form are hidden, and WhatsApp and Call still reach Ama. The shop page cannot list items without JavaScript, so it shows a message pointing to those instead.
+Without JavaScript, the home page still works. The care guides and FAQ open with plain HTML, the phone menu opens with links and CSS, and the Dim tick box still works but forgets its setting. The offer card and the Ask Ama form are hidden, and WhatsApp and Call still reach Ama. The shop page cannot list items without JavaScript, so it shows a message pointing to those instead.
 
 **External dependency:** the two fonts (Lora and Nunito Sans) load from Google Fonts. If Google Fonts cannot be reached, for example offline, the browser falls back to the serif and sans-serif fonts set in `styles.css`, and the page still works.
 
@@ -25,7 +25,7 @@ See the limitations in [lab2/write-up.md](lab2/write-up.md#limitations-and-futur
 
 ## Updating seasonal promotions
 
-The banner at the top of the page shows whichever promotion is running today. Promotions are listed in `promotions.js`. To add one, copy an entry, change the title, text and dates (written `year-month-day`), and open a pull request. The banner appears on the start date and disappears after the end date by itself, so old promotions never need removing by hand. When no promotion is running, the banner is hidden.
+The offer card under the first screen of the home page (and at the top of the shop page) shows whichever promotion is running today, with a countdown of the days left. Promotions are listed in `promotions.js`. To add one, copy an entry, change the title, text, dates (written `year-month-day`) and, if you like, the picture, and open a pull request. The card appears on the start date and disappears after the end date by itself, so old promotions never need removing by hand. When no promotion is running, the card is hidden.
 
 ## Before launch
 
