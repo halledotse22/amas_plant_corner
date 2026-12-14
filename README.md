@@ -11,7 +11,7 @@ A rebuild of the website for Ama's Plant Corner, a small plant shop at 14 Okaish
 
 The page is built with HTML and CSS, with JavaScript added on top. `promotions.js` shows the seasonal promotion banner, and `js/main.js` loads the other features: the Dim button that remembers its setting, the phone menu button, the Ask Ama form, the shop page and the "Ask about this" buttons.
 
-Without JavaScript, the home page still works. The care guides and FAQ open with plain HTML, the phone menu opens with links and CSS, and the Dim tick box still works but forgets its setting. The banner and the Ask Ama form are hidden, and WhatsApp and Call still reach Ama. The shop page cannot list items without JavaScript, so it shows a message pointing to those instead.
+Without JavaScript, the home page still works. The FAQ opens with plain HTML, the phone menu opens with links and CSS, and the Dim tick box still works but forgets its setting. The care guides are built from the data by JavaScript, so without it a message offers WhatsApp and Call instead. The banner and the Ask Ama form are hidden, and WhatsApp and Call still reach Ama. The shop page cannot list items without JavaScript, so it shows a message pointing to those instead.
 
 **External dependency:** the two fonts (Lora and Nunito Sans) load from Google Fonts. If Google Fonts cannot be reached, for example offline, the browser falls back to the serif and sans-serif fonts set in `styles.css`, and the page still works.
 
@@ -85,6 +85,7 @@ js/nav.js           the phone menu button, and the underline on the section on s
 js/form.js          checks the Ask Ama form and shows errors and the result
 js/send-message.js  sends the form; a placeholder until a form service is chosen
 js/ask-about.js     "Ask about this" buttons: start a question in the form, naming the item
+js/care-tips.ts     builds the Plant care tips section from js/data/care-guides.ts
 js/shop.js          fills the shop page from js/data/products.js
 js/data/products.js the categories and every item Ama sells, with prices in cedis
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
