@@ -290,7 +290,7 @@
          Still no JavaScript: name="care-guide" opens one guide at a time. Browsers without
          support for name on <details> simply let several guides open at once, so nothing breaks. -->
         <div class="care-list">
-          <details class="care-item" name="care-guide">
+          <details id="care-houseplants" class="care-item" name="care-guide">
             <summary class="care-summary">
               <span class="care-title">Houseplants</span>
             </summary>
@@ -319,7 +319,11 @@
             </dl>
           </details>
 
-          <details class="care-item" name="care-guide">
+          <details
+            id="care-succulents-cacti"
+            class="care-item"
+            name="care-guide"
+          >
             <summary class="care-summary">
               <span class="care-title">Succulents &amp; Cacti</span>
             </summary>
@@ -345,7 +349,7 @@
             </dl>
           </details>
 
-          <details class="care-item" name="care-guide">
+          <details id="care-tropical" class="care-item" name="care-guide">
             <summary class="care-summary">
               <span class="care-title">Tropical Plants</span>
             </summary>
@@ -371,7 +375,7 @@
             </dl>
           </details>
 
-          <details class="care-item" name="care-guide">
+          <details id="care-outdoor" class="care-item" name="care-guide">
             <summary class="care-summary">
               <span class="care-title">Outdoor Plants</span>
             </summary>
@@ -580,11 +584,17 @@
             <summary class="faq-summary">
               Which plants are easy for beginners?
             </summary>
-            <p class="faq-answer">
-              The snake plant, golden pothos and spider plant cope with low
-              light and the odd missed watering, so they are a good place to
-              start.
-            </p>
+            <!-- Johnson's EE-05 improvement: js/easy-care.ts replaces this with the easy-care
+                 plants Ama has in stock now, each linked to its care guide -->
+            <div class="faq-answer easy-care" data-js="easy-care">
+              <p>
+                Ama can suggest an easy plant for your space.
+                <a href="#ask-ama">Ask Ama</a>, or
+                <a href="shop.html?category=houseplants"
+                  >see the houseplants in the shop</a
+                >.
+              </p>
+            </div>
           </details>
 
           <details class="faq-item" name="faq">
