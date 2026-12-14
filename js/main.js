@@ -4,6 +4,7 @@
 import { initNav } from "./nav.js";
 import { initDisplayOptions } from "./display.js";
 import { initShop } from "./shop.js";
+import { initInSeason } from "./in-season.ts";
 import { initContactForm } from "./form.js";
 import { initAskAbout } from "./ask-about.js";
 
@@ -14,6 +15,7 @@ document.documentElement.classList.add("js");
 for (const init of [
   initDisplayOptions,
   initShop,
+  initInSeason,
   initNav,
   initContactForm,
   initAskAbout,
