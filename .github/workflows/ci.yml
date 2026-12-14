@@ -35,8 +35,11 @@ jobs:
       - name: Validate HTML
         run: npm run validate
 
-      - name: Lint JavaScript
+      - name: Lint JavaScript and TypeScript
         run: npm run lint
+
+      - name: Type-check TypeScript
+        run: npm run typecheck
 
       - name: Build the site with Vite
         run: npm run build
