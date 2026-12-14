@@ -186,18 +186,20 @@ A type can say "this is a number" but not "above 0" or "a whole number". `js/dat
 
 `js/data/availability.ts` exports `shownAs(product, month)`, so both pages work out the label the same way. The page never chooses between a status, a count and the months: it asks `shownAs`.
 
-| Situation | Page shows |
-| --- | --- |
-| Restocked, selling, count above 0 | "In stock" |
-| Restocked, selling, count 0 | "Out of stock" (stays visible, so customers know it will be back) |
-| Seasonal, outside its months | "Back in [first month listed]", whatever the status says |
-| One-off, in stock | "In stock" |
-| One-off, sold | hidden |
-| No longer stocked | hidden |
+`shownAs` checks in this order and stops at the first row that matches:
 
-- Sold and no-longer-stocked products **stay in the data**, so Ama keeps her records, but are **hidden from the page**.
+| Order | Situation | Page shows |
+| --- | --- | --- |
+| 1 | Sold (one-off) or no longer stocked | hidden, whatever the season |
+| 2 | Seasonal, outside its months | "Back in [next month]" |
+| 3 | One-off, in stock | "In stock" |
+| 4 | Restocked, selling, count above 0 | "In stock" |
+| 5 | Restocked, selling, count 0 | "Out of stock" (stays visible, so customers know it will be back) |
+
+- Sold and no-longer-stocked products are checked **first**. Neither is coming back, so the season must never promise them: a sold seasonal one-off never says "Back in March".
+- They **stay in the data**, so Ama keeps her records, but are **hidden from the page**.
 - Inside its months, a seasonal product follows its stock, so it can still sell out in April.
-- List a seasonal product's months in the order they arrive. "Back in" uses the first month listed.
+- "Back in" is the next of the product's months after the current month, going round the year. A product sold in March and September says "Back in September" in July and "Back in March" in October. The months can be listed in any order.
 
 ```ts
 export type Shown = "in stock" | "out of stock" | `back in ${Month}` | "hidden";
