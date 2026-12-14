@@ -98,6 +98,8 @@ lab1/               Lab 1: building the page
   audit.md          audit of the finished page
   improvement.md    the Lab 1 additional improvement (WhatsApp)
 lab2/               Lab 2: accessibility audit and fixes
+ee05/               EE-05: my written explanation of the TypeScript data model
+  write-up.md       how we described the data, what each decision prevents, and my improvement
   write-up.md       what changed after my partner's audit, and why
   partner_audit.md  my accessibility audit of my partner's site
   testing_log.md    the checks behind that audit
