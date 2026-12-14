@@ -275,6 +275,29 @@
         </ul>
       </section>
 
+      <!-- Halle's EE-05 improvement: "In season now". js/in-season.ts fills the list with
+           the seasonal plants Ama has in stock this month, from js/data/products.ts.
+           It stays hidden when nothing is in season, and without JavaScript. -->
+      <section
+        id="in-season"
+        class="section-stack"
+        aria-labelledby="in-season-heading"
+        data-js="in-season"
+        hidden
+      >
+        <div class="section-intro">
+          <h2 id="in-season-heading">In season now</h2>
+          <p>
+            Some of Ama's plants are only around for part of the year. These are
+            the ones she has this month.
+          </p>
+        </div>
+        <ul class="shop-list" data-js="in-season-list"></ul>
+        <p>
+          <a href="shop.html?category=houseplants">See all of Ama's plants</a>
+        </p>
+      </section>
+
       <!-- 4. Plant care tips: opens one guide at a time, no JavaScript -->
       <section
         id="plant-care-tips"

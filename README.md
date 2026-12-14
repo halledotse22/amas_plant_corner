@@ -85,6 +85,7 @@ js/nav.js           the phone menu button, and the underline on the section on s
 js/form.js          checks the Ask Ama form and shows errors and the result
 js/send-message.js  sends the form; a placeholder until a form service is chosen
 js/ask-about.js     "Ask about this" buttons: start a question in the form, naming the item
+js/in-season.ts     "In season now" on the home page: the seasonal plants Ama has in stock this month
 js/shop.js          fills the shop page from js/data/products.js
 js/data/products.js the categories and every item Ama sells, with prices in cedis
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours

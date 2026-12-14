@@ -692,6 +692,14 @@ main {
   display: inline-flex;
 }
 
+/* ---------- In season now (Halle's EE-05 improvement) ----------
+   Uses the shop's cards (.shop-list, .shop-item); only the "until" line is new. */
+.in-season-until {
+  color: var(--moss);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
 /* ---------- 4. Plant care tips ---------- */
 .care-list {
   display: flex;
