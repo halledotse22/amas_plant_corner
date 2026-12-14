@@ -44,6 +44,9 @@
   /* Radii */
   --radius-control: 8px;
   --radius-panel: 12px;
+  /* Room above a section the menu jumps to, so the sticky top bar does not cover it.
+     In rem, so it grows with the text size, like the header does. */
+  --header-offset: 6rem;
 }
 
 /* ---------- Base ---------- */
@@ -127,7 +130,7 @@ img {
 #plant-care-tips,
 #faq,
 #ask-ama {
-  scroll-margin-top: 6rem; /* in rem, so the gap grows with the text size, like the header does */
+  scroll-margin-top: var(--header-offset);
 }
 
 .visually-hidden {
@@ -1312,5 +1315,7 @@ textarea.field-input {
 /* Feature 7: when "Ask about this" moves the cursor into the question box,
    stop it below the sticky top bar, with its label still in view */
 [data-js="contact-message"] {
-  scroll-margin-top: 10rem;
+  scroll-margin-top: calc(
+    var(--header-offset) + 4rem
+  ); /* plus room for the label */
 }
