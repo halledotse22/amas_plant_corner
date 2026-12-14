@@ -46,14 +46,17 @@ npm start
 
 | Command | What it does |
 | --- | --- |
-| `npm run check` | Runs the checks: formatting, HTML validation and ESLint |
+| `npm run check` | Runs the checks: formatting, HTML validation, ESLint and the TypeScript type check |
 | `npm run build` | Builds the finished site into `dist/` with Vite, as CI does |
 | `npm run preview` | Serves the built `dist/` folder, to check it before release |
 | `npm run format` | Fixes formatting with Prettier |
-| `npm run lint` | Checks the JavaScript with ESLint |
+| `npm run lint` | Checks the JavaScript and TypeScript with ESLint |
+| `npm run typecheck` | Checks the types with the TypeScript compiler (`tsc`), using the strict settings in `tsconfig.json` |
 | `npm run validate` | Checks `index.html` and `shop.html` with html-validate |
 
-Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks on every push and pull request, then builds the site with `npm run build`.
+Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks, including the type check, on every push and pull request, then builds the site with `npm run build`.
+
+**TypeScript (EE-05):** the code is moving from JavaScript to TypeScript one file at a time. `tsconfig.json` is strict and still allows `.js` files, so the site builds and runs at every step. Vite builds the `.ts` files; `tsc` only checks them and writes nothing. The data shape both of us build to is in [docs/ee05-shared-contract.md](docs/ee05-shared-contract.md).
 
 ## Documents
 
@@ -104,6 +107,7 @@ package.json        the tools and npm scripts; package-lock.json pins their exac
 .github/workflows/  CI: the checks and the Vite build that run on every push and pull request
 .husky/pre-commit   the checks that run before every commit
 .lintstagedrc.json  which check the hook runs on which kind of file
+tsconfig.json       TypeScript settings: strict, JavaScript still allowed, types checked only
 .prettierrc, .prettierignore, .htmlvalidate.json, eslint.config.mjs   settings for each check
 .editorconfig, .gitattributes   indentation and line endings, the same on every machine
 ```
