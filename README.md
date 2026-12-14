@@ -88,6 +88,8 @@ js/send-message.ts  sends the form; a placeholder until a form service is chosen
 js/ask-about.ts     "Ask about this" buttons: start a question in the form, naming the item
 js/contact.ts       Ama's WhatsApp number in one place, and the link that opens a chat with her
 js/shop.ts          fills the shop page from js/data/products.ts, with what shownAs says for each item
+js/catalogue.ts     which products a page can show: no problems, and not hidden by shownAs
+js/easy-care.ts     my EE-05 improvement: the easy plants in stock now, in the FAQ, linked to their care guides
 js/data/            the shared data (EE-05 contract): types, products, care guides, checks and shownAs
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
 promotions.js       the list of seasonal promotions and the script that shows the current one
