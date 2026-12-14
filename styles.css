@@ -610,7 +610,7 @@ main {
   cursor: pointer;
 }
 
-/* A thinner ring than other controls, shown for the keyboard only (shop.js sets data-pointer) */
+/* A thinner ring than other controls, shown for the keyboard only (shop.ts sets data-pointer) */
 .shop-filter-select:focus-visible {
   outline-width: 2px;
 }
@@ -676,6 +676,22 @@ main {
 /* Items are h2 on a category page and h3 under each category on "Everything"; both look the same */
 .shop-item :is(h2, h3) {
   font-size: var(--step-1);
+}
+
+/* "In stock", "Out of stock" or "Back in March", from shownAs (shop.ts). The words
+   carry the meaning; the colour only marks what can be bought today */
+.shop-stock {
+  font-weight: 600;
+  color: var(--bark);
+}
+
+.shop-stock[data-stock="in"] {
+  color: var(--moss);
+}
+
+/* A pot's width and material, or a bag's amount */
+.shop-details {
+  color: var(--bark);
 }
 
 .shop-item-body .btn {
