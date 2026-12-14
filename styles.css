@@ -678,6 +678,37 @@ main {
   font-size: var(--step-1);
 }
 
+/* What shownAs says about the item: a small label under its name.
+   In stock is green, out of stock is quiet, and "Back in March" is terracotta. */
+.shop-stock {
+  align-self: flex-start;
+  padding: 2px var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.shop-stock-in {
+  background-color: var(--sage);
+  border-color: var(--sage);
+  color: var(--moss);
+}
+
+.shop-stock-out {
+  color: var(--bark);
+}
+
+.shop-stock-back {
+  color: var(--terracotta);
+}
+
+/* A pot's width and material, or a bag of soil's amount, from their own fields */
+.shop-item-details {
+  color: var(--bark);
+  font-size: var(--step--1);
+}
+
 .shop-item-body .btn {
   align-self: flex-start;
   margin-top: auto; /* lines the buttons up along the bottom of each row */

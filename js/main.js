@@ -3,7 +3,7 @@
 
 import { initNav } from "./nav.js";
 import { initDisplayOptions } from "./display.js";
-import { initShop } from "./shop.js";
+import { initShop } from "./shop.ts";
 import { initContactForm } from "./form.js";
 import { initAskAbout } from "./ask-about.js";
 
