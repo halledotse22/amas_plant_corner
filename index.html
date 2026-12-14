@@ -134,12 +134,7 @@
                Choosing a section link changes the target, so the menu closes by itself.
                "Close menu" targets this link, so the menu closes and focus returns here.
                No aria-expanded: without JavaScript it cannot change to "true", and a fixed "false" would be wrong while the menu is open. -->
-          <a
-            id="menu-toggle"
-            class="menu-toggle"
-            href="#site-menu"
-            aria-controls="site-menu"
-          >
+          <a id="menu-toggle" class="menu-toggle" href="#site-menu">
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Menu</span>
           </a>
@@ -292,7 +287,8 @@
         </div>
 
         <!-- Feature 4: every guide has the same three parts (Light, Water, Watch out for), so customers can compare plants at a glance.
-             Still no JavaScript: name="care-guide" opens one guide at a time. -->
+         Still no JavaScript: name="care-guide" opens one guide at a time. Browsers without
+         support for name on <details> simply let several guides open at once, so nothing breaks. -->
         <div class="care-list">
           <details class="care-item" name="care-guide">
             <summary class="care-summary">
