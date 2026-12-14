@@ -5,6 +5,13 @@ import { categories, products } from "./data/products.js";
 
 const SITE_NAME = "Ama's Plant Corner";
 
+// What the status line calls the items in each category, as in "Showing 5 plants"
+const itemWords = {
+  houseplants: ["plant", "plants"],
+  pots: ["pot", "pots"],
+  soil: ["item", "items"],
+};
+
 const priceFormat = new Intl.NumberFormat("en-GH", {
   style: "currency",
   currency: "GHS",
@@ -90,6 +97,7 @@ function showCategory(category, heading, grid, status) {
   } else {
     showNothingHere(status);
   }
+  return items.length;
 }
 
 // Every category: each gets its own h2, so each item is an h3
@@ -114,38 +122,78 @@ function showAllCategories(grid) {
   }
 }
 
-// The tabs are ordinary links; the one for the category on screen is marked current
-function markCurrentTab(tabs, category) {
-  for (const link of tabs.querySelectorAll("a")) {
-    const linkCategory = new URL(link.href).searchParams.get("category");
-    if (linkCategory === category) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  }
+// The ?category= in the address, and the category it names (null for everything)
+function categoryInAddress() {
+  const requested = new URLSearchParams(window.location.search).get("category");
+  const category = Object.hasOwn(categories, requested) ? requested : null;
+  return { requested, category };
 }
 
 export function initShop() {
   const heading = document.querySelector('[data-js="shop-heading"]');
-  const tabs = document.querySelector('[data-js="shop-tabs"]');
+  const filter = document.querySelector('[data-js="shop-filter"]');
   const grid = document.querySelector('[data-js="shop-grid"]');
   const status = document.querySelector('[data-js="shop-status"]');
-  if (!heading || !tabs || !grid || !status) return; // not on the shop page
+  if (!heading || !filter || !grid || !status) return; // not on the shop page
 
-  const requested = new URLSearchParams(window.location.search).get("category");
-  const category = Object.hasOwn(categories, requested) ? requested : null;
+  const allHeading = heading.textContent;
+  const allTitle = document.title;
 
-  markCurrentTab(tabs, category);
+  // Draws the list for one category, or for everything when category is null.
+  // Returns how many items are on screen when it is one category.
+  function show(category) {
+    grid.replaceChildren();
+    status.replaceChildren();
+    filter.value = category ?? "";
 
-  if (category) {
-    showCategory(category, heading, grid, status);
-    return;
+    if (category) return showCategory(category, heading, grid, status);
+
+    heading.textContent = allHeading;
+    document.title = allTitle;
+    showAllCategories(grid);
+    return null;
   }
 
-  showAllCategories(grid);
-  if (requested) {
+  const { requested, category } = categoryInAddress();
+  show(category);
+  if (requested && !category) {
     status.textContent =
       "We couldn't find that category, so here is everything Ama sells.";
   }
+
+  // Filtering in place keeps focus on the dropdown; the status line says what changed
+  filter.addEventListener("change", () => {
+    const chosen = filter.value || null;
+    const address = new URL(window.location.href);
+    if (chosen) {
+      address.searchParams.set("category", chosen);
+    } else {
+      address.searchParams.delete("category");
+    }
+    history.pushState(null, "", address);
+
+    const count = show(chosen);
+    if (!chosen) {
+      status.textContent = "Showing everything Ama sells.";
+    } else if (count > 0) {
+      const [one, many] = itemWords[chosen] ?? ["item", "items"];
+      status.textContent = `Showing ${count} ${count === 1 ? one : many}.`;
+    }
+  });
+
+  // Chrome treats a dropdown as keyboard-focused even after a click or tap, so the
+  // focus ring would stay after every choice. Hide it only while the pointer is in use.
+  filter.addEventListener("pointerdown", () => {
+    filter.dataset.pointer = "true";
+  });
+  for (const type of ["keydown", "blur"]) {
+    filter.addEventListener(type, () => {
+      delete filter.dataset.pointer;
+    });
+  }
+
+  // Back and Forward change the address without reloading, so draw the list again
+  window.addEventListener("popstate", () => {
+    show(categoryInAddress().category);
+  });
 }

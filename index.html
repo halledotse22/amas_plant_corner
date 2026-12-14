@@ -72,7 +72,7 @@
 
     <!-- Feature 2: "Dim this page". With JavaScript, an on/off button that remembers the choice (js/display.js).
          Without JavaScript, the Lab 2 tick box still works through CSS :has(), but does not remember. -->
-    <aside class="dim-switch" aria-label="Display options">
+    <div class="dim-switch" role="group" aria-label="Display options">
       <div class="container">
         <button
           type="button"
@@ -94,7 +94,7 @@
         </p>
         <p class="visually-hidden" role="status" data-js="theme-status"></p>
       </div>
-    </aside>
+    </div>
 
     <!-- 1. Top bar: shop name and Call -->
     <header class="site-header">
@@ -198,6 +198,7 @@
         <img
           class="shop-photo"
           src="images/shop.jpg"
+          fetchpriority="high"
           alt="Inside Ama's Plant Corner: shelves and a table full of potted plants beside a bright window"
           width="900"
           height="491"
@@ -235,7 +236,7 @@
                   >Houseplants</a
                 >
               </h3>
-              <p class="price">From GH&#x20B5; 25</p>
+              <p class="price">From GH₵ 25</p>
             </div>
           </li>
 
@@ -254,7 +255,7 @@
                   >Pots &amp; Planters</a
                 >
               </h3>
-              <p class="price">From GH&#x20B5; 15</p>
+              <p class="price">From GH₵ 15</p>
             </div>
           </li>
 
@@ -273,7 +274,7 @@
                   >Soil &amp; Accessories</a
                 >
               </h3>
-              <p class="price">From GH&#x20B5; 10</p>
+              <p class="price">From GH₵ 10</p>
             </div>
           </li>
         </ul>
@@ -287,7 +288,7 @@
       >
         <div class="section-intro">
           <h2 id="care-heading">Plant care tips</h2>
-          <p>Tap a topic to read Ama's care guide for that type of plant.</p>
+          <p>Choose a topic to read Ama's care guide for that type of plant.</p>
         </div>
 
         <!-- Feature 4: every guide has the same three parts (Light, Water, Watch out for), so customers can compare plants at a glance.
@@ -462,7 +463,9 @@
             hidden
           >
             <h3 class="contact-form-title">Or leave Ama a message</h3>
-            <p class="hint">All three boxes are needed.</p>
+            <p class="hint">
+              Fill in your name, your phone number or email, and your question.
+            </p>
 
             <div class="field">
               <label class="field-label" for="visitor-name">Your name</label>
@@ -501,15 +504,21 @@
               <label class="field-label" for="visitor-question"
                 >Your question</label
               >
+              <p id="visitor-question-hint" class="hint">
+                Between 10 and 500 characters.
+              </p>
               <textarea
                 id="visitor-question"
                 class="field-input"
                 name="message"
                 rows="4"
+                maxlength="500"
                 required
-                aria-describedby="visitor-question-error"
+                aria-describedby="visitor-question-hint visitor-question-error"
                 data-js="contact-message"
               ></textarea>
+              <!-- Not a live region: announcing every keystroke would drown out typing -->
+              <p class="hint field-count" data-js="contact-count" hidden></p>
               <p id="visitor-question-error" class="field-error" hidden></p>
             </div>
 

@@ -18,7 +18,7 @@ Based on this, I prioritised three things:
 - **Page structure:** The website uses semantic HTML elements such as `header`, `nav`, `main`, `section` and `footer` to organise its content.
 - **Heading hierarchy:** There is one `h1`, followed by `h2` elements for main sections and `h3` elements for product cards and care guides. No heading levels are skipped.
 - **Address and navigation:** The shop's location uses an `address` element, while products and navigation links are organised into lists.
-- **Interactive elements:** The care guides and mobile navigation use native `details` and `summary` elements, allowing them to open and close without JavaScript.
+- **Interactive elements:** The care guides use native `details` and `summary` elements, and the phone menu opens with links and CSS `:target`, so both open and close without JavaScript. (Since EE04, a menu button with `aria-expanded` takes over when JavaScript runs.)
 - **Language declaration:** The HTML document declares its language as `en-GH`, helping assistive technologies identify the page's language.
 
 ## **3. Baseline accessibility**
@@ -27,7 +27,7 @@ Based on this, I prioritised three things:
 - **Alternative text:** All five images have descriptive alternative text explaining what they show.
 - **Keyboard navigation:** A skip link is provided, and interactive controls have visible focus outlines. Visitors can navigate the page without relying on a mouse.
 - **Tap targets:** Buttons, links and form fields are at least 48px tall, making them easier to use on touchscreens.
-- **Forms:** Every field has a visible label. The phone field uses `type="tel"` so mobile devices can display an appropriate number pad, and required fields are identified in the HTML.
+- **Forms:** Every field in the Ask Ama form (added back in EE04) has a visible label and is marked `required` in the HTML. The reply field accepts a phone number or an email, so it uses `type="text"` with `autocomplete="tel"` rather than `type="tel"`, which would force a number pad on people who want to give an email.
 - **Text resizing:** Font sizes use `rem`, browser zoom is not restricted, and the page remains usable at 375px viewport width and 200% text size without horizontal scrolling.
 
 ### Contrast, measured
@@ -63,13 +63,12 @@ All colours, font sizes and spacing come from the variables at the top of `style
 - **Responsive Layout:** one breakpoint at 768px. The base styles are for phones; wider screens rearrange the same sections side by side in the same order.
 
 ## **5. Remaining gaps - what was left out**
-1. Ask Ama form does not send messages
-The form currently does not send messages to Ama because a working submission process requires JavaScript or a server-side service.
+1. **The Ask Ama form does not send messages yet.** In Lab 1 the form was removed (see below). EE04 added it back with JavaScript, but `js/send-message.js` is a placeholder that sends nothing until a form service is chosen.
 
-2. The phone number is a placeholder. 0244 000 000 comes from the brief. Every Call button and the WhatsApp link depend on it, so it must be replaced with Ama's real number before launch. It is flagged in a comment in the HTML and in the README.
+2. **The phone number is a placeholder.** 0244 000 000 comes from the brief. Every Call button and the WhatsApp link depend on it, so it must be replaced with Ama's real number before launch. It is flagged in a comment in the HTML and in the README.
 
 ### Removed rather than left broken
 
-- **The Ask Ama form.** A form needs JavaScript or a server to send anything, and both are outside this stage. The brief asks for a page that is "genuinely useful, not just decorative", and a form that looks usable but sends nothing is worse than no form. Customers can still ask Ama in writing through WhatsApp, which also takes photos, or by calling her.
+- **The Ask Ama form (in Lab 1).** A form needs JavaScript or a server to send anything, and both were outside that stage. The brief asks for a page that is "genuinely useful, not just decorative", and a form that looks usable but sends nothing is worse than no form. Customers can still ask Ama in writing through WhatsApp, which also takes photos, or by calling her.
 - **The Facebook and Instagram links.** They pointed nowhere, because Ama's real pages are not known. They can return once she shares the addresses.
 

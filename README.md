@@ -1,39 +1,48 @@
-**Live site:** [https://halledotse22.github.io/amas_plant_corner/](https://halledotse22.github.io/amas_plant_corner/)
-
 # Ama's Plant Corner
+
+**Live site:** [https://halledotse22.github.io/amas_plant_corner/](https://halledotse22.github.io/amas_plant_corner/)
 
 A rebuild of the website for Ama's Plant Corner, a small plant shop at 14 Okaishie Lane, Accra. Most of Ama's customers are first-time plant owners who find her on their phones while running errands nearby, so the page is built phone first and has one job: turn a phone search into a visit.
 
 ## How to view it
 
 - **Online:** open the live site link above.
-- **On your computer:** clone the repository, open the project folder, and launch `index.html` in your preferred browser. There is no build step and nothing to install.
+- **On your computer:** clone the repository and follow [Working on the code](#working-on-the-code). Opening `index.html` straight from the folder shows the page, but the scripts in `js/` do not run from a file, so the JavaScript features are missing.
 
-The page is built with HTML and CSS. The care guides and the phone menu open and close using built-in HTML and CSS features. One small script, `promotions.js`, shows the seasonal promotion banner; if JavaScript is off, the page works the same without the banner.
+The page is built with HTML and CSS, with JavaScript added on top. `promotions.js` shows the seasonal promotion banner, and `js/main.js` loads the other features: the Dim button that remembers its setting, the phone menu button, the Ask Ama form, the shop page and the "Ask about this" buttons.
+
+Without JavaScript, the home page still works. The care guides and FAQ open with plain HTML, the phone menu opens with links and CSS, and the Dim tick box still works but forgets its setting. The banner and the Ask Ama form are hidden, and WhatsApp and Call still reach Ama. The shop page cannot list items without JavaScript, so it shows a message pointing to those instead.
 
 **External dependency:** the two fonts (Lora and Nunito Sans) load from Google Fonts. If Google Fonts cannot be reached, for example offline, the browser falls back to the serif and sans-serif fonts set in `styles.css`, and the page still works.
+
+## Not tested yet
+
+- **The Dim this page switch has not been tested with a screen reader** (Narrator, NVDA, VoiceOver or TalkBack). What a screen reader should say ("Dim this page, toggle button, pressed") comes from the standard toggle button pattern, not from a test.
+- **The Dim switch has not been tested on a real phone.** It was checked in desktop browsers, including DevTools phone sizes from 320 to 390px wide.
+- **No one who is sensitive to light has tried it.** Whether the dark colours are comfortable enough is still a guess.
+
+See the limitations in [lab2/write-up.md](lab2/write-up.md#limitations-and-future-work).
 
 ## Updating seasonal promotions
 
 The banner at the top of the page shows whichever promotion is running today. Promotions are listed in `promotions.js`. To add one, copy an entry, change the title, text and dates (written `year-month-day`), and open a pull request. The banner appears on the start date and disappears after the end date by itself, so old promotions never need removing by hand. When no promotion is running, the banner is hidden.
 
-
 ## Before launch
 
-- **Replace the phone number.** 0244 000 000 is the placeholder number from the brief. It appears in the Call buttons and the WhatsApp link in `index.html`.
+- **Replace the phone number.** 0244 000 000 is the placeholder number from the brief. It appears in the Call buttons and WhatsApp links in `index.html` and `shop.html`, and in `js/form.js` and `js/ask-about.js`.
 - **Add social links if wanted.** The Facebook and Instagram links were removed because Ama's real pages are not known.
-- **Make form active:** The form on the site has been taken down because the responses on the form do not go anywhere. When that is worked on, the form feature will be added again. 
+- **Connect the Ask Ama form.** `js/send-message.js` is a placeholder: it waits as a real send would, but sends nothing. Replace it with a real form service before launch, or customers' questions will not reach Ama.
 
 ## Working on the code
 
 You need [Node.js](https://nodejs.org/) (version 22.22.1 or later, or 24.8 or later). Then two commands:
 
-```
+```bash
 npm install
 npm start
 ```
 
-`npm install` installs the exact tool versions from `package-lock.json` and sets up the pre-commit hook. `npm start` starts Vite's development server at http://localhost:5173 and reloads the page whenever you save a file. Use it rather than opening `index.html` from the folder: scripts loaded as modules do not run from a file.
+`npm install` installs the exact tool versions from `package-lock.json` and sets up the pre-commit hook. `npm start` starts Vite's development server at <http://localhost:5173> and reloads the page whenever you save a file. Use it rather than opening `index.html` from the folder: scripts loaded as modules do not run from a file.
 
 | Command | What it does |
 | --- | --- |
@@ -58,16 +67,21 @@ Before each commit, the hook stops leftover conflict markers, fixes formatting a
 
 ## Sketches
 
-[Ama's Plant Corner Sketch.png](lab1/Ama%27s%20Plant%20Corner%20Sketch.png)
+My hand-drawn sketch of the home page layout from Lab 1, which the page was built from.
 
-
+![Sketch of the Ama's Plant Corner home page layout](<lab1/Ama's Plant Corner Sketch.png>)
 
 ## File map
 
-```
+```text
 index.html          the home page
 shop.html           the shop page; shop.html?category=pots shows only pots (also houseplants, soil)
 js/main.js          entry point for both pages: imports each feature and calls its init function
+js/display.js       the Dim this page button, saved in localStorage
+js/nav.js           the phone menu button, and the underline on the section on screen
+js/form.js          checks the Ask Ama form and shows errors and the result
+js/send-message.js  sends the form; a placeholder until a form service is chosen
+js/ask-about.js     "Ask about this" buttons: start a question in the form, naming the item
 js/shop.js          fills the shop page from js/data/products.js
 js/data/products.js the categories and every item Ama sells, with prices in cedis
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
