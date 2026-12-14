@@ -6,10 +6,11 @@
     "start": "vite",
     "lint": "eslint .",
     "typecheck": "tsc",
+    "check:data": "node scripts/check-data.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "validate": "html-validate index.html shop.html",
-    "check": "npm run format:check && npm run validate && npm run lint && npm run typecheck",
+    "check": "npm run format:check && npm run validate && npm run lint && npm run typecheck && npm run check:data",
     "prepare": "husky",
     "build": "vite build",
     "preview": "vite preview"
@@ -27,7 +28,7 @@
   ],
   "author": "Halle Dotse and Johnson Saka",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/halledotse22/amas_plant_corner/issues"
   },

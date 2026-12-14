@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "types": ["vite/client"]
   },
-  "include": ["js", "promotions.js"]
+  "include": ["js", "scripts", "promotions.js"]
 }
