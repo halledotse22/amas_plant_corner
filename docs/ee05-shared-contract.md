@@ -182,6 +182,11 @@ A type can say "this is a number" but not "above 0" or "a whole number". `js/dat
 - A soil's `amount.value` is above 0.
 - `id` is unique across all products.
 
+`problemsWith` runs in two places:
+
+- **In `npm run check`**, so CI fails on a bad product before customers ever see it.
+- **On the page, as a backup.** A product with problems is left out of the page, and the page logs which product and why.
+
 ## 6. What the page shows
 
 `js/data/availability.ts` exports `shownAs(product, month)`, so both pages work out the label the same way. The page never chooses between a status, a count and the months: it asks `shownAs`.
@@ -219,13 +224,14 @@ export type Shown = "in stock" | "out of stock" | `back in ${Month}` | "hidden";
 | Gardening gloves, hand trowel, watering can | `accessory` | nothing extra |
 
 - Every item gets `season` and `stock`. The data is still a placeholder until Ama sends her real stock list.
+- The sample data includes at least one of each state in section 6, so every label can be seen and reviewed: a seasonal plant in season, a seasonal plant out of season, a one-off in stock, a sold one-off, an out-of-stock item and a no-longer-stocked item.
 - `category` is removed from each item. The shop works it out from `kind` (section 1).
 - `categories` (the title and intro for each shop category) stays as it is.
 
 ## 8. Improvements (personal, must be different)
 
 - **Johnson: an easy-care filter.** Shows only plants with `careLevel: "easy"` that `shownAs` says are in stock, each linked to its care guide when it has one. It helps first-time plant owners find plants that suit them, and replaces the hand-written "easy for beginners" FAQ answer with a list that updates itself.
-- **Halle:** to be confirmed before either of us starts building.
+- **Halle: "In season now".** A home page section listing the seasonal plants Ama has this month. It appears and disappears by itself as the seasons change. "Back in [month]" is part of section 6 for both of us, so Halle's improvement is the section itself.
 
 ## 9. Git conventions (from EE-03 and EE-04)
 
@@ -240,10 +246,13 @@ export type Shown = "in stock" | "out of stock" | `back in ${Month}` | "hidden";
 2. **Photos:** decided. Every product has an image and its alt text. The cost is that Ama takes a photo before listing something.
 3. **Pot and soil details:** decided. A pot has a width and a free-text material; soil has an amount with a unit. These are design choices, not in the brief, kept so customers need to ask Ama fewer questions.
 4. **Field names:** decided. The existing `id`, `name`, `price`, `description`, `image` and `alt` stay, so the current data moves over with little change.
+5. **TypeScript setup:** decided. Halle opens one small pull request first with only the tooling: `typescript`, `tsconfig.json` (with `strict: true`), a typecheck (`tsc --noEmit`) in `npm run check` and so in CI, and ESLint for `.ts` files. We both branch from it once it merges, so the two setups never conflict.
+6. **Where `problemsWith` runs:** decided. In `npm run check` and on the page as a backup (section 5).
+7. **Sample states:** decided. The sample data shows every label in section 6 (section 7).
+8. **Improvements:** decided. Johnson: an easy-care filter. Halle: "In season now". See section 8.
 
-## 11. Still to agree
+## 11. Next steps
 
-1. **TypeScript setup.** Who adds `typescript`, `tsconfig.json` (with `strict: true`), a `typecheck` script (`tsc --noEmit`) in `npm run check` and CI, and TypeScript support in ESLint. It should be one small pull request that we both branch from, or the two setups will conflict.
-2. **Where `problemsWith` runs.** In CI, so a bad product fails the build, or only in development.
-3. **Sample states.** Whether the placeholder data includes at least one seasonal plant, one one-off and one out-of-stock item, so every label in section 6 can be seen and reviewed.
-4. **Halle's improvement** (section 8).
+1. Halle opens the TypeScript tooling pull request.
+2. Once it merges into `develop`, we each branch from it and build independently.
+3. We review each other's pull request against this contract before either one merges.
