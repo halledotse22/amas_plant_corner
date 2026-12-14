@@ -85,8 +85,8 @@ js/nav.js           the phone menu button, and the underline on the section on s
 js/form.js          checks the Ask Ama form and shows errors and the result
 js/send-message.js  sends the form; a placeholder until a form service is chosen
 js/ask-about.js     "Ask about this" buttons: start a question in the form, naming the item
-js/shop.js          fills the shop page from js/data/products.js
-js/data/products.js the categories and every item Ama sells, with prices in cedis
+js/shop.ts          fills the shop page from js/data/products.ts, with what shownAs says for each item
+js/data/            the shared data: types.ts, products.ts, care-guides.ts, checks.ts, availability.ts
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
 promotions.js       the list of seasonal promotions and the script that shows the current one
 images/             five photos, each 900 × 491 pixel files; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
