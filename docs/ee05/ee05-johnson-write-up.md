@@ -2,7 +2,7 @@
 
 ## 1. How we described the data, and why
 
-Halle and I agreed the shape of the data before either of us built anything ([shared contract](ee05-shared-contract.md)). The types are in `js/data/types.ts`. Most of our decisions start from Ama's own complaint: "the site tells people I have things I do not have".
+Halle and I agreed the shape of the data before either of us built anything ([shared contract](../ee05-shared-contract.md)). The types are in `js/data/types.ts`. Most of our decisions start from Ama's own complaint: "the site tells people I have things I do not have".
 
 ### What a plant is
 

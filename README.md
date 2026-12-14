@@ -102,6 +102,7 @@ lab2/               Lab 2: accessibility audit and fixes
   partner_audit.md  my accessibility audit of my partner's site
   testing_log.md    the checks behind that audit
 docs/               write-ups for later labs, with their screenshots
+  ee05/ee05-johnson-write-up.md   Johnson's EE-05 write-up: how we described the data, and the easy-care filter
 README.md           this file
 package.json        the tools and npm scripts; package-lock.json pins their exact versions
 .github/workflows/  CI: the checks and the Vite build that run on every push and pull request
