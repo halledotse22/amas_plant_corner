@@ -80,11 +80,11 @@ My hand-drawn sketch of the home page layout from Lab 1, which the page was buil
 index.html          the home page
 shop.html           the shop page; shop.html?category=pots shows only pots (also houseplants, soil)
 js/main.js          entry point for both pages: imports each feature and calls its init function
-js/display.js       the Dim this page button, saved in localStorage
-js/nav.js           the phone menu button, and the underline on the section on screen
-js/form.js          checks the Ask Ama form and shows errors and the result
-js/send-message.js  sends the form; a placeholder until a form service is chosen
-js/ask-about.js     "Ask about this" buttons: start a question in the form, naming the item
+js/display.ts       the Dim this page button, saved in localStorage
+js/nav.ts           the phone menu button, and the underline on the section on screen
+js/form.ts          checks the Ask Ama form and shows errors and the result
+js/send-message.ts  sends the form; a placeholder until a form service is chosen
+js/ask-about.ts     "Ask about this" buttons: start a question in the form, naming the item
 js/shop.js          fills the shop page from js/data/products.js
 js/data/products.js the categories and every item Ama sells, with prices in cedis
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
