@@ -129,7 +129,8 @@ img {
 #what-we-sell,
 #plant-care-tips,
 #faq,
-#ask-ama {
+#ask-ama,
+.care-item {
   scroll-margin-top: var(--header-offset);
 }
 
