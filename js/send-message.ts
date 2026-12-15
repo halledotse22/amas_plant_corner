@@ -11,5 +11,8 @@ export async function sendMessage(formData: FormData): Promise<void> {
     throw new Error("Placeholder failure: the message was not sent.");
   }
 
-  console.info("[placeholder] Not sent anywhere yet:", [...formData.keys()]);
+  // Only while developing (npm start): Vite removes this from the built site
+  if (import.meta.env.DEV) {
+    console.info("[placeholder] Not sent anywhere yet:", [...formData.keys()]);
+  }
 }
