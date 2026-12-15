@@ -360,7 +360,7 @@ img {
   margin-bottom: var(--space-1);
   color: var(--bark);
 }
-/* Feature 5 (js/nav.js): with JavaScript, buttons replace the two menu links.
+/* Feature 5 (js/nav.ts): with JavaScript, buttons replace the two menu links.
    The button can say whether the menu is open (aria-expanded); a link can't. */
 .js a.menu-toggle,
 .js a.menu-close {
@@ -393,7 +393,7 @@ button.menu-close {
   display: block;
 }
 
-/* The section on screen now (aria-current, set by js/nav.js) */
+/* The section on screen now (aria-current, set by js/nav.ts) */
 .nav-list a[aria-current="true"] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -700,7 +700,7 @@ main {
   margin-top: auto; /* lines the buttons up along the bottom of each row */
 }
 
-/* Shown only once js/ask-about.js is running, so it never does nothing */
+/* Shown only once js/ask-about.ts is running, so it never does nothing */
 .shop-item-body .shop-ask {
   display: none;
 }
@@ -1172,7 +1172,7 @@ textarea.field-input {
 
 /* ---------- Dark colours (Feature 2: Dim) ----------
    Used when the visitor turns Dim on (data-theme="dark" on <html>, set by
-   js/display.js), or, with no JavaScript, when the "Dim this page" tick box
+   js/display.ts), or, with no JavaScript, when the "Dim this page" tick box
    is ticked. :is() skips the :has() part in browsers that don't know it. */
 :root:is([data-theme="dark"], :has(#dim-page:checked)) {
   color-scheme: dark;
@@ -1241,7 +1241,7 @@ textarea.field-input {
 }
 
 /* ---------- "Dim this page" strip ----------
-   With JavaScript: a Dim on/off button (js/display.js) that remembers the
+   With JavaScript: a Dim on/off button (js/display.ts) that remembers the
    choice and is shown to everyone, including people whose phone is already
    dark. Without JavaScript: the old tick box, shown only where it can work
    (browsers that understand :has(), phones not already in dark mode). */
