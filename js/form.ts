@@ -1,6 +1,6 @@
+import { whatsappLink } from "./contact.ts";
 import { sendMessage } from "./send-message.ts";
 
-const WHATSAPP_NUMBER = "233244000000";
 const MIN_QUESTION_LENGTH = 10;
 const MAX_QUESTION_LENGTH = 500; // matches maxlength on the textarea
 
@@ -59,11 +59,6 @@ function isCheckedField(element: unknown): element is CheckedField {
 
 type Tone = "" | "sending" | "success" | "error";
 
-function whatsappLink(message: string): string {
-  const text = `Hello Ama,\n\n${message}`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-}
-
 // The parts of the Ask Ama form this file works with. All of them are needed,
 // so the form either runs fully or is left as it is.
 interface ContactForm {
@@ -113,6 +108,7 @@ export function initContactForm(): void {
     return !message;
   }
 
+  // The status line has role="status" in index.html, so screen readers announce each message
   function setStatus(message: string, tone: Tone): void {
     status.textContent = message;
     status.dataset.tone = tone;
@@ -122,7 +118,7 @@ export function initContactForm(): void {
     sending = isSending;
     // aria-disabled keeps keyboard focus on the button; a disabled button would drop it to the page
     submit.setAttribute("aria-disabled", String(isSending));
-    submit.textContent = isSending ? "Sending..." : submitLabel;
+    submit.textContent = isSending ? "Sending…" : submitLabel;
   }
 
   function showCount(): void {
@@ -164,7 +160,7 @@ export function initContactForm(): void {
     const message = String(data.get("message") ?? "").trim();
 
     setSending(true);
-    setStatus("Sending your message...", "sending");
+    setStatus("Sending your message…", "sending");
 
     try {
       await sendMessage(data);
@@ -177,16 +173,17 @@ export function initContactForm(): void {
       );
     } catch (error) {
       console.error(error);
+      // A whole sentence first, so the message makes sense even without the link
       setStatus(
-        "Sorry, your message did not send. Everything you typed is still here, so you can try again, or ",
+        "Sorry, your message did not send. Everything you typed is still here, so you can try again. ",
         "error",
       );
       const backup = document.createElement("a");
-      backup.href = whatsappLink(message);
+      backup.href = whatsappLink(`Hello Ama,\n\n${message}`);
       backup.target = "_blank";
       backup.rel = "noopener noreferrer";
-      backup.textContent = "send the same question on WhatsApp";
-      status.append(backup, ".");
+      backup.textContent = "Or send the same question to Ama on WhatsApp.";
+      status.append(backup);
     } finally {
       setSending(false);
     }
