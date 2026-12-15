@@ -18,8 +18,14 @@
     "type": "git",
     "url": "git+https://github.com/halledotse22/amas_plant_corner.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "plant shop",
+    "Accra",
+    "static site",
+    "typescript",
+    "vite"
+  ],
+  "author": "Halle Dotse and Johnson Saka",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
