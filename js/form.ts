@@ -80,7 +80,13 @@ function findContactForm(): ContactForm | null {
     '[data-js="contact-message"]',
   );
   const count = form.querySelector<HTMLElement>('[data-js="contact-count"]');
-  if (!status || !submit || !question || !count) return null;
+  if (!status || !submit || !question || !count) {
+    // The form is how most customers reach Ama, so don't fail silently
+    console.error(
+      "The Ask Ama form is missing a part it needs, so it stays hidden.",
+    );
+    return null;
+  }
   return { form, status, submit, question, count };
 }
 
