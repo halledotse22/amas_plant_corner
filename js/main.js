@@ -1,11 +1,11 @@
 // The one script every page loads. Each feature has its own init function,
 // which does nothing if its part of the page isn't there.
 
-import { initNav } from "./nav.js";
-import { initDisplayOptions } from "./display.js";
+import { initNav } from "./nav.ts";
+import { initDisplayOptions } from "./display.ts";
 import { initShop } from "./shop.js";
-import { initContactForm } from "./form.js";
-import { initAskAbout } from "./ask-about.js";
+import { initContactForm } from "./form.ts";
+import { initAskAbout } from "./ask-about.ts";
 
 // Lets CSS hide the no-JavaScript fallbacks once this script is running.
 document.documentElement.classList.add("js");

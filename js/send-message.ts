@@ -4,12 +4,15 @@
 
 const FAKE_DELAY_MS = 1000;
 
-export async function sendMessage(formData) {
+export async function sendMessage(formData: FormData): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, FAKE_DELAY_MS));
 
   if (new URLSearchParams(window.location.search).get("send") === "fail") {
     throw new Error("Placeholder failure: the message was not sent.");
   }
 
-  console.info("[placeholder] Not sent anywhere yet:", [...formData.keys()]);
+  // Only while developing (npm start): Vite removes this from the built site
+  if (import.meta.env.DEV) {
+    console.info("[placeholder] Not sent anywhere yet:", [...formData.keys()]);
+  }
 }

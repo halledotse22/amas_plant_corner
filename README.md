@@ -56,7 +56,7 @@ npm start
 
 Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks, including the type check, on every push and pull request, then builds the site with `npm run build`.
 
-**TypeScript (EE-05):** the code is moving from JavaScript to TypeScript one file at a time. `tsconfig.json` is strict and still allows `.js` files, so the site builds and runs at every step. Vite builds the `.ts` files; `tsc` only checks them and writes nothing. The data shape both of us build to is in [docs/ee05-shared-contract.md](docs/ee05-shared-contract.md).
+**TypeScript (EE-05):** the code moved from JavaScript to TypeScript in small pull requests: the shared data first, then the shop, the care guides and the other scripts. `tsconfig.json` is strict; it still allows `.js` until the last files (`main.js` and `promotions.js`) are converted, so the site builds and runs at every step. Vite builds the `.ts` files; `tsc` only checks them and writes nothing. The data shape both of us build to is in [docs/ee05-shared-contract.md](docs/ee05-shared-contract.md).
 
 ## Documents
 
@@ -80,16 +80,17 @@ My hand-drawn sketch of the home page layout from Lab 1, which the page was buil
 index.html          the home page
 shop.html           the shop page; shop.html?category=pots shows only pots (also houseplants, soil)
 js/main.js          entry point for both pages: imports each feature and calls its init function
-js/display.js       the Dim this page button, saved in localStorage
-js/nav.js           the phone menu button, and the underline on the section on screen
-js/form.js          checks the Ask Ama form and shows errors and the result
-js/send-message.js  sends the form; a placeholder until a form service is chosen
-js/ask-about.js     "Ask about this" buttons: start a question in the form, naming the item
+js/display.ts       the Dim this page button, saved in localStorage
+js/nav.ts           the phone menu button, and the underline on the section on screen
+js/form.ts          checks the Ask Ama form and shows errors and the result
+js/send-message.ts  sends the form; a placeholder until a form service is chosen
+js/ask-about.ts     "Ask about this" buttons: start a question in the form, naming the item
+js/contact.ts       Ama's WhatsApp number in one place, and the link that opens a chat with her
 js/shop.js          fills the shop page from js/data/products.js
 js/data/products.js the categories and every item Ama sells, with prices in cedis
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
 promotions.js       the list of seasonal promotions and the script that shows the current one
-images/             five photos, each 900 × 491 pixel files; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
+images/             the home page photos, all 900 × 491; CSS crops each one to fit its place
 images/products/    one square 800 × 800 photo per shop item, named <item-id>.jpg; Ama's own photos replace them if she sends any
 evidence/           screenshots and Lighthouse report for my audit of my partner's site
 lab1/               Lab 1: building the page
