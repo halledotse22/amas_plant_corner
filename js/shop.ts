@@ -210,8 +210,8 @@ export function initShop(): void {
 
   // Every category: each gets its own h2, so each item is an h3
   const showAllCategories = (): void => {
-    // categories is a Record over every CategoryId, so its keys are all CategoryIds
-    for (const category of Object.keys(categories) as CategoryId[]) {
+    for (const category of Object.keys(categories)) {
+      if (!isCategoryId(category)) continue;
       const { title, intro } = categories[category];
       const items = itemsIn(category);
       const section = createElement("section", "shop-section");
