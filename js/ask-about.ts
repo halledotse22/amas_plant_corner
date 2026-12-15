@@ -14,15 +14,18 @@
 
 const whatsappUrl = "https://wa.me/233244000000";
 
-export function initAskAbout() {
+export function initAskAbout(): void {
   // Lets CSS show the "Ask about this" buttons, now that clicks are handled.
   document.documentElement.classList.add("ask-about-ready");
   // One listener for the whole page, not one per button. Shop items are
   // built and rebuilt by JavaScript, and this still catches their clicks
   // (event delegation).
   document.addEventListener("click", (event) => {
-    const button = event.target.closest('[data-js="ask-about"]');
-    if (button && button.dataset.product) {
+    const button =
+      event.target instanceof Element
+        ? event.target.closest<HTMLElement>('[data-js="ask-about"]')
+        : null;
+    if (button?.dataset.product) {
       askAbout(button.dataset.product);
     }
   });
@@ -41,7 +44,7 @@ export function initAskAbout() {
   }
 }
 
-function askAbout(productName) {
+function askAbout(productName: string): void {
   if (startQuestion(productName)) {
     return;
   }
@@ -59,9 +62,13 @@ function askAbout(productName) {
 }
 
 // Fills in the form's question box. Returns false if there's no form to use.
-function startQuestion(productName) {
-  const form = document.querySelector('[data-js="contact-form"]');
-  const message = document.querySelector('[data-js="contact-message"]');
+function startQuestion(productName: string): boolean {
+  const form = document.querySelector<HTMLFormElement>(
+    '[data-js="contact-form"]',
+  );
+  const message = document.querySelector<HTMLTextAreaElement>(
+    '[data-js="contact-message"]',
+  );
   if (!form || form.hidden || !message) {
     return false;
   }
@@ -88,6 +95,6 @@ function startQuestion(productName) {
   return true;
 }
 
-function opening(productName) {
+function opening(productName: string): string {
   return `Hi Ama, I have a question about the ${productName.toLowerCase()}. `;
 }

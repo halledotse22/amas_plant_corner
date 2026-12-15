@@ -1,4 +1,4 @@
-import { sendMessage } from "./send-message.js";
+import { sendMessage } from "./send-message.ts";
 
 const WHATSAPP_NUMBER = "233244000000";
 const MIN_QUESTION_LENGTH = 10;
@@ -7,7 +7,7 @@ const MAX_QUESTION_LENGTH = 500; // matches maxlength on the textarea
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_CHARACTERS = /^\+?[\d\s()-]+$/;
 
-function isPhone(value) {
+function isPhone(value: string): boolean {
   if (!PHONE_CHARACTERS.test(value)) return false;
   const digits = value.replace(/\D/g, "").length;
   return digits >= 9 && digits <= 15;
@@ -15,10 +15,10 @@ function isPhone(value) {
 
 // Each rule gets the trimmed value and returns an error message, or "" when it is fine
 const rules = {
-  name(value) {
+  name(value: string): string {
     return value ? "" : "Enter your name, so Ama knows who to reply to.";
   },
-  reply(value) {
+  reply(value: string): string {
     if (!value) return "Enter a phone number or email, so Ama can reply.";
     if (value.includes("@")) {
       return EMAIL_PATTERN.test(value)
@@ -29,7 +29,7 @@ const rules = {
       ? ""
       : "Enter a phone number like 024 400 0000, or an email address.";
   },
-  message(value) {
+  message(value: string): string {
     if (!value) return "Type your question for Ama.";
     if (value.length < MIN_QUESTION_LENGTH) {
       return `Your question needs at least ${MIN_QUESTION_LENGTH} characters. You have ${value.length}.`;
@@ -41,51 +41,91 @@ const rules = {
   },
 };
 
-function whatsappLink(message) {
+// The names of the fields that have a rule: "name", "reply" and "message"
+type FieldName = keyof typeof rules;
+
+// A box in the form that has a rule, so it can be checked
+type CheckedField = (HTMLInputElement | HTMLTextAreaElement) & {
+  name: FieldName;
+};
+
+function isCheckedField(element: unknown): element is CheckedField {
+  return (
+    (element instanceof HTMLInputElement ||
+      element instanceof HTMLTextAreaElement) &&
+    Object.hasOwn(rules, element.name)
+  );
+}
+
+type Tone = "" | "sending" | "success" | "error";
+
+function whatsappLink(message: string): string {
   const text = `Hello Ama,\n\n${message}`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-export function initContactForm() {
-  const form = document.querySelector('[data-js="contact-form"]');
-  if (!form) return;
+// The parts of the Ask Ama form this file works with. All of them are needed,
+// so the form either runs fully or is left as it is.
+interface ContactForm {
+  form: HTMLFormElement;
+  status: HTMLElement;
+  submit: HTMLButtonElement;
+  question: HTMLTextAreaElement;
+  count: HTMLElement;
+}
 
-  const status = form.querySelector('[data-js="contact-status"]');
-  const submit = form.querySelector('[type="submit"]');
-  const question = form.querySelector('[data-js="contact-message"]');
-  const count = form.querySelector('[data-js="contact-count"]');
-  const submitLabel = submit.textContent.trim();
-  const fields = [...form.elements].filter((field) =>
-    Object.hasOwn(rules, field.name),
+function findContactForm(): ContactForm | null {
+  const form = document.querySelector<HTMLFormElement>(
+    '[data-js="contact-form"]',
   );
+  if (!form) return null;
+  const status = form.querySelector<HTMLElement>('[data-js="contact-status"]');
+  const submit = form.querySelector<HTMLButtonElement>('[type="submit"]');
+  const question = form.querySelector<HTMLTextAreaElement>(
+    '[data-js="contact-message"]',
+  );
+  const count = form.querySelector<HTMLElement>('[data-js="contact-count"]');
+  if (!status || !submit || !question || !count) return null;
+  return { form, status, submit, question, count };
+}
+
+export function initContactForm(): void {
+  const parts = findContactForm();
+  if (!parts) return;
+  const { form, status, submit, question, count } = parts;
+
+  const submitLabel = (submit.textContent ?? "").trim();
+  const fields = [...form.elements].filter(isCheckedField);
   let sending = false;
 
-  function showError(field, message) {
-    const error = document.getElementById(`${field.id}-error`);
+  function showError(field: CheckedField, message: string): void {
     field.setAttribute("aria-invalid", String(Boolean(message)));
-    error.textContent = message;
-    error.hidden = !message;
+    const error = document.getElementById(`${field.id}-error`);
+    if (error) {
+      error.textContent = message;
+      error.hidden = !message;
+    }
   }
 
-  function check(field) {
+  function check(field: CheckedField): boolean {
     const message = rules[field.name](field.value.trim());
     showError(field, message);
     return !message;
   }
 
-  function setStatus(message, tone) {
+  function setStatus(message: string, tone: Tone): void {
     status.textContent = message;
     status.dataset.tone = tone;
   }
 
-  function setSending(isSending) {
+  function setSending(isSending: boolean): void {
     sending = isSending;
     // aria-disabled keeps keyboard focus on the button; a disabled button would drop it to the page
     submit.setAttribute("aria-disabled", String(isSending));
     submit.textContent = isSending ? "Sending..." : submitLabel;
   }
 
-  function showCount() {
+  function showCount(): void {
     count.textContent = `${question.value.length} / ${MAX_QUESTION_LENGTH}`;
   }
 
@@ -95,8 +135,12 @@ export function initContactForm() {
 
   // A field already marked wrong is checked again as it is fixed, so the error clears straight away
   form.addEventListener("input", (event) => {
-    if (event.target.getAttribute("aria-invalid") === "true") {
-      check(event.target);
+    const field = event.target;
+    if (
+      isCheckedField(field) &&
+      field.getAttribute("aria-invalid") === "true"
+    ) {
+      check(field);
     }
     showCount();
   });
@@ -108,15 +152,16 @@ export function initContactForm() {
     // Each wrong field shows its own error and focus moves to the first one, so the
     // status line stays empty here; an earlier message there would no longer apply
     const wrong = fields.filter((field) => !check(field));
-    if (wrong.length > 0) {
+    const firstWrong = wrong[0];
+    if (firstWrong) {
       setStatus("", "");
-      wrong[0].focus();
+      firstWrong.focus();
       return;
     }
 
     const data = new FormData(form);
-    const name = String(data.get("name")).trim();
-    const message = String(data.get("message")).trim();
+    const name = String(data.get("name") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
 
     setSending(true);
     setStatus("Sending your message...", "sending");

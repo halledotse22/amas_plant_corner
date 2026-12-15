@@ -7,28 +7,34 @@
 // - send focus back to the Menu button when it closes
 // It also underlines the section that's on screen now (aria-current).
 
-export function initNav() {
-  const toggle = document.querySelector('[data-js="nav-toggle"]');
-  const menu = document.querySelector('[data-js="nav-menu"]');
-  if (!toggle || !menu) {
+export function initNav(): void {
+  const toggle = document.querySelector<HTMLButtonElement>(
+    '[data-js="nav-toggle"]',
+  );
+  const menu = document.querySelector<HTMLElement>('[data-js="nav-menu"]');
+  const close = menu?.querySelector<HTMLButtonElement>('[data-js="nav-close"]');
+  if (!toggle || !menu || !close) {
     return;
   }
-  const close = menu.querySelector('[data-js="nav-close"]');
-  const links = [...menu.querySelectorAll('a[href^="#"]:not(.menu-close)')];
+  const links = [
+    ...menu.querySelectorAll<HTMLAnchorElement>(
+      'a[href^="#"]:not(.menu-close)',
+    ),
+  ];
 
   toggle.hidden = false;
   close.hidden = false;
 
-  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+  const isOpen = (): boolean => toggle.getAttribute("aria-expanded") === "true";
 
-  function open() {
+  const open = (): void => {
     menu.classList.add("is-open");
     toggle.setAttribute("aria-expanded", "true");
     // The open panel covers the Menu button, so move focus into it.
     close.focus();
-  }
+  };
 
-  function shut(returnFocus) {
+  const shut = (returnFocus: boolean): void => {
     if (!isOpen()) {
       return;
     }
@@ -37,14 +43,14 @@ export function initNav() {
     if (returnFocus) {
       toggle.focus();
     }
-  }
+  };
 
   toggle.addEventListener("click", () => (isOpen() ? shut(true) : open()));
   close.addEventListener("click", () => shut(true));
 
   // Choosing a section: close the menu and let the browser go there.
   menu.addEventListener("click", (event) => {
-    if (event.target.closest("a")) {
+    if (event.target instanceof Element && event.target.closest("a")) {
       shut(false);
     }
   });
@@ -60,10 +66,12 @@ export function initNav() {
   // Otherwise the browser has dropped focus to the page, so send it back
   // to the Menu button.
   document.addEventListener("click", (event) => {
+    const clicked = event.target;
     if (
       isOpen() &&
-      !menu.contains(event.target) &&
-      !toggle.contains(event.target)
+      clicked instanceof Node &&
+      !menu.contains(clicked) &&
+      !toggle.contains(clicked)
     ) {
       shut(document.activeElement === document.body);
     }
@@ -71,7 +79,8 @@ export function initNav() {
 
   // Tabbing out of the open menu closes it too, so it never hides the page.
   menu.addEventListener("focusout", (event) => {
-    if (event.relatedTarget && !menu.contains(event.relatedTarget)) {
+    const next = event.relatedTarget;
+    if (next instanceof Node && !menu.contains(next)) {
       shut(false);
     }
   });
@@ -80,16 +89,17 @@ export function initNav() {
 }
 
 // Marks the link of the section crossing the middle of the screen.
-function highlightCurrentSection(links) {
+function highlightCurrentSection(links: HTMLAnchorElement[]): void {
   if (!("IntersectionObserver" in window)) {
     return; // older browsers: the menu still works, without the underline
   }
 
   const linkFor = new Map(links.map((link) => [link.hash.slice(1), link]));
   const lastLink = links.at(-1);
-  let crossing = null; // the link of the section crossing the middle band
+  // The link of the section crossing the middle band, if any
+  let crossing: HTMLAnchorElement | undefined;
 
-  function markCurrent() {
+  function markCurrent(): void {
     // The last section (Ask Ama) can be too short to reach the middle of a
     // tall screen, so once the page is scrolled to the bottom it counts.
     const atBottom =
@@ -113,7 +123,7 @@ function highlightCurrentSection(links) {
         if (entry.isIntersecting) {
           crossing = link;
         } else if (crossing === link) {
-          crossing = null;
+          crossing = undefined;
         }
       }
       markCurrent();

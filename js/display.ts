@@ -9,41 +9,51 @@
 
 const storageKey = "apc-theme";
 
-export function initDisplayOptions() {
-  const button = document.querySelector('[data-js="theme-toggle"]');
+type Theme = "light" | "dark";
+
+export function initDisplayOptions(): void {
+  const button = document.querySelector<HTMLButtonElement>(
+    '[data-js="theme-toggle"]',
+  );
   if (!button) {
     return;
   }
-  const status = document.querySelector('[data-js="theme-status"]');
+  // The line that says "Dim is on." Optional: Dim still works without it
+  const status = document.querySelector<HTMLElement>(
+    '[data-js="theme-status"]',
+  );
   // Asked here, not when the file loads: only the init function does work
   const phoneIsDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  // An arrow function made after the check above, so TypeScript knows the button is there
+  const showState = (): void => {
+    button.setAttribute("aria-pressed", String(isDim(phoneIsDark)));
+  };
 
   button.hidden = false;
   showState();
 
   button.addEventListener("click", () => {
-    const theme = isDim(phoneIsDark) ? "light" : "dark";
+    const theme: Theme = isDim(phoneIsDark) ? "light" : "dark";
     document.documentElement.dataset.theme = theme;
     const saved = save(theme);
     showState();
     // Only promise to remember it if it was really saved
     const message = theme === "dark" ? "Dim is on." : "Dim is off.";
-    status.textContent = saved
-      ? `${message} This device will remember it.`
-      : message;
+    if (status) {
+      status.textContent = saved
+        ? `${message} This device will remember it.`
+        : message;
+    }
   });
 
   // With no saved choice, the page follows the phone. If the phone
   // switches between light and dark, keep the button in step.
   phoneIsDark.addEventListener("change", showState);
-
-  function showState() {
-    button.setAttribute("aria-pressed", String(isDim(phoneIsDark)));
-  }
 }
 
 // The visitor's choice wins. With no choice, follow the phone.
-function isDim(phoneIsDark) {
+function isDim(phoneIsDark: MediaQueryList): boolean {
   const chosen = document.documentElement.dataset.theme;
   if (chosen) {
     return chosen === "dark";
@@ -53,7 +63,7 @@ function isDim(phoneIsDark) {
 
 // Returns true if the choice was saved, false if storage is blocked
 // (some private modes). Dim still works either way until the page is closed.
-function save(theme) {
+function save(theme: Theme): boolean {
   try {
     localStorage.setItem(storageKey, theme);
     return true;

@@ -4,7 +4,7 @@
 
 const FAKE_DELAY_MS = 1000;
 
-export async function sendMessage(formData) {
+export async function sendMessage(formData: FormData): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, FAKE_DELAY_MS));
 
   if (new URLSearchParams(window.location.search).get("send") === "fail") {
