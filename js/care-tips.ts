@@ -8,7 +8,7 @@
 // at a time; browsers without support for name on <details> simply let several
 // open at once, so nothing breaks.
 import { careGuides } from "./data/care-guides.ts";
-import type { CareGuide } from "./data/types.ts";
+import type { CareGuide, CareGuideGroup } from "./data/types.ts";
 
 // The three parts of every guide, in the order they are shown
 const facts: { key: keyof Omit<CareGuide, "title">; label: string }[] = [
@@ -24,6 +24,12 @@ const factClass: Record<(typeof facts)[number]["key"], string> = {
   watchOutFor: "care-fact-watch",
 };
 
+// Object.entries gives every key as a plain string. This checks it really is a
+// group, so the page only links ids that other code can rely on (care-<group>).
+function isCareGuideGroup(value: string): value is CareGuideGroup {
+  return Object.hasOwn(careGuides, value);
+}
+
 function createElement<Tag extends keyof HTMLElementTagNameMap>(
   tag: Tag,
   className = "",
@@ -37,7 +43,10 @@ function createElement<Tag extends keyof HTMLElementTagNameMap>(
 
 // One guide. Its id (care-houseplants, care-succulents-cacti, ...) lets other
 // parts of the site link straight to it.
-function createGuide(group: string, guide: CareGuide): HTMLDetailsElement {
+function createGuide(
+  group: CareGuideGroup,
+  guide: CareGuide,
+): HTMLDetailsElement {
   const details = createElement("details", "care-item");
   details.name = "care-guide";
   details.id = `care-${group}`;
@@ -65,9 +74,9 @@ export function initCareTips(): void {
   );
   if (!container) return; // not on the home page
 
-  container.replaceChildren(
-    ...Object.entries(careGuides).map(([group, guide]) =>
-      createGuide(group, guide),
-    ),
-  );
+  const guides: HTMLDetailsElement[] = [];
+  for (const [group, guide] of Object.entries(careGuides)) {
+    if (isCareGuideGroup(group)) guides.push(createGuide(group, guide));
+  }
+  container.replaceChildren(...guides);
 }
