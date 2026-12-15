@@ -139,11 +139,18 @@ function createProductList(
 function shopItems(today: Date): ShopItem[] {
   const month = monthOf(today);
   const items: ShopItem[] = [];
+  // problemsWith sees one product at a time, so a repeated id is checked here
+  const seenIds = new Set<string>();
 
   for (const product of products) {
     const problems = problemsWith(product);
+    if (seenIds.has(product.id)) {
+      problems.push("another product already has this id");
+    }
+    seenIds.add(product.id);
+
     if (problems.length > 0) {
-      console.warn(
+      console.error(
         `Left ${product.id} off the shop page: ${problems.join("; ")}`,
       );
       continue;
