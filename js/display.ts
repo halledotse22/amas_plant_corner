@@ -5,9 +5,11 @@
 // chooses, the page follows the phone's own light or dark setting.
 //
 // The small script in <head> applies a saved choice before the page paints.
-// This file only handles the button.
+// This file only handles the button. It is set up once per page load, so its
+// listeners stay for the life of the page and are never removed.
+// The status line has role="status" in index.html, so screen readers announce it.
 
-const storageKey = "apc-theme";
+const THEME_STORAGE_KEY = "apc-theme";
 
 type Theme = "light" | "dark";
 
@@ -27,14 +29,14 @@ export function initDisplayOptions(): void {
 
   // An arrow function made after the check above, so TypeScript knows the button is there
   const showState = (): void => {
-    button.setAttribute("aria-pressed", String(isDim(phoneIsDark)));
+    button.setAttribute("aria-pressed", String(isDimActive(phoneIsDark)));
   };
 
   button.hidden = false;
   showState();
 
   button.addEventListener("click", () => {
-    const theme: Theme = isDim(phoneIsDark) ? "light" : "dark";
+    const theme: Theme = isDimActive(phoneIsDark) ? "light" : "dark";
     document.documentElement.dataset.theme = theme;
     const saved = save(theme);
     showState();
@@ -53,7 +55,7 @@ export function initDisplayOptions(): void {
 }
 
 // The visitor's choice wins. With no choice, follow the phone.
-function isDim(phoneIsDark: MediaQueryList): boolean {
+function isDimActive(phoneIsDark: MediaQueryList): boolean {
   const chosen = document.documentElement.dataset.theme;
   if (chosen) {
     return chosen === "dark";
@@ -65,7 +67,7 @@ function isDim(phoneIsDark: MediaQueryList): boolean {
 // (some private modes). Dim still works either way until the page is closed.
 function save(theme: Theme): boolean {
   try {
-    localStorage.setItem(storageKey, theme);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
     return true;
   } catch {
     return false;

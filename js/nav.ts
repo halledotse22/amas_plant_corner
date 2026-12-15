@@ -6,6 +6,11 @@
 // - close on Escape, a click outside it, or a choice from the list
 // - send focus back to the Menu button when it closes
 // It also underlines the section that's on screen now (aria-current).
+//
+// Focus is not trapped inside the open menu: tabbing past its last link closes
+// it instead, so the menu never hides the page from a keyboard user.
+// Set up once per page load, so the observer and listeners stay for the life
+// of the page and are never removed.
 
 export function initNav(): void {
   const toggle = document.querySelector<HTMLButtonElement>(
