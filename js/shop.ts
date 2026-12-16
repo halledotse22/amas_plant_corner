@@ -7,8 +7,7 @@
 // - a product that breaks a rule a type cannot check is left out and logged, section 5
 // - what each item shows (in stock, out of stock, back in a month, or hidden)
 //   comes from shownAs, never from the page, section 6
-import { monthOf, shownAs, type Shown } from "./data/availability.ts";
-import { problemsWith } from "./data/checks.ts";
+import { listedProducts, priceFormat, type Listed } from "./catalogue.ts";
 import { categories, categoryOfKind, products } from "./data/products.ts";
 import type { CategoryId, Product } from "./data/types.ts";
 
@@ -20,44 +19,6 @@ const itemWords: Record<CategoryId, [one: string, many: string]> = {
   pots: ["pot", "pots"],
   soil: ["item", "items"],
 };
-
-const priceFormat = new Intl.NumberFormat("en-GH", {
-  style: "currency",
-  currency: "GHS",
-});
-
-// A product the page can show, with the label shownAs gave it
-interface Listed {
-  product: Product;
-  shown: Exclude<Shown, "hidden">;
-}
-
-// The products on the page this month: not hidden by shownAs, and with no
-// problems. A product with problems is left out, and the console says why.
-function listedProducts(products: readonly Product[], date: Date): Listed[] {
-  const month = monthOf(date);
-  const seenIds = new Set<string>();
-  const listed: Listed[] = [];
-
-  for (const product of products) {
-    const problems = problemsWith(product);
-    if (seenIds.has(product.id)) {
-      problems.push("another product already has this id");
-    }
-    seenIds.add(product.id);
-
-    if (problems.length > 0) {
-      console.error(
-        `Left "${product.id}" out of the shop: ${problems.join("; ")}`,
-      );
-      continue;
-    }
-
-    const shown = shownAs(product, month);
-    if (shown !== "hidden") listed.push({ product, shown });
-  }
-  return listed;
-}
 
 function createElement<Tag extends keyof HTMLElementTagNameMap>(
   tag: Tag,
