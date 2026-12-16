@@ -46,7 +46,8 @@ npm start
 
 | Command | What it does |
 | --- | --- |
-| `npm run check` | Runs the checks: formatting, HTML validation, ESLint and the TypeScript type check |
+| `npm run check` | Runs the checks: formatting, HTML validation, ESLint, the TypeScript type check and the product data check |
+| `npm run check:data` | Checks every product against the rules a type cannot check, such as a price above 0 and no two products with the same id |
 | `npm run build` | Builds the finished site into `dist/` with Vite, as CI does |
 | `npm run preview` | Serves the built `dist/` folder, to check it before release |
 | `npm run format` | Fixes formatting with Prettier |
@@ -54,7 +55,7 @@ npm start
 | `npm run typecheck` | Checks the types with the TypeScript compiler (`tsc`), using the strict settings in `tsconfig.json` |
 | `npm run validate` | Checks `index.html` and `shop.html` with html-validate |
 
-Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks, including the type check, on every push and pull request, then builds the site with `npm run build`.
+Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks, including the type check and the product data check, on every push and pull request, then builds the site with `npm run build`.
 
 **TypeScript (EE-05):** the code moved from JavaScript to TypeScript in small pull requests: the shared data first, then the shop, the care guides and the other scripts. `tsconfig.json` is strict; it still allows `.js` until the last files (`main.js` and `promotions.js`) are converted, so the site builds and runs at every step. Vite builds the `.ts` files; `tsc` only checks them and writes nothing. The data shape both of us build to is in [docs/ee05-shared-contract.md](docs/ee05-shared-contract.md).
 
@@ -104,6 +105,7 @@ lab2/               Lab 2: accessibility audit and fixes
   testing_log.md    the checks behind that audit
 docs/               write-ups for later labs, with their screenshots
 README.md           this file
+scripts/check-data.ts   the product data check: fails CI if a product breaks a rule a type cannot check
 package.json        the tools and npm scripts; package-lock.json pins their exact versions
 .github/workflows/  CI: the checks and the Vite build that run on every push and pull request
 .husky/pre-commit   the checks that run before every commit
