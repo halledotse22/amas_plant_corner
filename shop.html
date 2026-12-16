@@ -44,12 +44,12 @@
         // Storage is blocked (some private modes): the page follows the phone.
       }
     </script>
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/main.ts"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Feature 2: same Dim button as index.html (js/display.js); the tick box is the no-JavaScript fallback -->
+    <!-- Feature 2: same Dim button as index.html (js/display.ts); the tick box is the no-JavaScript fallback -->
     <div class="dim-switch" role="group" aria-label="Display options">
       <div class="container">
         <button
@@ -124,7 +124,7 @@
             data-js="nav-menu"
           >
             <a class="menu-close" href="#menu-toggle">Close menu</a>
-            <!-- Feature 5: with JavaScript, a real button replaces the link above (js/nav.js) -->
+            <!-- Feature 5: with JavaScript, a real button replaces the link above (js/nav.ts) -->
             <button type="button" class="menu-close" data-js="nav-close" hidden>
               Close menu
             </button>
@@ -144,12 +144,7 @@
             >Call</a
           >
 
-          <a
-            id="menu-toggle"
-            class="menu-toggle"
-            href="#site-menu"
-            aria-controls="site-menu"
-          >
+          <a id="menu-toggle" class="menu-toggle" href="#site-menu">
             <span class="menu-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Menu</span>
           </a>
@@ -221,10 +216,10 @@
           >Back to the home page</a
         >
 
-        <!-- shop.js changes this heading to the category being shown -->
+        <!-- shop.ts changes this heading to the category being shown -->
         <h1 id="shop-page-heading" data-js="shop-heading">What Ama sells</h1>
 
-        <!-- shop.js filters the list in place and puts the choice in the address (?category=pots),
+        <!-- shop.ts filters the list in place and puts the choice in the address (?category=pots),
              so the Back button works and a category can be shared -->
         <div class="shop-filter">
           <label class="field-label" for="shop-category">Show</label>
@@ -256,7 +251,7 @@
           </p>
         </noscript>
 
-        <!-- shop.js fills this with the items in data/products.js -->
+        <!-- shop.ts fills this with the items in data/products.ts -->
         <div class="shop-grid" data-js="shop-grid"></div>
       </section>
     </main>
