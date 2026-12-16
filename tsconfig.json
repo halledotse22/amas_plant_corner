@@ -1,6 +1,6 @@
 {
   // Strict TypeScript, with JavaScript still allowed while files are converted
-  // // one at a time. Vite builds the site, so tsc only checks types (noEmit).
+  // one at a time. Vite builds the site, so tsc only checks types (noEmit).
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
@@ -12,7 +12,8 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "types": ["vite/client"]
   },
-  "include": ["js", "promotions.js"]
+  "include": ["js", "scripts", "promotions.js"]
 }

@@ -20,7 +20,7 @@ The reasons behind each decision are in our combined Activity 1 answers. This fi
 
 ### Kinds and shop categories
 
-The shop keeps its three categories and its links (`shop.html?category=houseplants`, `pots`, `soil`). The category is worked out from the kind, so it is no longer stored on each product:
+The shop keeps its three categories and its links (`shop.html?category=houseplants`, `pots`, `soil`). The category is worked out from the kind, so it is no longer stored on each product. `categoryOfKind` in `products.ts` holds this table, so both pages use the same rule:
 
 | Kind | Shop category |
 | --- | --- |
@@ -50,7 +50,16 @@ export type Month =
   | "January" | "February" | "March" | "April" | "May" | "June"
   | "July" | "August" | "September" | "October" | "November" | "December";
 
-export type CareGuideId = "houseplants" | "succulents-cacti" | "tropical" | "outdoor";
+export type CareGuideGroup = "houseplants" | "succulents-cacti" | "tropical" | "outdoor";
+
+// The shop page's three categories. A product's category comes from its kind
+// (categoryOfKind in products.ts), never from a field of its own.
+export type CategoryId = "houseplants" | "pots" | "soil";
+
+export interface Category {
+  title: string;
+  intro: string;
+}
 
 export interface CareGuide {
   title: string;
@@ -84,7 +93,7 @@ interface ProductBase {
 export interface Plant extends ProductBase {
   kind: "plant";
   careLevel: "easy" | "particular";
-  careGuideId?: CareGuideId; // missing means "no guide written yet"
+  careGuideGroup?: CareGuideGroup; // missing means "no guide written yet"
 }
 
 export interface Pot extends ProductBase {
@@ -111,9 +120,11 @@ export type Product = Plant | Pot | Soil | Accessory;
 | Rule | How the type enforces it |
 | --- | --- |
 | Only four kinds | `kind` accepts only the four values, so `"cactus"` is rejected |
-| Care belongs only to plants | only `Plant` has `careLevel` and `careGuideId` |
+| Care belongs only to plants | only `Plant` has `careLevel` and `careGuideGroup` |
 | Every plant has a care level | `careLevel` is required on `Plant` |
-| A guide link points to a real guide | `careGuideId` must be a `CareGuideId` |
+| A guide link points to a real guide | `careGuideGroup` must be a `CareGuideGroup` |
+| Every category has a title and an intro | `categories` is a `Record<CategoryId, Category>`, so none can be left out or half-written |
+| Every kind is shown in a category | `categoryOfKind` is a `Record` over every kind, so a new kind does not compile until it has a category |
 | Soil always has an amount with a unit | `amount` is required on `Soil`, and the unit is `"kg"` or `"L"` |
 | Accessories have no amount | `Accessory` has no `amount` field |
 | A pot has a width and a material | both required on `Pot`; colour is optional because it is in the photo |
@@ -130,7 +141,20 @@ The product list uses `satisfies`, so TypeScript checks every product, including
 
 ```ts
 // js/data/products.ts
-import type { Product } from "./types";
+import type { Category, CategoryId, Product } from "./types";
+
+export const categories: Record<CategoryId, Category> = {
+  houseplants: { title: "Houseplants", intro: "Easy-going plants that do well indoors in Accra. …" },
+  pots: { title: "Pots & Planters", intro: "…" },
+  soil: { title: "Soil & Accessories", intro: "…" },
+};
+
+export const categoryOfKind: Record<Product["kind"], CategoryId> = {
+  plant: "houseplants",
+  pot: "pots",
+  soil: "soil",
+  accessory: "soil",
+};
 
 export const products = [
   {
@@ -144,7 +168,7 @@ export const products = [
     season: { seasonal: false },
     stock: { type: "restocked", status: "selling", count: 4 },
     careLevel: "easy",
-    careGuideId: "houseplants",
+    careGuideGroup: "succulents-cacti",
   },
 ] satisfies Product[];
 ```
@@ -153,13 +177,13 @@ export const products = [
 
 - One guide covers a group of plants, as on the current site: `houseplants`, `succulents-cacti`, `tropical` and `outdoor`.
 - A guide only exists once it is complete. `title`, `light`, `water` and `watchOutFor` are all required, so there are no drafts and no "published" flag. Drafts stay in Ama's notebook.
-- The guides are a `Record`, so every `CareGuideId` must have a complete guide:
+- The guides are a `Record`, so every `CareGuideGroup` must have a complete guide:
 
 ```ts
 // js/data/care-guides.ts
-import type { CareGuide, CareGuideId } from "./types";
+import type { CareGuide, CareGuideGroup } from "./types";
 
-export const careGuides: Record<CareGuideId, CareGuide> = {
+export const careGuides: Record<CareGuideGroup, CareGuide> = {
   houseplants: {
     title: "Houseplants",
     light: "Bright, indirect light. A spot near a window that doesn't get direct afternoon sun is ideal.",
@@ -170,7 +194,7 @@ export const careGuides: Record<CareGuideId, CareGuide> = {
 };
 ```
 
-Adding a guide means adding its id to `CareGuideId` and its entry here, in the same pull request.
+Adding a guide means adding its name to `CareGuideGroup` and its entry here, in the same pull request.
 
 ## 5. Rules a type cannot check
 
@@ -218,15 +242,16 @@ export type Shown = "in stock" | "out of stock" | `back in ${Month}` | "hidden";
 
 | Current items | Kind | What to add |
 | --- | --- | --- |
-| Golden pothos, spider plant, snake plant, peace lily, monstera | `plant` | `careLevel`, and `careGuideId` where a guide fits |
+| Golden pothos, spider plant, snake plant, peace lily, monstera | `plant` | `careLevel`, and `careGuideGroup` where a guide fits |
 | Terracotta and ceramic pots, moss green pot, terracotta planter | `pot` | `widthCm` (from the name, for example 12) and `material` |
 | Cactus and succulent mix (3 kg), potting soil (5 kg) | `soil` | `amount`, for example `{ value: 5, unit: "kg" }` |
 | Gardening gloves, hand trowel, watering can | `accessory` | nothing extra |
 
 - Every item gets `season` and `stock`. The data is still a placeholder until Ama sends her real stock list.
 - The sample data includes at least one of each state in section 6, so every label can be seen and reviewed: a seasonal plant in season, a seasonal plant out of season, a one-off in stock, a sold one-off, an out-of-stock item and a no-longer-stocked item.
-- `category` is removed from each item. The shop works it out from `kind` (section 1).
-- `categories` (the title and intro for each shop category) stays as it is.
+- `category` is removed from each item. The shop works it out from `kind` with `categoryOfKind` (section 1).
+- `categories` keeps the title and intro for each shop category, now typed as `Record<CategoryId, Category>`.
+- Sizes and amounts move out of the names into their own fields, so each is stored once: "Small terracotta pot (12 cm)" becomes "Small terracotta pot" with `widthCm: 12`. The pages show the width and amount from the data.
 
 ## 8. Improvements (personal, must be different)
 
@@ -250,6 +275,9 @@ export type Shown = "in stock" | "out of stock" | `back in ${Month}` | "hidden";
 6. **Where `problemsWith` runs:** decided. In `npm run check` and on the page as a backup (section 5).
 7. **Sample states:** decided. The sample data shows every label in section 6 (section 7).
 8. **Improvements:** decided. Johnson: an easy-care filter. Halle: "In season now". See section 8.
+9. **Category types:** decided. `CategoryId` and `Category` in `types.ts`, and `categoryOfKind` in `products.ts`, so the kind-to-category rule is written once.
+10. **`CareGuideGroup`:** decided, renamed from `CareGuideId`. "Id" read like a number, and "category" would clash with the shop's categories, where "houseplants" means something different. The contract already calls them groups.
+11. **Sizes out of the names:** proposed in the shared data pull request; approving it confirms. Width and amount are stored only in their own fields (section 7).
 
 ## 11. Next steps
 
