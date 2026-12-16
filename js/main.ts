@@ -5,6 +5,7 @@ import { initNav } from "./nav.ts";
 import { initDisplayOptions } from "./display.ts";
 import { initShop } from "./shop.ts";
 import { initCareTips } from "./care-tips.ts";
+import { initInSeason } from "./in-season.ts";
 import { initContactForm } from "./form.ts";
 import { initAskAbout } from "./ask-about.ts";
 import { initEasyCare } from "./easy-care.ts";
@@ -16,6 +17,7 @@ document.documentElement.classList.add("js");
 for (const init of [
   initDisplayOptions,
   initShop,
+  initInSeason,
   initCareTips,
   initNav,
   initContactForm,

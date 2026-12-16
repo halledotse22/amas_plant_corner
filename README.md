@@ -89,6 +89,7 @@ js/ask-about.ts     "Ask about this" buttons: start a question in the form, nami
 js/contact.ts       Ama's WhatsApp number in one place, and the link that opens a chat with her
 js/shop.ts          fills the shop page from js/data/products.ts, with what shownAs says for each item
 js/catalogue.ts     which products a page can show: no problems, and not hidden by shownAs
+js/in-season.ts     "In season now" on the home page: the seasonal plants Ama has in stock this month
 js/easy-care.ts     my EE-05 improvement: the easy plants in stock now, in the FAQ, linked to their care guides
 js/data/            the shared data (EE-05 contract): types, products, care guides, checks and shownAs
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
