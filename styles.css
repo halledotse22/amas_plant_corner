@@ -1821,7 +1821,7 @@ textarea.field-input {
   .about-text {
     width: 46%;
     margin-top: 0;
-    padding: var(--space-7) 0 var(--space-7) var(--space-7);
+    padding: var(--space-7) 0 var(--space-7) var(--space-5);
   }
 
   .about h2 {
