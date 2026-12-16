@@ -831,18 +831,22 @@ button.menu-close {
   outline-offset: 2px;
 }
 
-/* ---------- Shop page (shop.html) ---------- */
-.shop-page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+/* ---------- Shop page (shop.html) ----------
+   The top reuses the home page's first screen (.hero-block, .hero, .hero-photo):
+   a shorter tint band with the photo fading in on the right. Below: the offer card, then
+   the filters (a fold-out on phones, a panel beside the list on laptops) and the list of
+   items with search and sort right above them, and a help panel at the end. */
+.shop-hero .hero-content {
+  gap: var(--space-2);
+  padding-block: var(--space-4) var(--space-5);
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  min-height: 48px;
+  min-height: 44px;
+  font-size: var(--step--1);
   font-weight: 600;
 }
 
@@ -851,67 +855,286 @@ button.menu-close {
   margin-right: var(--space-2);
 }
 
-/* The list needs JavaScript, so the filter only shows when it can work */
-.shop-filter {
+/* Search and sort: a cream panel like the filters, right above the items.
+   They need JavaScript, so they only show when they can work */
+.shop-tools {
   display: none;
 }
 
-.js .shop-filter {
+.js .shop-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+/* Search takes most of the row; on phones both boxes fill the width */
+.shop-field {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.shop-field-search {
+  flex: 3 1 20rem;
+}
+
+/* The magnifying glass sits inside the search box, on the left */
+.search-box {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  color: var(--bark);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-box .field-input {
+  padding-left: calc(var(--space-3) + 20px + var(--space-2));
+}
+
+/* Both boxes exactly 48px tall, so they line up along the bottom */
+.shop-tools .field-input {
+  height: 48px;
+  padding-block: 0;
+}
+
+#shop-sort {
+  cursor: pointer;
+}
+
+/* A thinner ring than other controls, shown for the keyboard only (shop.ts sets data-pointer) */
+#shop-sort:focus-visible {
+  outline-width: 2px;
+}
+
+#shop-sort[data-pointer="true"]:focus-visible {
+  outline: none;
+}
+
+/* Phones: filters on top, then the list. Laptops: filters beside the list (see Wider screens). */
+.shop-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.shop-filters {
+  display: none;
+  background-color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+.js .shop-filters {
+  display: block;
+}
+
+.shop-filters-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding-inline: var(--space-4);
+  color: var(--moss);
+  font-family: var(--font-heading);
+  font-size: var(--step-1);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.shop-filters-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* On phones, "Show" or "Hide" at the right of the bar says what tapping it does */
+.shop-filters-summary::after {
+  content: "Show";
+  margin-left: auto;
+  color: var(--bark);
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 400;
+}
+
+.shop-filters[open] .shop-filters-summary::after {
+  content: "Hide";
+}
+
+/* How many categories are ticked */
+.shop-filters-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 7px;
+  border-radius: 999px;
+  background-color: var(--moss);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+}
+
+.shop-filters-count[hidden] {
+  display: none;
+}
+
+.shop-filters-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.shop-fieldset {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shop-fieldset legend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+}
+
+.shop-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.shop-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--moss);
+}
+
+.shop-check-count {
+  margin-left: auto;
+  color: var(--bark);
+  font-size: var(--step--1);
+}
+
+/* A button that looks like a link: "Clear all" */
+.link-button {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--moss);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--soil);
+}
+
+.link-button[hidden] {
+  display: none;
+}
+
+.shop-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* "5 items" and the chips for the filters in use */
+.shop-results-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-3);
 }
 
-.shop-filter .shop-filter-select {
-  width: auto;
-  min-width: min(100%, 16rem);
-  cursor: pointer;
-}
-
-/* A thinner ring than other controls, shown for the keyboard only (shop.ts sets data-pointer) */
-.shop-filter-select:focus-visible {
-  outline-width: 2px;
-}
-
-.shop-filter-select[data-pointer="true"]:focus-visible {
-  outline: none;
-}
-
-/* Sits closer to the description below than the page's usual gap */
 .shop-status {
-  margin-block-end: calc(var(--space-2) * -1);
+  font-weight: 600;
 }
 
 .shop-status:empty {
   display: none;
 }
 
-.shop-grid,
-.shop-section {
+.shop-chips {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.shop-grid {
-  gap: var(--space-7);
+.shop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding-inline: var(--space-3);
+  background-color: var(--sage);
+  border: 1px solid var(--moss);
+  border-radius: 999px;
+  color: var(--moss);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.shop-intro {
+.shop-chip:hover {
+  background-color: var(--cream);
+}
+
+.shop-chip-x {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.shop-empty {
+  padding: var(--space-5);
+  background-color: var(--cream);
+  border: 1px dashed var(--field);
+  border-radius: var(--radius-panel);
   color: var(--bark);
 }
 
+/* Cards: two across on phones, more on wider screens */
 .shop-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .shop-item {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  gap: var(--space-2);
+  padding: var(--space-2);
   background-color: var(--cream);
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
@@ -922,49 +1145,88 @@ button.menu-close {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   background-color: var(--sage);
+  border-radius: var(--radius-control);
 }
 
 .shop-item-body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
+  gap: var(--space-1);
+  padding: var(--space-1);
 }
 
 /* Items are h2 on a category page and h3 under each category on "Everything"; both look the same */
 .shop-item :is(h2, h3) {
-  font-size: var(--step-1);
+  font-size: 1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.shop-item .price {
+  font-size: 1.0625rem;
 }
 
 /* "In stock", "Out of stock" or "Back in March", from shownAs (shop.ts). The words
    carry the meaning; the colour only marks what can be bought today */
 .shop-stock {
-  font-weight: 600;
   color: var(--bark);
+  font-size: var(--step--1);
+  font-weight: 600;
 }
 
 .shop-stock[data-stock="in"] {
   color: var(--moss);
 }
 
-/* A pot's width and material, or a bag's amount */
-.shop-details {
+/* A pot's width and material, or a bag's amount, and the description */
+.shop-details,
+.shop-item-body > p:not([class]) {
   color: var(--bark);
+  font-size: var(--step--1);
+  line-height: 1.45;
 }
 
-.shop-item-body .btn {
-  align-self: flex-start;
-  margin-top: auto; /* lines the buttons up along the bottom of each row */
+/* The description takes the spare room, so the buttons line up along each row */
+.shop-item-body > p:not([class]) {
+  flex-grow: 1;
+  margin-bottom: var(--space-2);
 }
 
 /* Shown only once js/ask-about.ts is running, so it never does nothing */
-.shop-item-body .shop-ask {
+.shop-item .shop-ask {
   display: none;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+  padding-inline: var(--space-2);
+  font-size: var(--step--1);
 }
 
-.ask-about-ready .shop-item-body .shop-ask {
+.ask-about-ready .shop-item .shop-ask {
   display: inline-flex;
+}
+
+/* The help panel at the end: the same tint panel as About Ama on the home page */
+.shop-help {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background-color: var(--tint);
+  border-radius: var(--radius-panel);
+}
+
+.shop-help h2 {
+  font-size: var(--step-2);
+}
+
+.shop-help p {
+  max-width: 52ch;
+  margin-top: var(--space-2);
+  color: var(--bark);
 }
 
 /* ---------- In season now (Halle's EE-05 improvement) ----------
@@ -1490,6 +1752,35 @@ textarea.field-input {
     padding: var(--space-4) var(--space-5);
   }
 
+  /* Shop page: a shorter band than the home page's, roomier cards, help panel in one row */
+  .shop-hero {
+    min-height: 300px;
+  }
+
+  .shop-hero .hero-content {
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .shop-list {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--space-5);
+  }
+
+  .shop-item {
+    padding: var(--space-3);
+  }
+
+  .shop-item :is(h2, h3) {
+    font-size: 1.125rem;
+  }
+
+  .shop-help {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
+  }
+
   .cards-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-5);
@@ -1575,9 +1866,34 @@ textarea.field-input {
   }
 }
 
-/* Wide enough for two columns: Ask Ama with the quick ways to reach her on the
-   left and the form on the right */
+/* Wide enough for two columns: the shop's filters beside the list, and Ask Ama
+   with the quick ways to reach her on the left and the form on the right */
 @media (min-width: 900px) {
+  .shop-layout {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  /* Always open here (shop.ts keeps it open), so it reads as a panel, not a fold-out */
+  .shop-filters {
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .shop-filters-summary {
+    cursor: default;
+  }
+
+  .shop-filters-summary::after {
+    content: none;
+  }
+
+  .shop-filters[open] .shop-filters-summary::after {
+    content: none;
+  }
+
   .ask-block {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
