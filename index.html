@@ -275,7 +275,7 @@
         </ul>
       </section>
 
-      <!-- 4. Plant care tips: opens one guide at a time, no JavaScript -->
+      <!-- 4. Plant care tips: built from the care guides data, one guide open at a time -->
       <section
         id="plant-care-tips"
         class="section-stack"
@@ -286,125 +286,21 @@
           <p>Choose a topic to read Ama's care guide for that type of plant.</p>
         </div>
 
-        <!-- Feature 4: every guide has the same three parts (Light, Water, Watch out for), so customers can compare plants at a glance.
-         Still no JavaScript: name="care-guide" opens one guide at a time. Browsers without
-         support for name on <details> simply let several guides open at once, so nothing breaks. -->
-        <div class="care-list">
-          <details id="care-houseplants" class="care-item" name="care-guide">
-            <summary class="care-summary">
-              <span class="care-title">Houseplants</span>
-            </summary>
-            <dl class="care-content care-facts">
-              <div class="care-fact care-fact-light">
-                <dt>Light</dt>
-                <dd>
-                  Bright, indirect light. A spot near a window that doesn't get
-                  direct afternoon sun is ideal.
-                </dd>
-              </div>
-              <div class="care-fact care-fact-water">
-                <dt>Water</dt>
-                <dd>
-                  When the top 2 to 3 cm of soil feels dry, usually every 5 to 7
-                  days.
-                </dd>
-              </div>
-              <div class="care-fact care-fact-watch">
-                <dt>Watch out for</dt>
-                <dd>
-                  Standing water. It causes root rot, so empty the saucer after
-                  watering.
-                </dd>
-              </div>
-            </dl>
-          </details>
-
-          <details
-            id="care-succulents-cacti"
-            class="care-item"
-            name="care-guide"
-          >
-            <summary class="care-summary">
-              <span class="care-title">Succulents &amp; Cacti</span>
-            </summary>
-            <dl class="care-content care-facts">
-              <div class="care-fact care-fact-light">
-                <dt>Light</dt>
-                <dd>Bright, direct sunlight. A sunny windowsill is perfect.</dd>
-              </div>
-              <div class="care-fact care-fact-water">
-                <dt>Water</dt>
-                <dd>
-                  Deeply, once every 2 to 3 weeks. Let the soil dry out
-                  completely in between.
-                </dd>
-              </div>
-              <div class="care-fact care-fact-watch">
-                <dt>Watch out for</dt>
-                <dd>
-                  Overwatering. They store water in their leaves and stems, so
-                  soggy soil rots them.
-                </dd>
-              </div>
-            </dl>
-          </details>
-
-          <details id="care-tropical" class="care-item" name="care-guide">
-            <summary class="care-summary">
-              <span class="care-title">Tropical Plants</span>
-            </summary>
-            <dl class="care-content care-facts">
-              <div class="care-fact care-fact-light">
-                <dt>Light</dt>
-                <dd>Bright, indirect light, in a warm spot.</dd>
-              </div>
-              <div class="care-fact care-fact-water">
-                <dt>Water</dt>
-                <dd>
-                  Keep the soil lightly moist. Mist the leaves often, or stand a
-                  tray of water nearby, for humidity.
-                </dd>
-              </div>
-              <div class="care-fact care-fact-watch">
-                <dt>Watch out for</dt>
-                <dd>
-                  Cold draughts and air conditioning vents. Keep them well away
-                  from both.
-                </dd>
-              </div>
-            </dl>
-          </details>
-
-          <details id="care-outdoor" class="care-item" name="care-guide">
-            <summary class="care-summary">
-              <span class="care-title">Outdoor Plants</span>
-            </summary>
-            <dl class="care-content care-facts">
-              <div class="care-fact care-fact-light">
-                <dt>Light</dt>
-                <dd>
-                  Most like full sun to part shade. Ask Ama about a particular
-                  plant.
-                </dd>
-              </div>
-              <div class="care-fact care-fact-water">
-                <dt>Water</dt>
-                <dd>
-                  Regularly, more often in the dry season. Water early in the
-                  morning or late in the evening, so less is lost to the heat.
-                  Feed with a general-purpose fertiliser every 4 to 6 weeks in
-                  the growing season.
-                </dd>
-              </div>
-              <div class="care-fact care-fact-watch">
-                <dt>Watch out for</dt>
-                <dd>
-                  Pots drying out fast in the harmattan. Check the soil every
-                  day.
-                </dd>
-              </div>
-            </dl>
-          </details>
+        <!-- Feature 4: js/care-tips.ts fills this with Ama's care guides from
+         js/data/care-guides.ts, so each guide is written in one place. -->
+        <div class="care-list" data-js="care-list">
+          <noscript>
+            <p>
+              The care guides need JavaScript, which is not running in your
+              browser. You can
+              <a
+                href="https://wa.me/233244000000?text=Hello%20Ama%2C%20I%20have%20a%20question%20about%20caring%20for%20my%20plant."
+                >ask Ama on WhatsApp</a
+              >
+              or call her on <a href="tel:+233244000000">0244 000 000</a> for
+              advice on your plant.
+            </p>
+          </noscript>
         </div>
       </section>
 

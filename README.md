@@ -11,7 +11,7 @@ A rebuild of the website for Ama's Plant Corner, a small plant shop at 14 Okaish
 
 The page is built with HTML and CSS, with JavaScript added on top. `promotions.js` shows the seasonal promotion banner, and `js/main.js` loads the other features: the Dim button that remembers its setting, the phone menu button, the Ask Ama form, the shop page and the "Ask about this" buttons.
 
-Without JavaScript, the home page still works. The care guides and FAQ open with plain HTML, the phone menu opens with links and CSS, and the Dim tick box still works but forgets its setting. The banner and the Ask Ama form are hidden, and WhatsApp and Call still reach Ama. The shop page cannot list items without JavaScript, so it shows a message pointing to those instead.
+Without JavaScript, the home page still works. The FAQ opens with plain HTML, the phone menu opens with links and CSS, and the Dim tick box still works but forgets its setting. The care guides are built from the data by JavaScript, so without it a message offers WhatsApp and Call instead. The banner and the Ask Ama form are hidden, and WhatsApp and Call still reach Ama. The shop page cannot list items without JavaScript, so it shows a message pointing to those instead.
 
 **External dependency:** the two fonts (Lora and Nunito Sans) load from Google Fonts. If Google Fonts cannot be reached, for example offline, the browser falls back to the serif and sans-serif fonts set in `styles.css`, and the page still works.
 
