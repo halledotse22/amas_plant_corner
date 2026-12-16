@@ -323,7 +323,14 @@
         aria-labelledby="shop-heading"
       >
         <div class="section-intro">
-          <h2 id="shop-heading">What Ama sells</h2>
+          <div class="section-head">
+            <h2 id="shop-heading">What Ama sells</h2>
+            <a class="btn btn-outline btn-pill" href="shop.html"
+              >View all<span class="visually-hidden">
+                of what Ama sells</span
+              ></a
+            >
+          </div>
           <p>
             Plants for your home and office, and everything they need to settle
             in. Whether this is your first plant or your fiftieth, there is
@@ -342,13 +349,27 @@
               loading="lazy"
             />
             <div class="card-body">
-              <h3>
-                <a class="card-link" href="shop.html?category=houseplants"
-                  >Houseplants</a
-                >
-              </h3>
+              <h3>Houseplants</h3>
               <p class="price">From GH₵ 25</p>
             </div>
+            <!-- The arrow is the link (its hidden text names the category); it stretches over the
+                 whole card, so the card is one big tap target -->
+            <a class="card-arrow" href="shop.html?category=houseplants">
+              <span class="visually-hidden">Houseplants</span>
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
           </li>
 
           <li class="product-card">
@@ -361,13 +382,27 @@
               loading="lazy"
             />
             <div class="card-body">
-              <h3>
-                <a class="card-link" href="shop.html?category=pots"
-                  >Pots &amp; Planters</a
-                >
-              </h3>
+              <h3>Pots &amp; Planters</h3>
               <p class="price">From GH₵ 15</p>
             </div>
+            <!-- The arrow is the link (its hidden text names the category); it stretches over the
+                 whole card, so the card is one big tap target -->
+            <a class="card-arrow" href="shop.html?category=pots">
+              <span class="visually-hidden">Pots &amp; Planters</span>
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
           </li>
 
           <li class="product-card">
@@ -380,13 +415,27 @@
               loading="lazy"
             />
             <div class="card-body">
-              <h3>
-                <a class="card-link" href="shop.html?category=soil"
-                  >Soil &amp; Accessories</a
-                >
-              </h3>
+              <h3>Soil &amp; Accessories</h3>
               <p class="price">From GH₵ 10</p>
             </div>
+            <!-- The arrow is the link (its hidden text names the category); it stretches over the
+                 whole card, so the card is one big tap target -->
+            <a class="card-arrow" href="shop.html?category=soil">
+              <span class="visually-hidden">Soil &amp; Accessories</span>
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
           </li>
         </ul>
       </section>
@@ -402,16 +451,20 @@
         hidden
       >
         <div class="section-intro">
-          <h2 id="in-season-heading">In season now</h2>
+          <div class="section-head">
+            <h2 id="in-season-heading">In season now</h2>
+            <a
+              class="btn btn-outline btn-pill"
+              href="shop.html?category=houseplants"
+              >All plants<span class="visually-hidden"> Ama sells</span></a
+            >
+          </div>
           <p>
             Some of Ama's plants are only around for part of the year. These are
             the ones she has this month.
           </p>
         </div>
         <ul class="shop-list" data-js="in-season-list"></ul>
-        <p>
-          <a href="shop.html?category=houseplants">See all of Ama's plants</a>
-        </p>
       </section>
 
       <!-- 4. Plant care tips: built from the care guides data, one guide open at a time -->

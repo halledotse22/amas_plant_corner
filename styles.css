@@ -601,6 +601,15 @@ button.menu-close {
   gap: var(--space-2);
 }
 
+/* A section heading with a small link on the right, such as "View all" */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
 /* ---------- 2. First screen and Find us ----------
    A soft terracotta band (the offer card's colour) from one side of the screen to the
    other: the heading and photo, then three small boxes with the hours, the address
@@ -744,7 +753,7 @@ button.menu-close {
 .product-card {
   position: relative; /* the card link below stretches over the whole card */
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 96px minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-3);
@@ -772,40 +781,51 @@ button.menu-close {
   overflow-wrap: anywhere;
 }
 
-/* The heading link covers the whole card, so the card is one tap target but
-   screen readers still hear a single link */
-.card-link {
-  color: inherit;
-  text-decoration: none;
+.price {
+  color: var(--terracotta);
+  font-weight: 600;
 }
 
-.card-link::after {
+/* The round arrow on each category card is its link. It stretches over the
+   whole card, so the card is one tap target, and slides a little on hover. */
+.card-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--terracotta);
+  color: var(--linen);
+}
+
+.card-arrow::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: var(--radius-panel);
 }
 
-.card-link:focus-visible {
-  outline: none;
-}
-
-.card-link:focus-visible::after {
-  outline: 3px solid var(--moss);
-  outline-offset: 2px;
+/* Only the icon slides: moving the link itself would shrink the stretched area to the arrow */
+.card-arrow svg {
+  transition: transform 0.2s ease;
 }
 
 .product-card:hover {
   border-color: var(--field);
 }
 
-.product-card:hover .card-link {
-  text-decoration: underline;
+.product-card:hover .card-arrow svg {
+  transform: translateX(3px);
 }
 
-.price {
-  color: var(--terracotta);
-  font-weight: 600;
+.card-arrow:focus-visible {
+  outline: none;
+}
+
+.card-arrow:focus-visible::after {
+  outline: 3px solid var(--moss);
+  outline-offset: 2px;
 }
 
 /* ---------- Shop page (shop.html) ---------- */
@@ -1417,10 +1437,15 @@ textarea.field-input {
     gap: var(--space-5);
   }
 
+  /* Photo across the top; the name and price on the left, the arrow on the right */
   .product-card {
-    grid-template-columns: 1fr;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     padding: var(--space-4);
+  }
+
+  .product-card .card-photo {
+    grid-column: 1 / -1;
   }
 
   .card-photo {
@@ -1624,7 +1649,8 @@ textarea.field-input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dim-track::after {
+  .dim-track::after,
+  .card-arrow svg {
     transition: none;
   }
 }
