@@ -57,7 +57,7 @@ npm start
 
 Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks, including the type check and the product data check, on every push and pull request, then builds the site with `npm run build`.
 
-**TypeScript (EE-05):** the code moved from JavaScript to TypeScript in small pull requests: the shared data first, then the shop, the care guides and the other scripts. `tsconfig.json` is strict; it still allows `.js` until the last files (`main.js` and `promotions.js`) are converted, so the site builds and runs at every step. Vite builds the `.ts` files; `tsc` only checks them and writes nothing. The data shape both of us build to is in [docs/ee05-shared-contract.md](docs/ee05-shared-contract.md).
+**TypeScript (EE-05):** the code moved from JavaScript to TypeScript in small pull requests: the shared data first, then the shop, the care guides and the other scripts. `tsconfig.json` is strict; it still allows `.js` until the last file (`promotions.js`) is converted, so the site builds and runs at every step. Vite builds the `.ts` files; `tsc` only checks them and writes nothing. The data shape both of us build to is in [docs/ee05-shared-contract.md](docs/ee05-shared-contract.md).
 
 ## Documents
 
@@ -68,6 +68,9 @@ Before each commit, the hook stops leftover conflict markers, fixes formatting a
 | [lab1/improvement.md](lab1/improvement.md) | The additional improvement for Lab 1 (Chat with Ama on WhatsApp): what it is and why I added it |
 | [lab2/write-up.md](lab2/write-up.md) | **What changed after my partner's audit, and why**, including the additional improvement for Lab 2 (dark mode and a "Dim this page" switch for people sensitive to light) |
 | [lab2/partner_audit.md](lab2/partner_audit.md) and [lab2/testing_log.md](lab2/testing_log.md) | My accessibility audit of my partner's site, with screenshots in [evidence](evidence) |
+| [docs/ee05-shared-contract.md](docs/ee05-shared-contract.md) | **EE-05:** the data shape Johnson and I agreed before either of us built anything |
+| [docs/ee05/ee05-write-up.md](docs/ee05/ee05-write-up.md) | **EE-05: my written explanation**: what a plant is, what may and may not be missing, where the model is strict or permissive, and my improvement (In season now) |
+| [docs/ee05/ee05-johnson-write-up.md](docs/ee05/ee05-johnson-write-up.md) | Johnson's EE-05 written explanation, with his improvement (the easy-care list) |
 
 ## Sketches
 
@@ -103,12 +106,12 @@ lab1/               Lab 1: building the page
   audit.md          audit of the finished page
   improvement.md    the Lab 1 additional improvement (WhatsApp)
 lab2/               Lab 2: accessibility audit and fixes
-ee05/               EE-05: my written explanation of the TypeScript data model
-  write-up.md       how we described the data, what each decision prevents, and my improvement
   write-up.md       what changed after my partner's audit, and why
   partner_audit.md  my accessibility audit of my partner's site
   testing_log.md    the checks behind that audit
 docs/               write-ups for later labs, with their screenshots
+  ee05-shared-contract.md         the EE-05 data contract Johnson and I agreed before building
+  ee05/ee05-write-up.md           my EE-05 write-up: the data model, what each decision prevents, and In season now
   ee05/ee05-johnson-write-up.md   Johnson's EE-05 write-up: how we described the data, and the easy-care filter
 README.md           this file
 scripts/check-data.ts   the product data check: fails CI if a product breaks a rule a type cannot check
