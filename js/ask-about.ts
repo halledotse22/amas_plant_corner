@@ -12,26 +12,37 @@
 //   and fill it in on arrival
 // - form there but its JavaScript failed: open WhatsApp with the same words
 
-const whatsappUrl = "https://wa.me/233244000000";
+import { whatsappLink } from "./contact.ts";
 
-export function initAskAbout() {
+export function initAskAbout(): void {
   // Lets CSS show the "Ask about this" buttons, now that clicks are handled.
   document.documentElement.classList.add("ask-about-ready");
   // One listener for the whole page, not one per button. Shop items are
   // built and rebuilt by JavaScript, and this still catches their clicks
   // (event delegation).
   document.addEventListener("click", (event) => {
-    const button = event.target.closest('[data-js="ask-about"]');
-    if (button && button.dataset.product) {
+    const button =
+      event.target instanceof Element
+        ? event.target.closest<HTMLElement>('[data-js="ask-about"]')
+        : null;
+    if (button?.dataset.product) {
       askAbout(button.dataset.product);
     }
   });
 
-  // Arriving from the shop page with ?ask=<item>. Wait until every feature
-  // has started, so the form is showing before we fill it in.
+  // Arriving from the shop page with ?ask=<item>. Fill the form in once the page
+  // has finished loading: by then every feature has started, so the form is
+  // showing, and the browser has finished its own jump to #ask-ama, which would
+  // otherwise take the cursor back out of the question box.
   const asked = new URLSearchParams(window.location.search).get("ask");
   if (asked) {
-    setTimeout(() => startQuestion(asked));
+    if (document.readyState === "complete") {
+      startQuestion(asked);
+    } else {
+      window.addEventListener("load", () => startQuestion(asked), {
+        once: true,
+      });
+    }
     // Take ?ask= out of the address, so a reload doesn't add it again.
     window.history.replaceState(
       null,
@@ -41,7 +52,7 @@ export function initAskAbout() {
   }
 }
 
-function askAbout(productName) {
+function askAbout(productName: string): void {
   if (startQuestion(productName)) {
     return;
   }
@@ -54,14 +65,21 @@ function askAbout(productName) {
   }
 
   // The form is here but couldn't start: use WhatsApp instead.
-  const text = encodeURIComponent(opening(productName).trim());
-  window.open(`${whatsappUrl}?text=${text}`, "_blank", "noopener");
+  window.open(
+    whatsappLink(questionOpening(productName).trim()),
+    "_blank",
+    "noopener,noreferrer",
+  );
 }
 
 // Fills in the form's question box. Returns false if there's no form to use.
-function startQuestion(productName) {
-  const form = document.querySelector('[data-js="contact-form"]');
-  const message = document.querySelector('[data-js="contact-message"]');
+function startQuestion(productName: string): boolean {
+  const form = document.querySelector<HTMLFormElement>(
+    '[data-js="contact-form"]',
+  );
+  const message = document.querySelector<HTMLTextAreaElement>(
+    '[data-js="contact-message"]',
+  );
   if (!form || form.hidden || !message) {
     return false;
   }
@@ -71,7 +89,7 @@ function startQuestion(productName) {
   // Never wipe what the customer has already typed: add to it instead,
   // unless this item is already mentioned.
   if (message.value.trim() === "") {
-    message.value = opening(productName);
+    message.value = questionOpening(productName);
   } else if (!message.value.includes(`the ${item}`)) {
     message.value = `${message.value.trimEnd()}\nAlso, about the ${item}: `;
   }
@@ -88,6 +106,6 @@ function startQuestion(productName) {
   return true;
 }
 
-function opening(productName) {
+function questionOpening(productName: string): string {
   return `Hi Ama, I have a question about the ${productName.toLowerCase()}. `;
 }

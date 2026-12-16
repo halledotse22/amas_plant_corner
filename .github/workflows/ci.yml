@@ -41,5 +41,8 @@ jobs:
       - name: Type-check TypeScript
         run: npm run typecheck
 
+      - name: Check the product data (rules a type cannot check)
+        run: npm run check:data
+
       - name: Build the site with Vite
         run: npm run build
