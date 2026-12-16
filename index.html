@@ -170,51 +170,105 @@
       </div>
     </header>
 
-    <main id="main-content" class="container">
-      <!-- 2. First screen and Find us, merged -->
-      <section class="hero" aria-labelledby="hero-heading">
-        <div class="hero-content">
-          <div class="hero-header">
+    <main id="main-content" class="page-stack page-wide">
+      <!-- 2. First screen: a soft terracotta band from one side of the screen to the other,
+           holding two sections side by side in the code (not one inside the other): the heading
+           with a photo, then a strip with Ama's hours, address and how to ask her (Find us). -->
+      <div class="hero-block">
+        <section class="hero" aria-labelledby="hero-heading">
+          <div class="hero-content">
             <h1 id="hero-heading">A calm corner for plants in Accra</h1>
             <p class="hero-subline">
               Houseplants, pots and soil, with friendly advice for first-time
               plant owners.
             </p>
+            <a class="btn btn-terracotta btn-pill hero-cta" href="#what-we-sell"
+              >See what Ama sells
+              <span class="btn-arrow" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg> </span
+            ></a>
           </div>
+          <!-- Not lazy-loaded: it is the first thing on the page, so it should load straight away -->
+          <img
+            class="hero-photo"
+            src="images/shop.jpg"
+            fetchpriority="high"
+            alt="Inside Ama's Plant Corner: shelves and a table full of potted plants beside a bright window"
+            width="1600"
+            height="900"
+          />
+        </section>
 
-          <section
-            id="find-us"
-            class="find-us"
-            aria-labelledby="find-us-heading"
-          >
-            <h2 id="find-us-heading" class="visually-hidden">Find us</h2>
-            <div class="find-us-text">
-              <p class="find-us-hours">Open Monday to Saturday, 8am to 6pm</p>
-              <address>14 Okaishie Lane, Accra</address>
-              <p class="find-us-note">Closed on Sundays</p>
-            </div>
-            <div class="find-us-actions">
-              <a
-                class="btn btn-cream"
-                href="https://www.google.com/maps/search/?api=1&amp;query=14+Okaishie+Lane+Accra+Ghana"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Get directions</a
+        <section id="find-us" class="hero-strip" aria-label="Find us">
+          <ul class="strip-list">
+            <li>
+              <svg
+                class="strip-icon"
+                aria-hidden="true"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
               >
-            </div>
-          </section>
-        </div>
-
-        <!-- Not lazy-loaded: it is in the first screen on laptops, so it should load straight away -->
-        <img
-          class="shop-photo"
-          src="images/shop.jpg"
-          fetchpriority="high"
-          alt="Inside Ama's Plant Corner: shelves and a table full of potted plants beside a bright window"
-          width="1600"
-          height="900"
-        />
-      </section>
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <div>
+                <p class="strip-title">Open Monday to Saturday</p>
+                <p class="strip-note">8am to 6pm. Closed on Sundays.</p>
+              </div>
+            </li>
+            <li>
+              <svg
+                class="strip-icon"
+                aria-hidden="true"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" />
+                <circle cx="12" cy="9" r="2.5" />
+              </svg>
+              <div>
+                <address class="strip-title">14 Okaishie Lane, Accra</address>
+                <a
+                  class="strip-link"
+                  href="https://www.google.com/maps/search/?api=1&amp;query=14+Okaishie+Lane+Accra+Ghana"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Get directions</a
+                >
+              </div>
+            </li>
+            <li>
+              <svg
+                class="strip-icon"
+                aria-hidden="true"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+              >
+                <path d="M4 5h16v11H9l-5 4z" />
+                <path d="M8 9h8M8 12h5" />
+              </svg>
+              <div>
+                <p class="strip-title">Questions about a plant?</p>
+                <a class="strip-link" href="#ask-ama">Ask Ama</a>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
 
       <!-- Seasonal promotion: a card with a countdown, hidden until promotions.js finds one
            running today. Promotions, their dates and pictures are listed in promotions.js. -->

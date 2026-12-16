@@ -1,4 +1,10 @@
 :root {
+  /* The page column: as wide as the screen up to --page-max, with --side
+     of space on the left and right. --side grows with the screen on laptops
+     (set under Wider screens). */
+  --page-max: 1920px;
+  --side: var(--space-4);
+
   /* Colour palette */
   --linen: #f4eee2; /* page background */
   --cream: #fbf8f1; /* cards and fields */
@@ -19,11 +25,10 @@
   --logo-band: #7d3a10;
   --logo-pot: #9e4811;
 
-  /* Colours for filled actions: buttons, skip link and the Find us card.
+  /* Colours for filled actions: buttons and the skip link.
      In light mode they are the same moss and cream as before; dark mode and the Dim switch change them. */
   --action: var(--moss);
   --on-action: var(--cream);
-  --on-action-muted: var(--sage);
   --action-hover: var(--soil);
   --on-action-hover: var(--cream);
   --shadow: 0 2px 8px rgb(58 46 37 / 0.08); /* soft soil-coloured shadow */
@@ -174,9 +179,9 @@ img {
 
 .container {
   width: 100%;
-  max-width: 1100px;
+  max-width: var(--page-max);
   margin-inline: auto;
-  padding-inline: var(--space-4);
+  padding-inline: var(--side);
 }
 
 .hint {
@@ -219,18 +224,6 @@ img {
   color: var(--on-action-hover);
 }
 
-.btn-cream {
-  background-color: var(--cream);
-  border-color: var(--cream);
-  color: var(--moss);
-}
-
-.btn-cream:hover {
-  background-color: var(--sage);
-  border-color: var(--sage);
-  color: var(--soil);
-}
-
 .btn-outline {
   background-color: var(--cream);
   border-color: var(--field);
@@ -241,6 +234,38 @@ img {
   background-color: var(--linen);
   border-color: var(--moss);
   color: var(--soil);
+}
+
+/* Terracotta, for the one main action at the top of the page */
+.btn-terracotta {
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--linen);
+}
+
+.btn-terracotta:hover {
+  background-color: color-mix(in srgb, var(--terracotta) 85%, var(--soil));
+  border-color: color-mix(in srgb, var(--terracotta) 85%, var(--soil));
+  color: var(--linen);
+}
+
+/* A small round arrow at the end of a button */
+.btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: calc(var(--space-2) * -1);
+  border-radius: 50%;
+  background-color: var(--linen);
+  color: var(--terracotta);
+}
+
+/* Rounded ends, for small links next to a heading */
+.btn-pill {
+  padding-inline: var(--space-5);
+  border-radius: 999px;
 }
 
 /* ---------- Seasonal offer card (home page under the first screen, top of the shop page) ----------
@@ -533,12 +558,35 @@ button.menu-close {
   text-underline-offset: 0.35em;
 }
 /* ---------- Page rhythm ---------- */
-main {
+.page-stack {
   display: flex;
   flex-direction: column;
   gap: var(--space-7);
   padding-top: var(--space-5);
   padding-bottom: var(--space-7);
+}
+
+/* Home page: the same centred column as .container, made with a grid so the
+   first screen can run from one side of the screen to the other while every
+   other section stays in the middle column */
+.page-wide {
+  --gutter: var(--side); /* the column's side padding, as in .container */
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    min(100% - 2 * var(--gutter), var(--page-max) - 2 * var(--gutter))
+    minmax(0, 1fr);
+  column-gap: 0;
+  padding-top: 0;
+}
+
+.page-wide > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.page-wide > .hero-block {
+  grid-column: 1 / -1;
 }
 
 .section-stack {
@@ -553,83 +601,137 @@ main {
   gap: var(--space-2);
 }
 
-/* ---------- 2. First screen and Find us ---------- */
+/* ---------- 2. First screen and Find us ----------
+   A soft terracotta band (the offer card's colour) from one side of the screen to the
+   other: the heading and photo, then three small boxes with the hours, the address
+   and how to ask Ama. The words line up with the page column; the photo runs to the screen edge.
+   On every screen the words are on the left and the photo on the right, its left edge
+   fading into the tint behind the words. The strip items stack on phones and sit
+   side by side on wider screens. */
+.hero-block {
+  /* Where the page column starts, so the words line up with the logo above */
+  --edge: max(var(--gutter), (100% - var(--page-max)) / 2 + var(--gutter));
+  overflow: hidden;
+}
+
 .hero {
-  display: grid;
-  gap: var(--space-4);
+  position: relative;
+  background-color: var(--tint);
 }
 
+/* The words take the left of the block, over the faded edge of the photo */
 .hero-content {
+  position: relative;
+  z-index: 1; /* above the photo, so a long button can overlap its faded edge */
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 60%;
+  padding: var(--space-6) 0 var(--space-6) var(--edge);
 }
 
-.hero-header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+.hero h1 {
+  font-size: 1.75rem;
+  line-height: 1.12;
 }
 
 .hero-subline {
   color: var(--bark);
+  font-size: 0.9375rem;
 }
 
-/* Hours, address, call and directions */
-.find-us {
+/* On big screens the words keep a comfortable line length, so the heading
+   doesn't stretch into one long line */
+.hero h1,
+.hero-subline {
+  max-width: 34rem;
+}
+
+/* On phones the button stays on one line in the narrower column */
+.hero-cta {
+  padding-inline: var(--space-4);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.hero-cta {
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* The photo fills the right of the block; its left edge fades into the tint */
+.hero-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+}
+
+.hero-photo {
+  width: 46%;
+  object-position: 66% center;
+}
+
+/* Under the band: the hours, the address and Ask Ama, each in its own small box */
+.hero-strip {
+  padding: var(--space-4) var(--edge) 0;
+}
+
+.strip-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strip-list li {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5) var(--space-4);
-  background-color: var(--action);
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--cream);
+  border: 1px solid var(--line);
   border-radius: var(--radius-panel);
-  color: var(--on-action);
 }
 
-.find-us-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+/* The icon sits in a small round patch of the band's tint */
+.strip-icon {
+  box-sizing: content-box;
+  flex: none;
+  padding: 9px;
+  background-color: var(--tint);
+  border-radius: 50%;
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.find-us-hours {
-  font-size: var(--step-1);
+.strip-title {
   font-weight: 600;
-  line-height: 1.3;
-}
-
-.find-us address {
   font-style: normal;
 }
 
-.find-us-note {
-  color: var(--on-action-muted);
+.strip-note {
+  color: var(--bark);
   font-size: var(--step--1);
-  line-height: 1.5;
 }
 
-.find-us-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+.strip-link {
+  color: var(--moss);
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-underline-offset: 3px;
 }
 
-.find-us-actions .btn {
-  flex: 1 1 160px;
-}
-
-.find-us :focus-visible {
-  outline-color: var(--on-action);
-}
-
-.shop-photo {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  height: auto;
-  object-fit: cover;
-  object-position: center;
-  background-color: var(--sage);
-  border-radius: var(--radius-panel);
+.strip-link:hover {
+  color: var(--soil);
 }
 
 /* ---------- 3. What Ama sells ---------- */
@@ -1211,8 +1313,9 @@ textarea.field-input {
     line-height: 1.15;
   }
 
-  .container {
-    padding-inline: var(--space-5);
+  /* More space at the sides as the screen gets wider: about 108px on a big monitor */
+  :root {
+    --side: clamp(var(--space-5), 5.75vw, 7rem);
   }
 
   .header-actions {
@@ -1247,33 +1350,66 @@ textarea.field-input {
     background-color: transparent;
   }
 
-  main {
+  .page-stack {
     gap: var(--space-8);
     padding-top: var(--space-7);
     padding-bottom: var(--space-8);
   }
 
+  /* More room: bigger words and a wider photo */
   .hero {
-    grid-template-columns: 1fr 1.15fr;
-    align-items: stretch;
-    gap: var(--space-6);
+    display: flex;
+    align-items: center;
+    min-height: 420px;
   }
 
-  .shop-photo {
-    order: -1;
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 360px;
-    max-height: 480px;
+  .page-wide {
+    column-gap: 0; /* the .page-stack gap above is for the rows only */
+    padding-top: 0; /* the band starts right under the top bar */
   }
 
   .hero-content {
-    justify-content: center;
-    gap: var(--space-5);
+    gap: var(--space-4);
+    width: 50%;
+    padding: var(--space-8) 0 var(--space-8) var(--edge);
   }
 
-  .find-us {
-    padding: var(--space-5);
+  .hero h1 {
+    font-size: 3rem;
+    line-height: 1.08;
+  }
+
+  .hero-subline {
+    font-size: 1.1875rem;
+  }
+
+  .hero-cta {
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .hero-cta {
+    padding-inline: var(--space-5);
+    font-size: 1rem;
+  }
+
+  .hero-photo {
+    width: 58%;
+    object-position: right center;
+  }
+
+  /* The three boxes in a row */
+  .hero-strip {
+    padding-top: var(--space-5);
+  }
+
+  .strip-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .strip-list li {
+    padding: var(--space-4) var(--space-5);
   }
 
   .cards-grid {
@@ -1337,9 +1473,8 @@ textarea.field-input {
   --tint: #33261f; /* the tint, darkened for Dim */
   --logo-ink: var(--moss);
 
-  --action: #204a37; /* deep green, so buttons and the Find us card are not bright blocks */
+  --action: #204a37; /* deep green, so buttons are not bright blocks */
   --on-action: #eee9de;
-  --on-action-muted: #d5e5da;
   --action-hover: var(--moss);
   --on-action-hover: #1c1915;
 }
@@ -1347,12 +1482,6 @@ textarea.field-input {
 /* Photos a little dimmer, so they do not glare against the dark page */
 :root:is([data-theme="dark"], :has(#dim-page:checked)) img {
   filter: brightness(0.88);
-}
-
-/* The cream buttons are dark here, so they get a light edge on the green card */
-:root:is([data-theme="dark"], :has(#dim-page:checked)) .btn-cream,
-:root:is([data-theme="dark"], :has(#dim-page:checked)) .btn-cream:hover {
-  border-color: var(--moss);
 }
 
 /* The phone's own dark mode, until the visitor makes a choice (no data-theme) */
@@ -1373,18 +1502,12 @@ textarea.field-input {
 
     --action: #204a37;
     --on-action: #eee9de;
-    --on-action-muted: #d5e5da;
     --action-hover: var(--moss);
     --on-action-hover: #1c1915;
   }
 
   :root:not([data-theme]) img {
     filter: brightness(0.88);
-  }
-
-  :root:not([data-theme]) .btn-cream,
-  :root:not([data-theme]) .btn-cream:hover {
-    border-color: var(--moss);
   }
 }
 
