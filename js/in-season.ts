@@ -3,18 +3,13 @@
 // months every time the page loads. It appears when a season starts and
 // disappears when it ends, without anyone editing the page. When nothing is in
 // season, the section stays hidden rather than showing an empty box.
-import { monthOf, months, shownAs } from "./data/availability.ts";
-import { problemsWith } from "./data/checks.ts";
+import { listedProducts, priceFormat } from "./catalogue.ts";
+import { monthOf, months } from "./data/availability.ts";
 import { products } from "./data/products.ts";
 import type { Month, Plant, Product, Season } from "./data/types.ts";
 
 // A plant sold only in certain months: the only kind of product this section shows
 type SeasonalPlant = Plant & { season: Extract<Season, { seasonal: true }> };
-
-const priceFormat = new Intl.NumberFormat("en-GH", {
-  style: "currency",
-  currency: "GHS",
-});
 
 function createElement<Tag extends keyof HTMLElementTagNameMap>(
   tag: Tag,
@@ -40,18 +35,9 @@ export function seasonEndsIn(listed: readonly Month[], current: Month): Month {
   return last;
 }
 
-// A seasonal plant Ama has right now: in its months and in stock, by shownAs,
-// with data that passes problemsWith
-function isInSeasonNow(
-  product: Product,
-  month: Month,
-): product is SeasonalPlant {
-  return (
-    product.kind === "plant" &&
-    product.season.seasonal &&
-    problemsWith(product).length === 0 &&
-    shownAs(product, month) === "in stock"
-  );
+// A plant sold only in certain months
+function isSeasonalPlant(product: Product): product is SeasonalPlant {
+  return product.kind === "plant" && product.season.seasonal;
 }
 
 function createCard(plant: SeasonalPlant, month: Month): HTMLLIElement {
@@ -87,7 +73,13 @@ export function initInSeason(today: Date = new Date()): void {
   if (!section || !list) return; // not on the home page
 
   const month = monthOf(today);
-  const plants = products.filter((product) => isInSeasonNow(product, month));
+  // listedProducts leaves out products with problems (repeated ids too) and
+  // hidden ones, the same way as the shop and the easy-care list. Of the rest,
+  // keep the seasonal plants Ama has in stock now.
+  const plants = listedProducts(products, today)
+    .filter(({ shown }) => shown === "in stock")
+    .map(({ product }) => product)
+    .filter(isSeasonalPlant);
 
   section.hidden = plants.length === 0;
   list.replaceChildren(...plants.map((plant) => createCard(plant, month)));
