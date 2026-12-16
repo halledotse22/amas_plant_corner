@@ -87,8 +87,8 @@ js/form.ts          checks the Ask Ama form and shows errors and the result
 js/send-message.ts  sends the form; a placeholder until a form service is chosen
 js/ask-about.ts     "Ask about this" buttons: start a question in the form, naming the item
 js/contact.ts       Ama's WhatsApp number in one place, and the link that opens a chat with her
-js/shop.js          fills the shop page from js/data/products.js
-js/data/products.js the categories and every item Ama sells, with prices in cedis
+js/shop.ts          fills the shop page from js/data/products.ts, with what shownAs says for each item
+js/data/            the shared data (EE-05 contract): types, products, care guides, checks and shownAs
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
 promotions.js       the list of seasonal promotions and the script that shows the current one
 images/             the home page photos, all 900 × 491; CSS crops each one to fit its place
