@@ -496,50 +496,91 @@
         </div>
       </section>
 
-      <!-- 5. About Ama and Ask Ama, together -->
-      <div class="ama-panel">
-        <section class="panel-block" aria-labelledby="about-heading">
+      <!-- 5. About Ama: the words on the left and the photo of Ama at work on the right,
+           fading into the panel colour like the first screen (on phones too). -->
+      <section class="about" aria-labelledby="about-heading">
+        <img
+          class="about-photo"
+          src="images/ama.jpg"
+          alt="Ama in her green apron, smiling as she repots a golden pothos into a terracotta pot at a wooden table in her shop, with shelves of plants behind her"
+          width="1600"
+          height="900"
+          loading="lazy"
+        />
+        <div class="about-text">
           <h2 id="about-heading">About Ama</h2>
-          <img
-            class="ama-photo"
-            src="images/ama.jpg"
-            alt="Ama, smiling in a green apron, with plants behind her"
-            width="900"
-            height="491"
-            loading="lazy"
-          />
           <p>
             Ama has been running her plant shop in the neighbourhood for over 5
             years now. She loves plants and wants to help everyone keep their
             plants alive and thriving. If you are not sure what plant is right
             for you, just ask her!
           </p>
-        </section>
+          <a class="btn btn-outline btn-pill" href="#ask-ama"
+            >Ask Ama a question</a
+          >
+        </div>
+      </section>
 
+      <!-- 6. Ask Ama -->
+      <div class="ama-panel">
         <section
           id="ask-ama"
           class="panel-block ask-block"
           aria-labelledby="ask-heading"
         >
-          <h2 id="ask-heading">Ask Ama</h2>
-          <p>Ask anything. No question is too small.</p>
+          <!-- Laptops: two columns, quick ways to reach Ama on the left and the form on the right.
+               Phones: one column, in the same order. -->
+          <div class="ask-intro">
+            <h2 id="ask-heading">Ask Ama</h2>
+            <p>Ask anything. No question is too small.</p>
 
-          <!-- Lab 1 additional improvement: a WhatsApp link, so a question (and a photo) reaches Ama directly -->
-          <div class="ask-actions">
-            <a
-              class="btn btn-moss"
-              href="https://wa.me/233244000000?text=Hello%20Ama%2C%20I%20have%20a%20plant%20question."
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-describedby="whatsapp-hint"
-              >Chat with Ama on WhatsApp</a
-            >
-            <p id="whatsapp-hint" class="hint">
-              You can send a photo of your plant too.
-            </p>
-            <a class="btn btn-outline" href="tel:+233244000000"
-              >Or call Ama on 0244 000 000</a
-            >
+            <!-- Lab 1 additional improvement: a WhatsApp link, so a question (and a photo) reaches Ama directly -->
+            <div class="ask-actions">
+              <a
+                class="btn btn-moss"
+                href="https://wa.me/233244000000?text=Hello%20Ama%2C%20I%20have%20a%20plant%20question."
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-describedby="whatsapp-hint"
+                ><svg
+                  class="btn-icon"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 12a8 8 0 1 1 3.4 6.5L4 20l1.3-3.6A8 8 0 0 1 4 12z"
+                  /></svg
+                >Chat with Ama on WhatsApp</a
+              >
+              <p id="whatsapp-hint" class="hint">
+                You can send a photo of your plant too.
+              </p>
+              <a class="btn btn-outline" href="tel:+233244000000"
+                ><svg
+                  class="btn-icon"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M6.6 3h2.6l1.5 4-2 1.3a11 11 0 0 0 7 7l1.3-2 4 1.5v2.6A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3z"
+                  /></svg
+                >Or call Ama on 0244 000 000</a
+              >
+            </div>
           </div>
 
           <!-- Feature 1: hidden until js/form.ts runs, because without JavaScript the form has nowhere to send. WhatsApp and Call above still work -->
@@ -573,9 +614,6 @@
               <label class="field-label" for="visitor-reply"
                 >Phone number or email</label
               >
-              <p id="visitor-reply-hint" class="hint">
-                So Ama can reply to you, for example 024 400 0000.
-              </p>
               <input
                 id="visitor-reply"
                 class="field-input"
@@ -585,6 +623,10 @@
                 required
                 aria-describedby="visitor-reply-hint visitor-reply-error"
               />
+              <p id="visitor-reply-hint" class="hint">
+                So Ama can reply to you, for example 024 400 0000.
+              </p>
+
               <p id="visitor-reply-error" class="field-error" hidden></p>
             </div>
 
