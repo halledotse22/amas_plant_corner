@@ -81,7 +81,7 @@ function createProductCard(
   photo.height = 800;
   photo.loading = "lazy";
 
-  // Halle's feature 7 (js/ask-about.js) handles the click on every
+  // Halle's feature 7 (js/ask-about.ts) handles the click on every
   // data-js="ask-about" button, so the shop only has to render it.
   const ask = createElement(
     "button",
