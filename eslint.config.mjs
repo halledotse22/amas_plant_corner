@@ -18,8 +18,9 @@ export default [
       ...js.configs.recommended.rules,
     },
   },
-  // TypeScript files: the same recommended rules, then typescript-eslint's, which
-  // also switch off the few ESLint rules that TypeScript already checks better
+  // TypeScript files: the same recommended rules, then typescript-eslint's
+  // recommended set. That set includes its "eslint-recommended" part, which turns
+  // off core rules such as no-undef that the TypeScript compiler already checks.
   {
     files: ["**/*.ts"],
     languageOptions: {
