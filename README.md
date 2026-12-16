@@ -79,7 +79,7 @@ My hand-drawn sketch of the home page layout from Lab 1, which the page was buil
 
 ```text
 index.html          the home page
-shop.html           the shop page; shop.html?category=pots shows only pots (also houseplants, soil)
+shop.html           the shop page: search, sort and a tick box per category; shop.html?category=pots opens with pots ticked
 js/main.ts          entry point for both pages: imports each feature and calls its init function
 js/display.ts       the Dim this page button, saved in localStorage
 js/nav.ts           the phone menu button, and the underline on the section on screen
@@ -87,14 +87,14 @@ js/form.ts          checks the Ask Ama form and shows errors and the result
 js/send-message.ts  sends the form; a placeholder until a form service is chosen
 js/ask-about.ts     "Ask about this" buttons: start a question in the form, naming the item
 js/contact.ts       Ama's WhatsApp number in one place, and the link that opens a chat with her
-js/shop.ts          fills the shop page from js/data/products.ts, with what shownAs says for each item
+js/shop.ts          fills the shop page from js/data/products.ts, with what shownAs says for each item, and runs the search, sort and filters
 js/catalogue.ts     which products a page can show: no problems, and not hidden by shownAs
 js/in-season.ts     "In season now" on the home page: the seasonal plants Ama has in stock this month
 js/easy-care.ts     my EE-05 improvement: the easy plants in stock now, in the FAQ, linked to their care guides
 js/data/            the shared data (EE-05 contract): types, products, care guides, checks and shownAs
-styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
+styles.css          all styles: design tokens at the top, phone styles, then wider screens (768px and 900px), then the dark colours
 promotions.js       the list of seasonal promotions and the script that shows the current one
-images/             shop.jpg (1600 × 900) at the top of the home page; plants.jpg, pots.jpg and soil.jpg (1200 × 800 each) for the category cards; ama.jpg (900 × 491) for Ama's photo; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
+images/             shop.jpg in the band at the top of the home page; plants.jpg, pots.jpg and soil.jpg for the category cards (plants.jpg also tops the shop page); ama.jpg for About Ama; CSS crops each one to fit its place
 images/products/    one square 800 × 800 photo per shop item, named <item-id>.jpg; Ama's own photos replace them if she sends any
 evidence/           screenshots and Lighthouse report for my audit of my partner's site
 lab1/               Lab 1: building the page
