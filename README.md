@@ -9,9 +9,9 @@ A rebuild of the website for Ama's Plant Corner, a small plant shop at 14 Okaish
 - **Online:** open the live site link above.
 - **On your computer:** clone the repository and follow [Working on the code](#working-on-the-code). Opening `index.html` straight from the folder shows the page, but the scripts in `js/` do not run from a file, so the JavaScript features are missing.
 
-The page is built with HTML and CSS, with JavaScript added on top. `promotions.js` shows the seasonal promotion banner, and `js/main.js` loads the other features: the Dim button that remembers its setting, the phone menu button, the Ask Ama form, the shop page and the "Ask about this" buttons.
+The page is built with HTML and CSS, with JavaScript added on top. `promotions.js` shows the seasonal promotion banner, and `js/main.ts` loads the other features: the Dim button that remembers its setting, the phone menu button, the Ask Ama form, the shop page and the "Ask about this" buttons.
 
-Without JavaScript, the home page still works. The care guides and FAQ open with plain HTML, the phone menu opens with links and CSS, and the Dim tick box still works but forgets its setting. The banner and the Ask Ama form are hidden, and WhatsApp and Call still reach Ama. The shop page cannot list items without JavaScript, so it shows a message pointing to those instead.
+Without JavaScript, the home page still works. The FAQ opens with plain HTML, the phone menu opens with links and CSS, and the Dim tick box still works but forgets its setting. The care guides are built from the data by JavaScript, so without it a message offers WhatsApp and Call instead. The banner and the Ask Ama form are hidden, and WhatsApp and Call still reach Ama. The shop page cannot list items without JavaScript, so it shows a message pointing to those instead.
 
 **External dependency:** the two fonts (Lora and Nunito Sans) load from Google Fonts. If Google Fonts cannot be reached, for example offline, the browser falls back to the serif and sans-serif fonts set in `styles.css`, and the page still works.
 
@@ -29,9 +29,9 @@ The banner at the top of the page shows whichever promotion is running today. Pr
 
 ## Before launch
 
-- **Replace the phone number.** 0244 000 000 is the placeholder number from the brief. It appears in the Call buttons and WhatsApp links in `index.html` and `shop.html`, and in `js/form.js` and `js/ask-about.js`.
+- **Replace the phone number.** 0244 000 000 is the placeholder number from the brief. It appears in the Call buttons and WhatsApp links in `index.html` and `shop.html`, and once in `js/contact.ts` for the scripts.
 - **Add social links if wanted.** The Facebook and Instagram links were removed because Ama's real pages are not known.
-- **Connect the Ask Ama form.** `js/send-message.js` is a placeholder: it waits as a real send would, but sends nothing. Replace it with a real form service before launch, or customers' questions will not reach Ama.
+- **Connect the Ask Ama form.** `js/send-message.ts` is a placeholder: it waits as a real send would, but sends nothing. Replace it with a real form service before launch, or customers' questions will not reach Ama.
 
 ## Working on the code
 
@@ -46,7 +46,8 @@ npm start
 
 | Command | What it does |
 | --- | --- |
-| `npm run check` | Runs the checks: formatting, HTML validation, ESLint and the TypeScript type check |
+| `npm run check` | Runs the checks: formatting, HTML validation, ESLint, the TypeScript type check and the product data check |
+| `npm run check:data` | Checks every product against the rules a type cannot check, such as a price above 0 and no two products with the same id |
 | `npm run build` | Builds the finished site into `dist/` with Vite, as CI does |
 | `npm run preview` | Serves the built `dist/` folder, to check it before release |
 | `npm run format` | Fixes formatting with Prettier |
@@ -54,9 +55,9 @@ npm start
 | `npm run typecheck` | Checks the types with the TypeScript compiler (`tsc`), using the strict settings in `tsconfig.json` |
 | `npm run validate` | Checks `index.html` and `shop.html` with html-validate |
 
-Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks, including the type check, on every push and pull request, then builds the site with `npm run build`.
+Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks, including the type check and the product data check, on every push and pull request, then builds the site with `npm run build`.
 
-**TypeScript (EE-05):** the code is moving from JavaScript to TypeScript one file at a time. `tsconfig.json` is strict and still allows `.js` files, so the site builds and runs at every step. Vite builds the `.ts` files; `tsc` only checks them and writes nothing. The data shape both of us build to is in [docs/ee05-shared-contract.md](docs/ee05-shared-contract.md).
+**TypeScript (EE-05):** the code moved from JavaScript to TypeScript in small pull requests: the shared data first, then the shop, the care guides and the other scripts. `tsconfig.json` is strict; it still allows `.js` until the last files (`main.js` and `promotions.js`) are converted, so the site builds and runs at every step. Vite builds the `.ts` files; `tsc` only checks them and writes nothing. The data shape both of us build to is in [docs/ee05-shared-contract.md](docs/ee05-shared-contract.md).
 
 ## Documents
 
@@ -79,17 +80,21 @@ My hand-drawn sketch of the home page layout from Lab 1, which the page was buil
 ```text
 index.html          the home page
 shop.html           the shop page; shop.html?category=pots shows only pots (also houseplants, soil)
-js/main.js          entry point for both pages: imports each feature and calls its init function
-js/display.js       the Dim this page button, saved in localStorage
-js/nav.js           the phone menu button, and the underline on the section on screen
-js/form.js          checks the Ask Ama form and shows errors and the result
-js/send-message.js  sends the form; a placeholder until a form service is chosen
-js/ask-about.js     "Ask about this" buttons: start a question in the form, naming the item
-js/shop.js          fills the shop page from js/data/products.js
-js/data/products.js the categories and every item Ama sells, with prices in cedis
+js/main.ts          entry point for both pages: imports each feature and calls its init function
+js/display.ts       the Dim this page button, saved in localStorage
+js/nav.ts           the phone menu button, and the underline on the section on screen
+js/form.ts          checks the Ask Ama form and shows errors and the result
+js/send-message.ts  sends the form; a placeholder until a form service is chosen
+js/ask-about.ts     "Ask about this" buttons: start a question in the form, naming the item
+js/contact.ts       Ama's WhatsApp number in one place, and the link that opens a chat with her
+js/shop.ts          fills the shop page from js/data/products.ts, with what shownAs says for each item
+js/catalogue.ts     which products a page can show: no problems, and not hidden by shownAs
+js/in-season.ts     "In season now" on the home page: the seasonal plants Ama has in stock this month
+js/easy-care.ts     my EE-05 improvement: the easy plants in stock now, in the FAQ, linked to their care guides
+js/data/            the shared data (EE-05 contract): types, products, care guides, checks and shownAs
 styles.css          all styles: design tokens at the top, phone styles, one 768px breakpoint, then the dark colours
 promotions.js       the list of seasonal promotions and the script that shows the current one
-images/             five photos, each 900 × 491 pixel files; CSS crops them to fit (3:2 for the shop photo on phones, fixed heights for the cards, a circle for Ama)
+images/             the home page photos, all 900 × 491; CSS crops each one to fit its place
 images/products/    one square 800 × 800 photo per shop item, named <item-id>.jpg; Ama's own photos replace them if she sends any
 evidence/           screenshots and Lighthouse report for my audit of my partner's site
 lab1/               Lab 1: building the page
@@ -105,6 +110,7 @@ ee05/               EE-05: my written explanation of the TypeScript data model
   testing_log.md    the checks behind that audit
 docs/               write-ups for later labs, with their screenshots
 README.md           this file
+scripts/check-data.ts   the product data check: fails CI if a product breaks a rule a type cannot check
 package.json        the tools and npm scripts; package-lock.json pins their exact versions
 .github/workflows/  CI: the checks and the Vite build that run on every push and pull request
 .husky/pre-commit   the checks that run before every commit

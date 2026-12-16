@@ -129,7 +129,8 @@ img {
 #what-we-sell,
 #plant-care-tips,
 #faq,
-#ask-ama {
+#ask-ama,
+.care-item {
   scroll-margin-top: var(--header-offset);
 }
 
@@ -359,7 +360,7 @@ img {
   margin-bottom: var(--space-1);
   color: var(--bark);
 }
-/* Feature 5 (js/nav.js): with JavaScript, buttons replace the two menu links.
+/* Feature 5 (js/nav.ts): with JavaScript, buttons replace the two menu links.
    The button can say whether the menu is open (aria-expanded); a link can't. */
 .js a.menu-toggle,
 .js a.menu-close {
@@ -392,7 +393,7 @@ button.menu-close {
   display: block;
 }
 
-/* The section on screen now (aria-current, set by js/nav.js) */
+/* The section on screen now (aria-current, set by js/nav.ts) */
 .nav-list a[aria-current="true"] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -610,7 +611,7 @@ main {
   cursor: pointer;
 }
 
-/* A thinner ring than other controls, shown for the keyboard only (shop.js sets data-pointer) */
+/* A thinner ring than other controls, shown for the keyboard only (shop.ts sets data-pointer) */
 .shop-filter-select:focus-visible {
   outline-width: 2px;
 }
@@ -678,18 +679,42 @@ main {
   font-size: var(--step-1);
 }
 
+/* "In stock", "Out of stock" or "Back in March", from shownAs (shop.ts). The words
+   carry the meaning; the colour only marks what can be bought today */
+.shop-stock {
+  font-weight: 600;
+  color: var(--bark);
+}
+
+.shop-stock[data-stock="in"] {
+  color: var(--moss);
+}
+
+/* A pot's width and material, or a bag's amount */
+.shop-details {
+  color: var(--bark);
+}
+
 .shop-item-body .btn {
   align-self: flex-start;
   margin-top: auto; /* lines the buttons up along the bottom of each row */
 }
 
-/* Shown only once js/ask-about.js is running, so it never does nothing */
+/* Shown only once js/ask-about.ts is running, so it never does nothing */
 .shop-item-body .shop-ask {
   display: none;
 }
 
 .ask-about-ready .shop-item-body .shop-ask {
   display: inline-flex;
+}
+
+/* ---------- In season now (Halle's EE-05 improvement) ----------
+   Uses the shop's cards (.shop-list, .shop-item); only the "until" line is new. */
+.in-season-until {
+  color: var(--moss);
+  font-size: var(--step--1);
+  font-weight: 600;
 }
 
 /* ---------- 4. Plant care tips ---------- */
@@ -854,6 +879,30 @@ main {
 
 .faq-answer {
   padding: 0 var(--space-4) var(--space-4);
+}
+
+/* The easy-care answer (easy-care.ts): an intro, the plants, then where to find more */
+.easy-care {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.easy-care-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.easy-care-item {
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--sage);
+}
+
+.easy-care-name {
+  font-weight: 600;
 }
 
 .faq-more {
@@ -1131,7 +1180,7 @@ textarea.field-input {
 
 /* ---------- Dark colours (Feature 2: Dim) ----------
    Used when the visitor turns Dim on (data-theme="dark" on <html>, set by
-   js/display.js), or, with no JavaScript, when the "Dim this page" tick box
+   js/display.ts), or, with no JavaScript, when the "Dim this page" tick box
    is ticked. :is() skips the :has() part in browsers that don't know it. */
 :root:is([data-theme="dark"], :has(#dim-page:checked)) {
   color-scheme: dark;
@@ -1200,7 +1249,7 @@ textarea.field-input {
 }
 
 /* ---------- "Dim this page" strip ----------
-   With JavaScript: a Dim on/off button (js/display.js) that remembers the
+   With JavaScript: a Dim on/off button (js/display.ts) that remembers the
    choice and is shown to everyone, including people whose phone is already
    dark. Without JavaScript: the old tick box, shown only where it can work
    (browsers that understand :has(), phones not already in dark mode). */
