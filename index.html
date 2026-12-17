@@ -32,10 +32,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Nunito+Sans:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
     <!-- Feature 2: apply a saved Dim choice before the page paints, so there is no flash of the wrong colours -->
     <script>
       try {
@@ -51,24 +52,6 @@
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <!-- Seasonal promotion: hidden until promotions.js finds one running today.
-         Promotions and their dates are listed in promotions.js. -->
-    <aside
-      id="promo-banner"
-      class="promo-banner"
-      aria-label="Seasonal promotion"
-      hidden
-    >
-      <div class="container">
-        <p>
-          <strong class="promo-title"></strong>
-          <span class="promo-text"></span>
-        </p>
-      </div>
-    </aside>
-    <!-- Loaded straight after the banner, so it appears before the rest of the page is drawn and nothing jumps down -->
-    <script src="promotions.js"></script>
 
     <!-- Feature 2: "Dim this page". With JavaScript, an on/off button that remembers the choice (js/display.ts).
          Without JavaScript, the Lab 2 tick box still works through CSS :has(), but does not remember. -->
@@ -99,7 +82,40 @@
     <!-- 1. Top bar: shop name and Call -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand-link" href="#top">Ama's Plant Corner</a>
+        <!-- The logo -->
+        <a class="brand-link" href="#top">
+          <svg
+            class="logo-mark"
+            aria-hidden="true"
+            width="27"
+            height="40"
+            viewBox="140 160 262 386"
+          >
+            <rect class="logo-stem" x="261" y="300" width="26" height="66" />
+            <path
+              class="logo-leaf"
+              d="M272 344C256 272 216 220 146 208C140 276 184 330 272 344Z"
+            />
+            <path
+              class="logo-leaf-light"
+              d="M276 300C286 228 330 178 400 166C404 236 366 292 276 300Z"
+            />
+            <path
+              class="logo-pot"
+              d="M167 414H366L346 527Q343 542 328 542H207Q192 542 189 527Z"
+            />
+            <rect class="logo-band" x="167" y="412" width="199" height="14" />
+            <rect
+              class="logo-rim"
+              x="144"
+              y="360"
+              width="245"
+              height="56"
+              rx="16"
+            />
+          </svg>
+          <span class="brand-name">Ama's Plant Corner</span>
+        </a>
 
         <div class="header-actions">
           <!-- On phones this list is a pop-up panel, opened by the menu icon below. On wider screens it shows in the bar. -->
@@ -154,51 +170,151 @@
       </div>
     </header>
 
-    <main id="main-content" class="container">
-      <!-- 2. First screen and Find us, merged -->
-      <section class="hero" aria-labelledby="hero-heading">
-        <div class="hero-content">
-          <div class="hero-header">
+    <main id="main-content" class="page-stack page-wide">
+      <!-- 2. First screen: a soft terracotta band from one side of the screen to the other,
+           holding two sections side by side in the code (not one inside the other): the heading
+           with a photo, then a strip with Ama's hours, address and how to ask her (Find us). -->
+      <div class="hero-block">
+        <section class="hero" aria-labelledby="hero-heading">
+          <div class="hero-content">
             <h1 id="hero-heading">A calm corner for plants in Accra</h1>
             <p class="hero-subline">
               Houseplants, pots and soil, with friendly advice for first-time
               plant owners.
             </p>
+            <a class="btn btn-terracotta btn-pill hero-cta" href="#what-we-sell"
+              >See what Ama sells
+              <span class="btn-arrow" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg> </span
+            ></a>
           </div>
+          <!-- Not lazy-loaded: it is the first thing on the page, so it should load straight away -->
+          <img
+            class="hero-photo"
+            src="images/shop.jpg"
+            fetchpriority="high"
+            alt="Inside Ama's Plant Corner: shelves and a table full of potted plants beside a bright window"
+            width="1600"
+            height="900"
+          />
+        </section>
 
-          <section
-            id="find-us"
-            class="find-us"
-            aria-labelledby="find-us-heading"
-          >
-            <h2 id="find-us-heading" class="visually-hidden">Find us</h2>
-            <div class="find-us-text">
-              <p class="find-us-hours">Open Monday to Saturday, 8am to 6pm</p>
-              <address>14 Okaishie Lane, Accra</address>
-              <p class="find-us-note">Closed on Sundays</p>
-            </div>
-            <div class="find-us-actions">
-              <a
-                class="btn btn-cream"
-                href="https://www.google.com/maps/search/?api=1&amp;query=14+Okaishie+Lane+Accra+Ghana"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Get directions</a
+        <section id="find-us" class="hero-strip" aria-label="Find us">
+          <ul class="strip-list">
+            <li>
+              <svg
+                class="strip-icon"
+                aria-hidden="true"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
               >
-            </div>
-          </section>
-        </div>
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <div>
+                <p class="strip-title">Open Monday to Saturday</p>
+                <p class="strip-note">8am to 6pm. Closed on Sundays.</p>
+              </div>
+            </li>
+            <li>
+              <svg
+                class="strip-icon"
+                aria-hidden="true"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" />
+                <circle cx="12" cy="9" r="2.5" />
+              </svg>
+              <div>
+                <address class="strip-title">14 Okaishie Lane, Accra</address>
+                <a
+                  class="strip-link"
+                  href="https://www.google.com/maps/search/?api=1&amp;query=14+Okaishie+Lane+Accra+Ghana"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Get directions</a
+                >
+              </div>
+            </li>
+            <li>
+              <svg
+                class="strip-icon"
+                aria-hidden="true"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+              >
+                <path d="M4 5h16v11H9l-5 4z" />
+                <path d="M8 9h8M8 12h5" />
+              </svg>
+              <div>
+                <p class="strip-title">Questions about a plant?</p>
+                <a class="strip-link" href="#ask-ama">Ask Ama</a>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
 
-        <!-- Not lazy-loaded: it is in the first screen on laptops, so it should load straight away -->
+      <!-- Seasonal promotion: a card with a countdown, hidden until promotions.js finds one
+           running today. Promotions, their dates and pictures are listed in promotions.js. -->
+      <aside
+        id="promo-banner"
+        class="promo"
+        aria-label="Seasonal promotion"
+        hidden
+      >
         <img
-          class="shop-photo"
-          src="images/shop.jpg"
-          fetchpriority="high"
-          alt="Inside Ama's Plant Corner: shelves and a table full of potted plants beside a bright window"
-          width="900"
-          height="491"
+          class="promo-photo"
+          src="images/plants.jpg"
+          alt=""
+          width="1200"
+          height="800"
+          loading="lazy"
         />
-      </section>
+        <div class="promo-body">
+          <span class="promo-tag">
+            <svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14" />
+              <path d="M5 19 13 11" />
+            </svg>
+            Seasonal offer
+          </span>
+          <p class="promo-title"></p>
+          <p class="promo-text"></p>
+          <p class="promo-ends">Ends <time class="promo-end"></time></p>
+        </div>
+        <!-- The countdown: how many days are left, worked out by promotions.js -->
+        <p class="promo-countdown">
+          <span class="promo-days"></span>
+          <span class="promo-days-label"></span>
+        </p>
+      </aside>
+      <script src="promotions.js"></script>
 
       <!-- 3. What Ama sells -->
       <section
@@ -207,7 +323,14 @@
         aria-labelledby="shop-heading"
       >
         <div class="section-intro">
-          <h2 id="shop-heading">What Ama sells</h2>
+          <div class="section-head">
+            <h2 id="shop-heading">What Ama sells</h2>
+            <a class="btn btn-outline btn-pill" href="shop.html"
+              >View all<span class="visually-hidden">
+                of what Ama sells</span
+              ></a
+            >
+          </div>
           <p>
             Plants for your home and office, and everything they need to settle
             in. Whether this is your first plant or your fiftieth, there is
@@ -221,18 +344,32 @@
               class="card-photo"
               src="images/plants.jpg"
               alt="A snake plant, a pothos and a monstera in pots on a wooden table"
-              width="900"
-              height="491"
+              width="1200"
+              height="800"
               loading="lazy"
             />
             <div class="card-body">
-              <h3>
-                <a class="card-link" href="shop.html?category=houseplants"
-                  >Houseplants</a
-                >
-              </h3>
+              <h3>Houseplants</h3>
               <p class="price">From GH₵ 25</p>
             </div>
+            <!-- The arrow is the link (its hidden text names the category); it stretches over the
+                 whole card, so the card is one big tap target -->
+            <a class="card-arrow" href="shop.html?category=houseplants">
+              <span class="visually-hidden">Houseplants</span>
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
           </li>
 
           <li class="product-card">
@@ -245,13 +382,27 @@
               loading="lazy"
             />
             <div class="card-body">
-              <h3>
-                <a class="card-link" href="shop.html?category=pots"
-                  >Pots &amp; Planters</a
-                >
-              </h3>
+              <h3>Pots &amp; Planters</h3>
               <p class="price">From GH₵ 15</p>
             </div>
+            <!-- The arrow is the link (its hidden text names the category); it stretches over the
+                 whole card, so the card is one big tap target -->
+            <a class="card-arrow" href="shop.html?category=pots">
+              <span class="visually-hidden">Pots &amp; Planters</span>
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
           </li>
 
           <li class="product-card">
@@ -264,13 +415,27 @@
               loading="lazy"
             />
             <div class="card-body">
-              <h3>
-                <a class="card-link" href="shop.html?category=soil"
-                  >Soil &amp; Accessories</a
-                >
-              </h3>
+              <h3>Soil &amp; Accessories</h3>
               <p class="price">From GH₵ 10</p>
             </div>
+            <!-- The arrow is the link (its hidden text names the category); it stretches over the
+                 whole card, so the card is one big tap target -->
+            <a class="card-arrow" href="shop.html?category=soil">
+              <span class="visually-hidden">Soil &amp; Accessories</span>
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
           </li>
         </ul>
       </section>
@@ -286,16 +451,20 @@
         hidden
       >
         <div class="section-intro">
-          <h2 id="in-season-heading">In season now</h2>
+          <div class="section-head">
+            <h2 id="in-season-heading">In season now</h2>
+            <a
+              class="btn btn-outline btn-pill"
+              href="shop.html?category=houseplants"
+              >All plants<span class="visually-hidden"> Ama sells</span></a
+            >
+          </div>
           <p>
             Some of Ama's plants are only around for part of the year. These are
             the ones she has this month.
           </p>
         </div>
         <ul class="shop-list" data-js="in-season-list"></ul>
-        <p>
-          <a href="shop.html?category=houseplants">See all of Ama's plants</a>
-        </p>
       </section>
 
       <!-- 4. Plant care tips: built from the care guides data, one guide open at a time -->
@@ -327,50 +496,91 @@
         </div>
       </section>
 
-      <!-- 5. About Ama and Ask Ama, together -->
-      <div class="ama-panel">
-        <section class="panel-block" aria-labelledby="about-heading">
+      <!-- 5. About Ama: the words on the left and the photo of Ama at work on the right,
+           fading into the panel colour like the first screen (on phones too). -->
+      <section class="about" aria-labelledby="about-heading">
+        <img
+          class="about-photo"
+          src="images/ama.jpg"
+          alt="Ama in her green apron, smiling as she repots a golden pothos into a terracotta pot at a wooden table in her shop, with shelves of plants behind her"
+          width="1600"
+          height="900"
+          loading="lazy"
+        />
+        <div class="about-text">
           <h2 id="about-heading">About Ama</h2>
-          <img
-            class="ama-photo"
-            src="images/ama.jpg"
-            alt="Ama, smiling in a green apron, with plants behind her"
-            width="900"
-            height="491"
-            loading="lazy"
-          />
           <p>
             Ama has been running her plant shop in the neighbourhood for over 5
             years now. She loves plants and wants to help everyone keep their
             plants alive and thriving. If you are not sure what plant is right
             for you, just ask her!
           </p>
-        </section>
+          <a class="btn btn-outline btn-pill" href="#ask-ama"
+            >Ask Ama a question</a
+          >
+        </div>
+      </section>
 
+      <!-- 6. Ask Ama -->
+      <div class="ama-panel">
         <section
           id="ask-ama"
           class="panel-block ask-block"
           aria-labelledby="ask-heading"
         >
-          <h2 id="ask-heading">Ask Ama</h2>
-          <p>Ask anything. No question is too small.</p>
+          <!-- Laptops: two columns, quick ways to reach Ama on the left and the form on the right.
+               Phones: one column, in the same order. -->
+          <div class="ask-intro">
+            <h2 id="ask-heading">Ask Ama</h2>
+            <p>Ask anything. No question is too small.</p>
 
-          <!-- Lab 1 additional improvement: a WhatsApp link, so a question (and a photo) reaches Ama directly -->
-          <div class="ask-actions">
-            <a
-              class="btn btn-moss"
-              href="https://wa.me/233244000000?text=Hello%20Ama%2C%20I%20have%20a%20plant%20question."
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-describedby="whatsapp-hint"
-              >Chat with Ama on WhatsApp</a
-            >
-            <p id="whatsapp-hint" class="hint">
-              You can send a photo of your plant too.
-            </p>
-            <a class="btn btn-outline" href="tel:+233244000000"
-              >Or call Ama on 0244 000 000</a
-            >
+            <!-- Lab 1 additional improvement: a WhatsApp link, so a question (and a photo) reaches Ama directly -->
+            <div class="ask-actions">
+              <a
+                class="btn btn-moss"
+                href="https://wa.me/233244000000?text=Hello%20Ama%2C%20I%20have%20a%20plant%20question."
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-describedby="whatsapp-hint"
+                ><svg
+                  class="btn-icon"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 12a8 8 0 1 1 3.4 6.5L4 20l1.3-3.6A8 8 0 0 1 4 12z"
+                  /></svg
+                >Chat with Ama on WhatsApp</a
+              >
+              <p id="whatsapp-hint" class="hint">
+                You can send a photo of your plant too.
+              </p>
+              <a class="btn btn-outline" href="tel:+233244000000"
+                ><svg
+                  class="btn-icon"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M6.6 3h2.6l1.5 4-2 1.3a11 11 0 0 0 7 7l1.3-2 4 1.5v2.6A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3z"
+                  /></svg
+                >Or call Ama on 0244 000 000</a
+              >
+            </div>
           </div>
 
           <!-- Feature 1: hidden until js/form.ts runs, because without JavaScript the form has nowhere to send. WhatsApp and Call above still work -->
@@ -404,9 +614,6 @@
               <label class="field-label" for="visitor-reply"
                 >Phone number or email</label
               >
-              <p id="visitor-reply-hint" class="hint">
-                So Ama can reply to you, for example 024 400 0000.
-              </p>
               <input
                 id="visitor-reply"
                 class="field-input"
@@ -416,6 +623,10 @@
                 required
                 aria-describedby="visitor-reply-hint visitor-reply-error"
               />
+              <p id="visitor-reply-hint" class="hint">
+                So Ama can reply to you, for example 024 400 0000.
+              </p>
+
               <p id="visitor-reply-error" class="field-error" hidden></p>
             </div>
 
@@ -538,6 +749,39 @@
     <!-- 6. Slim footer -->
     <footer class="site-footer">
       <div class="container footer-inner">
+        <p class="footer-brand">
+          <svg
+            class="logo-mark"
+            aria-hidden="true"
+            width="20"
+            height="30"
+            viewBox="140 160 262 386"
+          >
+            <rect class="logo-stem" x="261" y="300" width="26" height="66" />
+            <path
+              class="logo-leaf"
+              d="M272 344C256 272 216 220 146 208C140 276 184 330 272 344Z"
+            />
+            <path
+              class="logo-leaf-light"
+              d="M276 300C286 228 330 178 400 166C404 236 366 292 276 300Z"
+            />
+            <path
+              class="logo-pot"
+              d="M167 414H366L346 527Q343 542 328 542H207Q192 542 189 527Z"
+            />
+            <rect class="logo-band" x="167" y="412" width="199" height="14" />
+            <rect
+              class="logo-rim"
+              x="144"
+              y="360"
+              width="245"
+              height="56"
+              rx="16"
+            />
+          </svg>
+          <span class="brand-name">Ama's Plant Corner</span>
+        </p>
         <p>14 Okaishie Lane, Accra</p>
         <p>&copy; 2026 Ama's Plant Corner. All rights reserved.</p>
       </div>
