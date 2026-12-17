@@ -11,6 +11,7 @@
     "format:check": "prettier --check .",
     "validate": "html-validate index.html shop.html",
     "check": "npm run format:check && npm run validate && npm run lint && npm run typecheck && npm run check:data",
+    "test": "jest --randomize",
     "prepare": "husky",
     "build": "vite build",
     "preview": "vite preview"
@@ -35,12 +36,19 @@
   "homepage": "https://github.com/halledotse22/amas_plant_corner#readme",
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@jest/globals": "30.5.2",
+    "@types/jest": "^30.0.0",
+    "@types/node": "22.20.8",
     "eslint": "10.15.0",
     "globals": "17.14.0",
     "html-validate": "11.23.0",
     "husky": "9.1.7",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
     "lint-staged": "17.6.3",
     "prettier": "3.10.1",
+    "ts-jest": "29.4.15",
+    "ts-jest-mock-import-meta": "1.3.2",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
     "vite": "8.4.1"
