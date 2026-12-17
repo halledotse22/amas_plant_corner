@@ -49,24 +49,6 @@
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Seasonal promotion: hidden until promotions.js finds one running today.
-         Promotions and their dates are listed in promotions.js. -->
-    <aside
-      id="promo-banner"
-      class="promo-banner"
-      aria-label="Seasonal promotion"
-      hidden
-    >
-      <div class="container">
-        <p>
-          <strong class="promo-title"></strong>
-          <span class="promo-text"></span>
-        </p>
-      </div>
-    </aside>
-    <!-- Loaded straight after the banner, so it appears before the rest of the page is drawn and nothing jumps down -->
-    <script src="promotions.js"></script>
-
     <!-- Feature 2: same Dim button as index.html (js/display.ts); the tick box is the no-JavaScript fallback -->
     <div class="dim-switch" role="group" aria-label="Display options">
       <div class="container">
@@ -95,7 +77,44 @@
     <!-- Same top bar as index.html; the section links point back to the home page -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand-link" href="index.html">Ama's Plant Corner</a>
+        <!-- The logo -->
+        <a
+          class="brand-link"
+          href="index.html"
+          aria-label="Back to the home page"
+        >
+          <svg
+            class="logo-mark"
+            aria-hidden="true"
+            width="27"
+            height="40"
+            viewBox="140 160 262 386"
+          >
+            <rect class="logo-stem" x="261" y="300" width="26" height="66" />
+            <path
+              class="logo-leaf"
+              d="M272 344C256 272 216 220 146 208C140 276 184 330 272 344Z"
+            />
+            <path
+              class="logo-leaf-light"
+              d="M276 300C286 228 330 178 400 166C404 236 366 292 276 300Z"
+            />
+            <path
+              class="logo-pot"
+              d="M167 414H366L346 527Q343 542 328 542H207Q192 542 189 527Z"
+            />
+            <rect class="logo-band" x="167" y="412" width="199" height="14" />
+            <rect
+              class="logo-rim"
+              x="144"
+              y="360"
+              width="245"
+              height="56"
+              rx="16"
+            />
+          </svg>
+          <span class="brand-name">Ama's Plant Corner</span>
+        </a>
 
         <div class="header-actions">
           <nav
@@ -145,54 +164,251 @@
       </div>
     </header>
 
-    <main id="main-content" class="container">
-      <section class="shop-page" aria-labelledby="shop-page-heading">
-        <a class="back-link" href="index.html#what-we-sell"
-          >Back to the home page</a
-        >
-
-        <!-- shop.ts changes this heading to the category being shown -->
-        <h1 id="shop-page-heading" data-js="shop-heading">What Ama sells</h1>
-
-        <!-- shop.ts filters the list in place and puts the choice in the address (?category=pots),
-             so the Back button works and a category can be shared -->
-        <div class="shop-filter">
-          <label class="field-label" for="shop-category">Show</label>
-          <select
-            id="shop-category"
-            class="field-input shop-filter-select"
-            data-js="shop-filter"
-          >
-            <option value="">Everything</option>
-            <option value="houseplants">Houseplants</option>
-            <option value="pots">Pots &amp; Planters</option>
-            <option value="soil">Soil &amp; Accessories</option>
-          </select>
-        </div>
-
-        <p class="shop-status" role="status" data-js="shop-status"></p>
-
-        <noscript>
-          <p class="shop-noscript">
-            The list of items needs JavaScript, which is not running in your
-            browser. You can
-            <a href="index.html">go back to the home page</a>, call Ama on
-            <a href="tel:+233244000000">0244 000 000</a> or
-            <a
-              href="https://wa.me/233244000000?text=Hello%20Ama%2C%20what%20do%20you%20have%20in%20stock%3F"
-              >ask her on WhatsApp</a
+    <main id="main-content" class="page-stack page-wide">
+      <!-- Page heading: the home page's first-screen band (tint, photo fading in on the right), shorter -->
+      <div class="hero-block shop-head">
+        <div class="hero shop-hero">
+          <div class="hero-content">
+            <a class="back-link" href="index.html#what-we-sell"
+              >Back to the home page</a
             >
-            what is in stock.
-          </p>
-        </noscript>
+            <!-- shop.ts changes this heading to the category when one is chosen -->
+            <h1 id="shop-page-heading" data-js="shop-heading">
+              What Ama sells
+            </h1>
+            <p class="hero-subline">
+              Plants, pots and everything to help them settle in. Not sure which
+              one suits your space? Ama is happy to help.
+            </p>
+          </div>
+          <img
+            class="hero-photo"
+            src="images/plants.jpg"
+            alt=""
+            width="900"
+            height="491"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
 
-        <!-- shop.ts fills this with the items in data/products.ts -->
-        <div class="shop-grid" data-js="shop-grid"></div>
+      <!-- Seasonal promotion: a card with a countdown, hidden until promotions.js finds one
+        running today. Promotions, their dates and pictures are listed in promotions.js. -->
+      <aside
+        id="promo-banner"
+        class="promo"
+        aria-label="Seasonal promotion"
+        hidden
+      >
+        <img
+          class="promo-photo"
+          src="images/plants.jpg"
+          alt=""
+          width="1200"
+          height="800"
+          loading="lazy"
+        />
+        <div class="promo-body">
+          <span class="promo-tag">
+            <svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14" />
+              <path d="M5 19 13 11" />
+            </svg>
+            Seasonal offer
+          </span>
+          <p class="promo-title"></p>
+          <p class="promo-text"></p>
+          <p class="promo-ends">Ends <time class="promo-end"></time></p>
+        </div>
+        <!-- The countdown: how many days are left, worked out by promotions.js -->
+        <p class="promo-countdown">
+          <span class="promo-days"></span>
+          <span class="promo-days-label"></span>
+        </p>
+      </aside>
+      <script src="promotions.js"></script>
+
+      <div class="shop-layout">
+        <!-- Filters: a panel beside the list on laptops, a fold-out above it on phones.
+             shop.ts adds one tick box per category, with how many items each has. -->
+        <details class="shop-filters" data-js="shop-filters">
+          <summary class="shop-filters-summary">
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M4 6h16M7 12h10M10 18h4" />
+            </svg>
+            Filters
+            <span
+              class="shop-filters-count"
+              data-js="shop-filters-count"
+              hidden
+            ></span>
+          </summary>
+          <div class="shop-filters-body">
+            <fieldset class="shop-fieldset">
+              <legend class="field-label">Category</legend>
+              <div class="shop-checks" data-js="shop-categories"></div>
+            </fieldset>
+            <button type="button" class="link-button" data-js="shop-clear">
+              Clear all
+            </button>
+          </div>
+        </details>
+
+        <div class="shop-results">
+          <!-- Search and sort, right above the items so they are easy to find.
+               shop.ts filters the list as you type and keeps the choices in the address
+               (?q=pot&sort=price-low&category=pots), so the Back button works and a list can be shared -->
+          <div
+            class="shop-bar shop-tools"
+            role="search"
+            aria-label="Search the shop"
+            data-js="shop-tools"
+          >
+            <div class="shop-field shop-field-search">
+              <label class="field-label" for="shop-search"
+                >Search the shop</label
+              >
+              <div class="search-box">
+                <svg
+                  class="search-icon"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <input
+                  id="shop-search"
+                  class="field-input"
+                  type="search"
+                  placeholder='Try "snake plant" or "terracotta"'
+                  autocomplete="off"
+                  data-js="shop-search"
+                />
+              </div>
+            </div>
+            <div class="shop-field">
+              <label class="field-label" for="shop-sort">Sort by</label>
+              <select id="shop-sort" class="field-input" data-js="shop-sort">
+                <option value="">Featured</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="shop-results-head">
+            <p class="shop-status" role="status" data-js="shop-status"></p>
+            <ul class="shop-chips" data-js="shop-chips"></ul>
+          </div>
+          <noscript>
+            <p class="shop-noscript">
+              The list of items needs JavaScript, which is not running in your
+              browser. You can
+              <a href="index.html">go back to the home page</a>, call Ama on
+              <a href="tel:+233244000000">0244 000 000</a> or
+              <a
+                href="https://wa.me/233244000000?text=Hello%20Ama%2C%20what%20do%20you%20have%20in%20stock%3F"
+                >ask her on WhatsApp</a
+              >
+              what is in stock.
+            </p>
+          </noscript>
+          <!-- shop.ts fills this with the items in js/data/products.ts -->
+          <div class="shop-grid" data-js="shop-grid"></div>
+        </div>
+      </div>
+
+      <!-- Closing help panel: the same tint panel as About Ama on the home page -->
+      <section class="shop-help" aria-labelledby="shop-help-heading">
+        <div class="shop-help-text">
+          <h2 id="shop-help-heading">Not sure which one to choose?</h2>
+          <p>
+            Tell Ama about your space and how much light it gets, and she will
+            suggest something that will do well there.
+          </p>
+        </div>
+        <a
+          class="btn btn-terracotta btn-pill hero-cta"
+          href="index.html#ask-ama"
+          >Ask Ama
+          <span class="btn-arrow" aria-hidden="true">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg> </span
+        ></a>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
+        <p class="footer-brand">
+          <svg
+            class="logo-mark"
+            aria-hidden="true"
+            width="20"
+            height="30"
+            viewBox="140 160 262 386"
+          >
+            <rect class="logo-stem" x="261" y="300" width="26" height="66" />
+            <path
+              class="logo-leaf"
+              d="M272 344C256 272 216 220 146 208C140 276 184 330 272 344Z"
+            />
+            <path
+              class="logo-leaf-light"
+              d="M276 300C286 228 330 178 400 166C404 236 366 292 276 300Z"
+            />
+            <path
+              class="logo-pot"
+              d="M167 414H366L346 527Q343 542 328 542H207Q192 542 189 527Z"
+            />
+            <rect class="logo-band" x="167" y="412" width="199" height="14" />
+            <rect
+              class="logo-rim"
+              x="144"
+              y="360"
+              width="245"
+              height="56"
+              rx="16"
+            />
+          </svg>
+          <span class="brand-name">Ama's Plant Corner</span>
+        </p>
         <p>14 Okaishie Lane, Accra</p>
         <p>&copy; 2026 Ama's Plant Corner. All rights reserved.</p>
       </div>

@@ -1,0 +1,13 @@
+{
+  // The project's own settings, with two changes for the tests. ts-jest writes
+  // JavaScript for Jest to run, and TypeScript needs rootDir to do that.
+  // isolatedModules is off so ts-jest type-checks each file instead of only
+  // removing the types (with it on, a test with a type error would still run).
+  // esModuleInterop is what ts-jest asks for when it writes CommonJS for Jest.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "isolatedModules": false,
+    "esModuleInterop": true
+  }
+}

@@ -1,4 +1,10 @@
 :root {
+  /* The page column: as wide as the screen up to --page-max, with --side
+     of space on the left and right. --side grows with the screen on laptops
+     (set under Wider screens). */
+  --page-max: 1920px;
+  --side: var(--space-4);
+
   /* Colour palette */
   --linen: #f4eee2; /* page background */
   --cream: #fbf8f1; /* cards and fields */
@@ -9,12 +15,20 @@
   --terracotta: #9a4624; /* prices */
   --field: #857464; /* button and panel borders */
   --line: #d8cdb8; /* dividers and card borders */
+  --tint: #f6e5d9; /* soft terracotta tint: first screen, offer card and About Ama */
 
-  /* Colours for filled actions: buttons, skip link and the Find us card.
+  /* The logo. --logo-ink (the dark leaf, the line and the name) turns light
+     green with Dim; the other colours stay the same in both. */
+  --logo-ink: #0f3d24;
+  --logo-leaf: #2f854a;
+  --logo-rim: #cd5516;
+  --logo-band: #7d3a10;
+  --logo-pot: #9e4811;
+
+  /* Colours for filled actions: buttons and the skip link.
      In light mode they are the same moss and cream as before; dark mode and the Dim switch change them. */
   --action: var(--moss);
   --on-action: var(--cream);
-  --on-action-muted: var(--sage);
   --action-hover: var(--soil);
   --on-action-hover: var(--cream);
   --shadow: 0 2px 8px rgb(58 46 37 / 0.08); /* soft soil-coloured shadow */
@@ -165,9 +179,9 @@ img {
 
 .container {
   width: 100%;
-  max-width: 1100px;
+  max-width: var(--page-max);
   margin-inline: auto;
-  padding-inline: var(--space-4);
+  padding-inline: var(--side);
 }
 
 .hint {
@@ -210,18 +224,6 @@ img {
   color: var(--on-action-hover);
 }
 
-.btn-cream {
-  background-color: var(--cream);
-  border-color: var(--cream);
-  color: var(--moss);
-}
-
-.btn-cream:hover {
-  background-color: var(--sage);
-  border-color: var(--sage);
-  color: var(--soil);
-}
-
 .btn-outline {
   background-color: var(--cream);
   border-color: var(--field);
@@ -234,23 +236,145 @@ img {
   color: var(--soil);
 }
 
-/* ---------- 0. Seasonal promotion banner ----------
-   Terracotta, the colour already used for prices, so it reads as an offer.
-   It is not sticky: it scrolls away, so it never covers content at large text sizes. */
-.promo-banner {
+/* Terracotta, for the one main action at the top of the page */
+.btn-terracotta {
   background-color: var(--terracotta);
+  border-color: var(--terracotta);
   color: var(--linen);
-  padding-block: var(--space-3);
-  text-align: center;
-  line-height: 1.5;
 }
 
-.promo-banner p {
-  margin-inline: auto; /* centres the line-length limit that all paragraphs have */
+.btn-terracotta:hover {
+  background-color: color-mix(in srgb, var(--terracotta) 85%, var(--soil));
+  border-color: color-mix(in srgb, var(--terracotta) 85%, var(--soil));
+  color: var(--linen);
+}
+
+/* A small round arrow at the end of a button */
+.btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: calc(var(--space-2) * -1);
+  border-radius: 50%;
+  background-color: var(--linen);
+  color: var(--terracotta);
+}
+
+/* Rounded ends, for small links next to a heading */
+.btn-pill {
+  padding-inline: var(--space-5);
+  border-radius: 999px;
+}
+
+/* ---------- Seasonal offer card (home page under the first screen, top of the shop page) ----------
+   Phone: the picture on top, then the offer, then a wide countdown strip.
+   Wider screens: picture | offer | countdown, side by side, like a countdown app. */
+.promo {
+  display: grid;
+  overflow: hidden;
+  background-color: var(--tint);
+  border-radius: var(--radius-panel);
+}
+
+.promo[hidden] {
+  display: none;
+}
+
+.promo-photo {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background-color: var(--sage);
+}
+
+.promo-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+
+.promo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--cream);
+  color: var(--terracotta);
+  font-size: var(--step--1);
+  font-weight: 600;
 }
 
 .promo-title {
+  color: var(--moss);
+  font-family: var(--font-heading);
+  font-size: var(--step-2);
   font-weight: 600;
+  line-height: 1.2;
+}
+
+.promo-ends {
+  color: var(--bark);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+/* The countdown: the darker side of the card, as in a countdown app */
+.promo-countdown {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--terracotta);
+  color: var(--linen);
+  line-height: 1.1;
+}
+
+.promo-days {
+  font-family: var(--font-heading);
+  font-size: var(--step-3);
+  font-weight: 600;
+}
+
+.promo-days-label {
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .promo {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr) auto;
+  }
+
+  .promo-photo {
+    height: 100%;
+    min-height: 200px;
+  }
+
+  .promo-body {
+    justify-content: center;
+    padding: var(--space-6);
+  }
+
+  .promo-title {
+    font-size: var(--step-3);
+  }
+
+  .promo-countdown {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 170px;
+    padding: var(--space-5);
+    text-align: center;
+  }
+
+  .promo-days {
+    font-size: 3.5rem;
+  }
 }
 
 /* ---------- 1. Top bar ---------- */
@@ -275,6 +399,7 @@ img {
 .brand-link {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   flex: 1 1 6rem;
   min-height: 48px;
   font-family: var(--font-heading);
@@ -282,6 +407,39 @@ img {
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
+}
+
+/* The logo: the pot and leaves, then the name in bold Lora */
+.logo-mark {
+  flex: none;
+  display: block;
+}
+
+.logo-stem,
+.logo-leaf {
+  fill: var(--logo-ink);
+}
+
+.logo-leaf-light {
+  fill: var(--logo-leaf);
+}
+
+.logo-rim {
+  fill: var(--logo-rim);
+}
+
+.logo-band {
+  fill: var(--logo-band);
+}
+
+.logo-pot {
+  fill: var(--logo-pot);
+}
+
+.brand-name {
+  color: var(--logo-ink);
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .header-actions {
@@ -400,12 +558,35 @@ button.menu-close {
   text-underline-offset: 0.35em;
 }
 /* ---------- Page rhythm ---------- */
-main {
+.page-stack {
   display: flex;
   flex-direction: column;
   gap: var(--space-7);
   padding-top: var(--space-5);
   padding-bottom: var(--space-7);
+}
+
+/* Home page: the same centred column as .container, made with a grid so the
+   first screen can run from one side of the screen to the other while every
+   other section stays in the middle column */
+.page-wide {
+  --gutter: var(--side); /* the column's side padding, as in .container */
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    min(100% - 2 * var(--gutter), var(--page-max) - 2 * var(--gutter))
+    minmax(0, 1fr);
+  column-gap: 0;
+  padding-top: 0;
+}
+
+.page-wide > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.page-wide > .hero-block {
+  grid-column: 1 / -1;
 }
 
 .section-stack {
@@ -420,83 +601,149 @@ main {
   gap: var(--space-2);
 }
 
-/* ---------- 2. First screen and Find us ---------- */
+/* A section heading with a small link on the right, such as "View all" */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* ---------- 2. First screen and Find us ----------
+   A soft terracotta band (the offer card's colour) from one side of the screen to the
+   other: the heading and photo, then three small boxes with the hours, the address
+   and how to ask Ama. The words line up with the page column; the photo runs to the screen edge.
+   On every screen the words are on the left and the photo on the right, its left edge
+   fading into the tint behind the words. The strip items stack on phones and sit
+   side by side on wider screens. */
+.hero-block {
+  /* Where the page column starts, so the words line up with the logo above */
+  --edge: max(var(--gutter), (100% - var(--page-max)) / 2 + var(--gutter));
+  overflow: hidden;
+}
+
 .hero {
-  display: grid;
-  gap: var(--space-4);
+  position: relative;
+  background-color: var(--tint);
 }
 
+/* The words take the left of the block, over the faded edge of the photo */
 .hero-content {
+  position: relative;
+  z-index: 1; /* above the photo, so a long button can overlap its faded edge */
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 60%;
+  padding: var(--space-6) 0 var(--space-6) var(--edge);
 }
 
-.hero-header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+.hero h1 {
+  font-size: 1.75rem;
+  line-height: 1.12;
 }
 
 .hero-subline {
   color: var(--bark);
+  font-size: 0.9375rem;
 }
 
-/* Hours, address, call and directions */
-.find-us {
+/* On big screens the words keep a comfortable line length, so the heading
+   doesn't stretch into one long line */
+.hero h1,
+.hero-subline {
+  max-width: 34rem;
+}
+
+/* On phones the buttons stay on one line in the narrower column */
+.hero-cta,
+.about .btn-pill {
+  padding-inline: var(--space-4);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.hero-cta {
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* The photo fills the right of the block; its left edge fades into the tint.
+   The same fade is used for the photo in About Ama. */
+.hero-photo,
+.about-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+}
+
+.hero-photo {
+  width: 46%;
+  object-position: 66% center;
+}
+
+/* Under the band: the hours, the address and Ask Ama, each in its own small box */
+.hero-strip {
+  padding: var(--space-4) var(--edge) 0;
+}
+
+.strip-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strip-list li {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5) var(--space-4);
-  background-color: var(--action);
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--cream);
+  border: 1px solid var(--line);
   border-radius: var(--radius-panel);
-  color: var(--on-action);
 }
 
-.find-us-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+/* The icon sits in a small round patch of the band's tint */
+.strip-icon {
+  box-sizing: content-box;
+  flex: none;
+  padding: 9px;
+  background-color: var(--tint);
+  border-radius: 50%;
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.find-us-hours {
-  font-size: var(--step-1);
+.strip-title {
   font-weight: 600;
-  line-height: 1.3;
-}
-
-.find-us address {
   font-style: normal;
 }
 
-.find-us-note {
-  color: var(--on-action-muted);
+.strip-note {
+  color: var(--bark);
   font-size: var(--step--1);
-  line-height: 1.5;
 }
 
-.find-us-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+.strip-link {
+  color: var(--moss);
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-underline-offset: 3px;
 }
 
-.find-us-actions .btn {
-  flex: 1 1 160px;
-}
-
-.find-us :focus-visible {
-  outline-color: var(--on-action);
-}
-
-.shop-photo {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  height: auto;
-  object-fit: cover;
-  object-position: center;
-  background-color: var(--sage);
-  border-radius: var(--radius-panel);
+.strip-link:hover {
+  color: var(--soil);
 }
 
 /* ---------- 3. What Ama sells ---------- */
@@ -509,7 +756,7 @@ main {
 .product-card {
   position: relative; /* the card link below stretches over the whole card */
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 96px minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-3);
@@ -537,54 +784,69 @@ main {
   overflow-wrap: anywhere;
 }
 
-/* The heading link covers the whole card, so the card is one tap target but
-   screen readers still hear a single link */
-.card-link {
-  color: inherit;
-  text-decoration: none;
+.price {
+  color: var(--terracotta);
+  font-weight: 600;
 }
 
-.card-link::after {
+/* The round arrow on each category card is its link. It stretches over the
+   whole card, so the card is one tap target, and slides a little on hover. */
+.card-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--terracotta);
+  color: var(--linen);
+}
+
+.card-arrow::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: var(--radius-panel);
 }
 
-.card-link:focus-visible {
-  outline: none;
-}
-
-.card-link:focus-visible::after {
-  outline: 3px solid var(--moss);
-  outline-offset: 2px;
+/* Only the icon slides: moving the link itself would shrink the stretched area to the arrow */
+.card-arrow svg {
+  transition: transform 0.2s ease;
 }
 
 .product-card:hover {
   border-color: var(--field);
 }
 
-.product-card:hover .card-link {
-  text-decoration: underline;
+.product-card:hover .card-arrow svg {
+  transform: translateX(3px);
 }
 
-.price {
-  color: var(--terracotta);
-  font-weight: 600;
+.card-arrow:focus-visible {
+  outline: none;
 }
 
-/* ---------- Shop page (shop.html) ---------- */
-.shop-page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+.card-arrow:focus-visible::after {
+  outline: 3px solid var(--moss);
+  outline-offset: 2px;
+}
+
+/* ---------- Shop page (shop.html) ----------
+   The top reuses the home page's first screen (.hero-block, .hero, .hero-photo):
+   a shorter tint band with the photo fading in on the right. Below: the offer card, then
+   the filters (a fold-out on phones, a panel beside the list on laptops) and the list of
+   items with search and sort right above them, and a help panel at the end. */
+.shop-hero .hero-content {
+  gap: var(--space-2);
+  padding-block: var(--space-4) var(--space-5);
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  min-height: 48px;
+  min-height: 44px;
+  font-size: var(--step--1);
   font-weight: 600;
 }
 
@@ -593,67 +855,286 @@ main {
   margin-right: var(--space-2);
 }
 
-/* The list needs JavaScript, so the filter only shows when it can work */
-.shop-filter {
+/* Search and sort: a cream panel like the filters, right above the items.
+   They need JavaScript, so they only show when they can work */
+.shop-tools {
   display: none;
 }
 
-.js .shop-filter {
+.js .shop-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+/* Search takes most of the row; on phones both boxes fill the width */
+.shop-field {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.shop-field-search {
+  flex: 3 1 20rem;
+}
+
+/* The magnifying glass sits inside the search box, on the left */
+.search-box {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  color: var(--bark);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-box .field-input {
+  padding-left: calc(var(--space-3) + 20px + var(--space-2));
+}
+
+/* Both boxes exactly 48px tall, so they line up along the bottom */
+.shop-tools .field-input {
+  height: 48px;
+  padding-block: 0;
+}
+
+#shop-sort {
+  cursor: pointer;
+}
+
+/* A thinner ring than other controls, shown for the keyboard only (shop.ts sets data-pointer) */
+#shop-sort:focus-visible {
+  outline-width: 2px;
+}
+
+#shop-sort[data-pointer="true"]:focus-visible {
+  outline: none;
+}
+
+/* Phones: filters on top, then the list. Laptops: filters beside the list (see Wider screens). */
+.shop-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.shop-filters {
+  display: none;
+  background-color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+.js .shop-filters {
+  display: block;
+}
+
+.shop-filters-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding-inline: var(--space-4);
+  color: var(--moss);
+  font-family: var(--font-heading);
+  font-size: var(--step-1);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.shop-filters-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* On phones, "Show" or "Hide" at the right of the bar says what tapping it does */
+.shop-filters-summary::after {
+  content: "Show";
+  margin-left: auto;
+  color: var(--bark);
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 400;
+}
+
+.shop-filters[open] .shop-filters-summary::after {
+  content: "Hide";
+}
+
+/* How many categories are ticked */
+.shop-filters-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 7px;
+  border-radius: 999px;
+  background-color: var(--moss);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+}
+
+.shop-filters-count[hidden] {
+  display: none;
+}
+
+.shop-filters-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.shop-fieldset {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shop-fieldset legend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+}
+
+.shop-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.shop-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--moss);
+}
+
+.shop-check-count {
+  margin-left: auto;
+  color: var(--bark);
+  font-size: var(--step--1);
+}
+
+/* A button that looks like a link: "Clear all" */
+.link-button {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--moss);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--soil);
+}
+
+.link-button[hidden] {
+  display: none;
+}
+
+.shop-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* "5 items" and the chips for the filters in use */
+.shop-results-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-3);
 }
 
-.shop-filter .shop-filter-select {
-  width: auto;
-  min-width: min(100%, 16rem);
-  cursor: pointer;
-}
-
-/* A thinner ring than other controls, shown for the keyboard only (shop.ts sets data-pointer) */
-.shop-filter-select:focus-visible {
-  outline-width: 2px;
-}
-
-.shop-filter-select[data-pointer="true"]:focus-visible {
-  outline: none;
-}
-
-/* Sits closer to the description below than the page's usual gap */
 .shop-status {
-  margin-block-end: calc(var(--space-2) * -1);
+  font-weight: 600;
 }
 
 .shop-status:empty {
   display: none;
 }
 
-.shop-grid,
-.shop-section {
+.shop-chips {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.shop-grid {
-  gap: var(--space-7);
+.shop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding-inline: var(--space-3);
+  background-color: var(--sage);
+  border: 1px solid var(--moss);
+  border-radius: 999px;
+  color: var(--moss);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.shop-intro {
+.shop-chip:hover {
+  background-color: var(--cream);
+}
+
+.shop-chip-x {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.shop-empty {
+  padding: var(--space-5);
+  background-color: var(--cream);
+  border: 1px dashed var(--field);
+  border-radius: var(--radius-panel);
   color: var(--bark);
 }
 
+/* Cards: two across on phones, more on wider screens */
 .shop-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .shop-item {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  gap: var(--space-2);
+  padding: var(--space-2);
   background-color: var(--cream);
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
@@ -664,49 +1145,88 @@ main {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   background-color: var(--sage);
+  border-radius: var(--radius-control);
 }
 
 .shop-item-body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
+  gap: var(--space-1);
+  padding: var(--space-1);
 }
 
 /* Items are h2 on a category page and h3 under each category on "Everything"; both look the same */
 .shop-item :is(h2, h3) {
-  font-size: var(--step-1);
+  font-size: 1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.shop-item .price {
+  font-size: 1.0625rem;
 }
 
 /* "In stock", "Out of stock" or "Back in March", from shownAs (shop.ts). The words
    carry the meaning; the colour only marks what can be bought today */
 .shop-stock {
-  font-weight: 600;
   color: var(--bark);
+  font-size: var(--step--1);
+  font-weight: 600;
 }
 
 .shop-stock[data-stock="in"] {
   color: var(--moss);
 }
 
-/* A pot's width and material, or a bag's amount */
-.shop-details {
+/* A pot's width and material, or a bag's amount, and the description */
+.shop-details,
+.shop-item-body > p:not([class]) {
   color: var(--bark);
+  font-size: var(--step--1);
+  line-height: 1.45;
 }
 
-.shop-item-body .btn {
-  align-self: flex-start;
-  margin-top: auto; /* lines the buttons up along the bottom of each row */
+/* The description takes the spare room, so the buttons line up along each row */
+.shop-item-body > p:not([class]) {
+  flex-grow: 1;
+  margin-bottom: var(--space-2);
 }
 
 /* Shown only once js/ask-about.ts is running, so it never does nothing */
-.shop-item-body .shop-ask {
+.shop-item .shop-ask {
   display: none;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+  padding-inline: var(--space-2);
+  font-size: var(--step--1);
 }
 
-.ask-about-ready .shop-item-body .shop-ask {
+.ask-about-ready .shop-item .shop-ask {
   display: inline-flex;
+}
+
+/* The help panel at the end: the same tint panel as About Ama on the home page */
+.shop-help {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background-color: var(--tint);
+  border-radius: var(--radius-panel);
+}
+
+.shop-help h2 {
+  font-size: var(--step-2);
+}
+
+.shop-help p {
+  max-width: 52ch;
+  margin-top: var(--space-2);
+  color: var(--bark);
 }
 
 /* ---------- In season now (Halle's EE-05 improvement) ----------
@@ -909,7 +1429,50 @@ main {
   color: var(--bark);
 }
 
-/* ---------- 5. About Ama and Ask Ama ---------- */
+/* ---------- 5. About Ama ----------
+   A soft terracotta panel. On phones, the photo of Ama across the top, fading
+   down into the panel, with the words underneath at full width. On wider screens
+   it is laid out like the first screen: the words on the left and the photo on
+   the right, fading into the panel (the same fade as .hero-photo above). */
+.about {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--tint);
+  border-radius: var(--radius-panel);
+}
+
+.about-photo {
+  position: static;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-position: 70% 25%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+}
+
+.about-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-6);
+}
+
+.about h2 {
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.about p {
+  font-size: 0.9375rem;
+}
+
+/* ---------- 6. Ask Ama ---------- */
+/* One column, like the original Ask Ama: heading, WhatsApp, Call, then the form.
+   The same width as every other section. */
 .ama-panel {
   display: grid;
   gap: var(--space-5);
@@ -925,27 +1488,27 @@ main {
   gap: var(--space-4);
 }
 
-.ama-photo {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  object-position: center;
-  background-color: var(--cream);
-  border: 2px solid var(--cream);
-  border-radius: 50%;
+/* The heading, the line under it, and the quick ways to reach Ama */
+.ask-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
-/* On phones a line above Ask Ama separates it from About Ama */
-.ask-block {
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--field);
-}
-
+/* WhatsApp and Call stretch across the panel */
 .ask-actions {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--space-3);
+}
+
+.ask-actions .btn {
+  gap: var(--space-2);
+}
+
+.btn-icon {
+  flex: none;
 }
 
 /* Feature 1: Ask Ama form */
@@ -954,18 +1517,20 @@ main {
   flex-direction: column;
   gap: var(--space-4);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--field);
+  border-top: 1px solid var(--line);
 }
 
 .contact-form[hidden] {
   display: none;
 }
 
+/* "Or leave Ama a message": a quiet lead-in to the form, not a big heading */
 .contact-form-title {
-  font-family: var(--font-heading);
-  font-size: var(--step-1);
-  line-height: 1.3;
-  color: var(--moss);
+  color: var(--soil);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .contact-form-title + .hint {
@@ -998,7 +1563,9 @@ textarea.field-input {
   resize: vertical;
 }
 
+/* "0 / 500" sits at the right edge of the question box */
 .field-count {
+  align-self: flex-end;
   text-align: end;
 }
 
@@ -1023,6 +1590,13 @@ textarea.field-input {
 
 .contact-submit {
   align-self: flex-start;
+  gap: var(--space-2);
+}
+
+/* An arrow after "Send message". In CSS, so it stays when form.ts changes the words to
+   "Sending…". The "/ """ part gives it no text, so screen readers skip it. */
+.contact-submit::after {
+  content: "\2192" / "";
 }
 
 .contact-submit[aria-disabled="true"] {
@@ -1048,7 +1622,7 @@ textarea.field-input {
   border-left-color: var(--terracotta);
 }
 
-/* ---------- 6. Footer ---------- */
+/* ---------- 7. Footer ---------- */
 .site-footer {
   padding-block: var(--space-5);
   border-top: 1px solid var(--line);
@@ -1063,6 +1637,14 @@ textarea.field-input {
   gap: var(--space-2);
 }
 
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+}
+
 /* ---------- Wider screens ---------- */
 @media (min-width: 768px) {
   h1 {
@@ -1070,8 +1652,9 @@ textarea.field-input {
     line-height: 1.15;
   }
 
-  .container {
-    padding-inline: var(--space-5);
+  /* More space at the sides as the screen gets wider: about 108px on a big monitor */
+  :root {
+    --side: clamp(var(--space-5), 5.75vw, 7rem);
   }
 
   .header-actions {
@@ -1106,33 +1689,96 @@ textarea.field-input {
     background-color: transparent;
   }
 
-  main {
+  .page-stack {
     gap: var(--space-8);
     padding-top: var(--space-7);
     padding-bottom: var(--space-8);
   }
 
+  /* More room: bigger words and a wider photo */
   .hero {
-    grid-template-columns: 1fr 1.15fr;
-    align-items: stretch;
-    gap: var(--space-6);
+    display: flex;
+    align-items: center;
+    min-height: 420px;
   }
 
-  .shop-photo {
-    order: -1;
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 360px;
-    max-height: 480px;
+  .page-wide {
+    column-gap: 0; /* the .page-stack gap above is for the rows only */
+    padding-top: 0; /* the band starts right under the top bar */
   }
 
   .hero-content {
-    justify-content: center;
+    gap: var(--space-4);
+    width: 50%;
+    padding: var(--space-8) 0 var(--space-8) var(--edge);
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    line-height: 1.08;
+  }
+
+  .hero-subline {
+    font-size: 1.1875rem;
+  }
+
+  .hero-cta {
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .hero-cta,
+  .about .btn-pill {
+    padding-inline: var(--space-5);
+    font-size: 1rem;
+  }
+
+  .hero-photo {
+    width: 58%;
+    object-position: right center;
+  }
+
+  /* The three boxes in a row */
+  .hero-strip {
+    padding-top: var(--space-5);
+  }
+
+  .strip-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .strip-list li {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  /* Shop page: a shorter band than the home page's, roomier cards, help panel in one row */
+  .shop-hero {
+    min-height: 300px;
+  }
+
+  .shop-hero .hero-content {
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .shop-list {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
     gap: var(--space-5);
   }
 
-  .find-us {
-    padding: var(--space-5);
+  .shop-item {
+    padding: var(--space-3);
+  }
+
+  .shop-item :is(h2, h3) {
+    font-size: 1.125rem;
+  }
+
+  .shop-help {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
   }
 
   .cards-grid {
@@ -1140,33 +1786,75 @@ textarea.field-input {
     gap: var(--space-5);
   }
 
+  /* Photo across the top; the name and price on the left, the arrow on the right */
   .product-card {
-    grid-template-columns: 1fr;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     padding: var(--space-4);
+  }
+
+  .product-card .card-photo {
+    grid-column: 1 / -1;
   }
 
   .card-photo {
     height: 220px;
   }
 
-  .ama-photo {
-    width: 150px;
-    height: 150px;
+  .about {
+    display: flex;
+    align-items: center;
+    min-height: 400px;
+  }
+
+  /* The photo moves to the right and fades in from the left, like the first screen */
+  .about-photo {
+    position: absolute;
+    width: 58%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 75% center;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  }
+
+  .about-text {
+    width: 46%;
+    margin-top: 0;
+    padding: var(--space-7) 0 var(--space-7) var(--space-5);
+  }
+
+  .about h2 {
+    font-size: 2.5rem;
+  }
+
+  .about p {
+    font-size: 1.0625rem;
   }
 
   .ama-panel {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-6);
     padding: var(--space-6);
   }
 
-  /* Side by side, the line moves to the left edge of Ask Ama */
-  .ask-block {
-    padding-top: 0;
-    padding-left: var(--space-6);
-    border-top: 0;
-    border-left: 1px solid var(--field);
+  /* In the form, name and phone-or-email side by side; the question and Send full width */
+  .contact-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-5);
+  }
+
+  .contact-form > * {
+    grid-column: 1 / -1;
+  }
+
+  /* Name and phone-or-email side by side, lined up along the top */
+  .contact-form > .field:nth-of-type(-n + 2) {
+    grid-column: auto;
+    align-self: start;
+  }
+
+  .contact-submit {
+    justify-self: start;
   }
 
   .footer-inner {
@@ -1175,6 +1863,58 @@ textarea.field-input {
     align-items: center;
     justify-content: space-between;
     gap: var(--space-5);
+  }
+}
+
+/* Wide enough for two columns: the shop's filters beside the list, and Ask Ama
+   with the quick ways to reach her on the left and the form on the right */
+@media (min-width: 900px) {
+  .shop-layout {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  /* Always open here (shop.ts keeps it open), so it reads as a panel, not a fold-out */
+  .shop-filters {
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .shop-filters-summary {
+    cursor: default;
+  }
+
+  .shop-filters-summary::after {
+    content: none;
+  }
+
+  .shop-filters[open] .shop-filters-summary::after {
+    content: none;
+  }
+
+  .ask-block {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 0;
+    align-items: start;
+  }
+
+  .ask-intro {
+    padding-right: var(--space-7);
+  }
+
+  /* A line between the two columns: a border on the form, not a column of its own */
+  .contact-form {
+    padding-top: 0;
+    padding-left: var(--space-7);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .contact-submit {
+    justify-self: end;
   }
 }
 
@@ -1193,10 +1933,11 @@ textarea.field-input {
   --terracotta: #f2a584;
   --field: #968675;
   --line: #3a332a;
+  --tint: #33261f; /* the tint, darkened for Dim */
+  --logo-ink: var(--moss);
 
-  --action: #204a37; /* deep green, so buttons and the Find us card are not bright blocks */
+  --action: #204a37; /* deep green, so buttons are not bright blocks */
   --on-action: #eee9de;
-  --on-action-muted: #d5e5da;
   --action-hover: var(--moss);
   --on-action-hover: #1c1915;
 }
@@ -1204,12 +1945,6 @@ textarea.field-input {
 /* Photos a little dimmer, so they do not glare against the dark page */
 :root:is([data-theme="dark"], :has(#dim-page:checked)) img {
   filter: brightness(0.88);
-}
-
-/* The cream buttons are dark here, so they get a light edge on the green card */
-:root:is([data-theme="dark"], :has(#dim-page:checked)) .btn-cream,
-:root:is([data-theme="dark"], :has(#dim-page:checked)) .btn-cream:hover {
-  border-color: var(--moss);
 }
 
 /* The phone's own dark mode, until the visitor makes a choice (no data-theme) */
@@ -1225,21 +1960,17 @@ textarea.field-input {
     --terracotta: #f2a584;
     --field: #968675;
     --line: #3a332a;
+    --tint: #33261f; /* the tint, darkened for Dim */
+    --logo-ink: var(--moss);
 
     --action: #204a37;
     --on-action: #eee9de;
-    --on-action-muted: #d5e5da;
     --action-hover: var(--moss);
     --on-action-hover: #1c1915;
   }
 
   :root:not([data-theme]) img {
     filter: brightness(0.88);
-  }
-
-  :root:not([data-theme]) .btn-cream,
-  :root:not([data-theme]) .btn-cream:hover {
-    border-color: var(--moss);
   }
 }
 
@@ -1356,7 +2087,8 @@ textarea.field-input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dim-track::after {
+  .dim-track::after,
+  .card-arrow svg {
     transition: none;
   }
 }

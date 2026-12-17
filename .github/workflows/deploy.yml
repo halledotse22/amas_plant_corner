@@ -1,0 +1,47 @@
+# Publishes the live site on GitHub Pages from the Vite build, every time main changes.
+# Browsers cannot run .ts files, so the site must be built first: publishing the
+# repository as it is would load js/main.ts raw, and the page would have no scripts.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # ./ makes every link relative, so the site works under /amas_plant_corner/
+      - run: npm run build -- --base=./
+      # Vite only copies files the HTML and CSS point to. promotions.js is a plain
+      # script, and the product photos are named in products.ts, so copy them in.
+      - run: cp -r images promotions.js dist/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
