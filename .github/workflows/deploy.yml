@@ -29,9 +29,9 @@ jobs:
       - run: npm ci
       # ./ makes every link relative, so the site works under /amas_plant_corner/
       - run: npm run build -- --base=./
-      # Vite only copies files the HTML and CSS point to. promotions.js is a plain
-      # script, and the product photos are named in products.ts, so copy them in.
-      - run: cp -r images promotions.js dist/
+      # Vite only copies files the HTML and CSS point to. The product and production
+      # photos are named in products.ts and promotions.ts, so copy them in.
+      - run: cp -r images dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
