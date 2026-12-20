@@ -36,7 +36,7 @@ This settled it. Building on Johnson's site meant closing his open items and the
 
 Going the other way was cheap. Johnson's strongest work is tooling: a Husky and lint-staged pre-commit hook, Prettier as a pinned dependency, `.editorconfig` and `.gitattributes`. These are small, self-contained files. Bringing them into my repository meant adding files, not rewriting pages.
 
-**Decision**
+### Decision
 
 We built on my site and brought Johnson's tooling across. My setup pull request, #7, does that. Johnson reached the same answer with the same four questions.
 

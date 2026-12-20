@@ -118,7 +118,6 @@ In order, the problems to fix are: the WhatsApp button covering content, content
 - **Found by:** reading the code and inspecting the fields in DevTools, then testing autofill in Edge and Chrome. Lighthouse marked "autocomplete attributes are used correctly" as not applicable: it checks only `autocomplete` values that exist, so it cannot notice they are missing.
 - **Why it ranks here:** It is a genuine WCAG AA failure, but autofill still worked in both browsers I tested, so it could mean that it probably causes very little difficulty for users at the moment. Additionally, I rank it below finding 6 because the social links visibly fail when tapped, whereas this one only matters if a browser or tool cannot guess. The fix is two attributes.
 
-
 ### 8. Keyboard users must pass the whole menu first, and the WhatsApp button sits outside every landmark
 
 - **Where:** the header, and the WhatsApp button after the footer.

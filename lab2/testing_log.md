@@ -42,7 +42,7 @@ This log records each check, what happened, and whether a tool or a manual test 
 | Get In Touch, filled in | Filled all fields, Send Message | Page reloaded at the top, fields empty, and my name, phone number and message appeared in the address bar. No confirmation | Usability (finding 5) |
 | WhatsApp Us | Tab to it, Enter | Opened WhatsApp | Pass |
 | Instagram at 375px | Tabbed to it in the DevTools phone view | About a third of the link sat under the WhatsApp button | Not a 2.4.11 failure (not fully hidden); supports finding 1 |
-| Form fields, autofill | Edge on Windows, and Chrome on the MacBook, tapped into Get In Touch | Both browsers offered to fill Full name and Phone Number even though the fields have no `autocomplete`, most likely guessed from `name="fullName"` and `name="phone"`. The message field was not filled, which is expected for free text. (In Edge it stopped appearing after I dismissed the suggestion, which is normal browser behaviour.) | Little real-world impact in the browsers tested; the code still does not declare the purpose (finding 7) | Manual |
+| Form fields, autofill | Edge on Windows, and Chrome on the MacBook, tapped into Get In Touch | Both browsers offered to fill Full name and Phone Number even though the fields have no `autocomplete`, most likely guessed from `name="fullName"` and `name="phone"`. The message field was not filled, which is expected for free text. (In Edge it stopped appearing after I dismissed the suggestion, which is normal browser behaviour.) | Little real-world impact in the browsers tested; the code still does not declare the purpose (finding 7). Found by manual testing. |
 
 ## 3. Zoom, text size, reflow and tap targets
 
