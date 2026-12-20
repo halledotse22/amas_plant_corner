@@ -94,6 +94,7 @@ js/shop.ts          fills the shop page from js/data/products.ts, with what show
 js/catalogue.ts     which products a page can show: no problems, and not hidden by shownAs
 js/in-season.ts     "In season now" on the home page: the seasonal plants Ama has in stock this month
 js/easy-care.ts     my EE-05 improvement: the easy plants in stock now, in the FAQ, linked to their care guides
+js/from-prices.ts   the "From GH₵" price on each home page card, worked out from the products
 js/data/            the shared data (EE-05 contract): types, products, care guides, checks and shownAs
 styles.css          all styles: design tokens at the top, phone styles, then wider screens (768px and 900px), then the dark colours
 promotions.js       the list of seasonal promotions and the script that shows the current one

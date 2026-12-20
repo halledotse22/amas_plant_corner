@@ -314,7 +314,7 @@
           <span class="promo-days-label"></span>
         </p>
       </aside>
-      <script src="promotions.js"></script>
+      <script type="module" src="promotions.js"></script>
 
       <!-- 3. What Ama sells -->
       <section
@@ -350,7 +350,12 @@
             />
             <div class="card-body">
               <h3>Houseplants</h3>
-              <p class="price">From GH₵ 25</p>
+              <p
+                class="price"
+                data-js="from-price"
+                data-category="houseplants"
+                hidden
+              ></p>
             </div>
             <!-- The arrow is the link (its hidden text names the category); it stretches over the
                  whole card, so the card is one big tap target -->
@@ -377,13 +382,18 @@
               class="card-photo"
               src="images/pots.jpg"
               alt="Terracotta, cream and green ceramic pots in different sizes"
-              width="900"
-              height="491"
+              width="1200"
+              height="800"
               loading="lazy"
             />
             <div class="card-body">
               <h3>Pots &amp; Planters</h3>
-              <p class="price">From GH₵ 15</p>
+              <p
+                class="price"
+                data-js="from-price"
+                data-category="pots"
+                hidden
+              ></p>
             </div>
             <!-- The arrow is the link (its hidden text names the category); it stretches over the
                  whole card, so the card is one big tap target -->
@@ -410,13 +420,18 @@
               class="card-photo"
               src="images/soil.jpg"
               alt="A bag of potting soil with a watering can, a trowel and gardening gloves"
-              width="900"
-              height="491"
+              width="1200"
+              height="800"
               loading="lazy"
             />
             <div class="card-body">
               <h3>Soil &amp; Accessories</h3>
-              <p class="price">From GH₵ 10</p>
+              <p
+                class="price"
+                data-js="from-price"
+                data-category="soil"
+                hidden
+              ></p>
             </div>
             <!-- The arrow is the link (its hidden text names the category); it stretches over the
                  whole card, so the card is one big tap target -->

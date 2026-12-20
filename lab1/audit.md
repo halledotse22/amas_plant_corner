@@ -13,6 +13,7 @@ Based on this, I prioritised three things:
 3. **Building confidence in Ama's expertise:** Plant-care guides, information about Ama and direct contact options help first-time plant owners feel comfortable approaching her.
 
 ## **2. Semantic HTML**
+
 ### **What holds up**
 
 - **Page structure:** The website uses semantic HTML elements such as `header`, `nav`, `main`, `section` and `footer` to organise its content.
@@ -22,7 +23,9 @@ Based on this, I prioritised three things:
 - **Language declaration:** The HTML document declares its language as `en-GH`, helping assistive technologies identify the page's language.
 
 ## **3. Baseline accessibility**
-### **What holds up**
+
+### **What holds up for the baseline**
+
 - **Page title:** The title is descriptive: "Ama's Plant Corner | Plants, pots and soil in Accra". It communicates the business and what visitors can expect.
 - **Alternative text:** All five images have descriptive alternative text explaining what they show.
 - **Keyboard navigation:** A skip link is provided, and interactive controls have visible focus outlines. Visitors can navigate the page without relying on a mouse.
@@ -63,7 +66,8 @@ All colours, font sizes and spacing come from the variables at the top of `style
 - **Responsive Layout:** one breakpoint at 768px. The base styles are for phones; wider screens rearrange the same sections side by side in the same order.
 
 ## **5. Remaining gaps - what was left out**
-1. **The Ask Ama form does not send messages yet.** In Lab 1 the form was removed (see below). EE04 added it back with JavaScript, but `js/send-message.js` is a placeholder that sends nothing until a form service is chosen.
+
+1. **The Ask Ama form does not send messages yet.** In Lab 1 the form was removed (see below). EE04 added it back with JavaScript, but `js/send-message.ts` is a placeholder that sends nothing until a form service is chosen.
 
 2. **The phone number is a placeholder.** 0244 000 000 comes from the brief. Every Call button and the WhatsApp link depend on it, so it must be replaced with Ama's real number before launch. It is flagged in a comment in the HTML and in the README.
 
@@ -71,4 +75,3 @@ All colours, font sizes and spacing come from the variables at the top of `style
 
 - **The Ask Ama form (in Lab 1).** A form needs JavaScript or a server to send anything, and both were outside that stage. The brief asks for a page that is "genuinely useful, not just decorative", and a form that looks usable but sends nothing is worse than no form. Customers can still ask Ama in writing through WhatsApp, which also takes photos, or by calling her.
 - **The Facebook and Instagram links.** They pointed nowhere, because Ama's real pages are not known. They can return once she shares the addresses.
-

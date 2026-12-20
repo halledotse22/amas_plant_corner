@@ -9,6 +9,7 @@ import { initInSeason } from "./in-season.ts";
 import { initContactForm } from "./form.ts";
 import { initAskAbout } from "./ask-about.ts";
 import { initEasyCare } from "./easy-care.ts";
+import { initFromPrices } from "./from-prices.ts";
 
 // Lets CSS hide the no-JavaScript fallbacks once this script is running.
 document.documentElement.classList.add("js");
@@ -23,6 +24,7 @@ for (const init of [
   initContactForm,
   initAskAbout,
   initEasyCare,
+  initFromPrices,
 ]) {
   try {
     init();

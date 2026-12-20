@@ -1,8 +1,8 @@
 // What Ama sells, in the shape agreed in docs/ee05-shared-contract.md.
 //
 // PLACEHOLDER DATA: these items, descriptions, prices and stock are examples
-// until Ama sends her real stock list. The lowest price in each category matches
-// the "From GH₵" price on the home page cards (25, 15 and 10).
+// until Ama sends her real stock list. The "From GH₵" price on each home page
+// card is worked out from them (js/from-prices.ts), so it follows any change here.
 //
 // The sample data includes one of each state the page can show (contract
 // section 6), so every label can be seen and reviewed:
