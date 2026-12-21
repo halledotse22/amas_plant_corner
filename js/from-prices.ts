@@ -4,7 +4,7 @@
 // sets the lowest price.
 import { listedProducts, priceFormat } from "./catalogue.ts";
 import { categories, categoryOfKind, products } from "./data/products.ts";
-import type { CategoryId } from "./data/types.ts";
+import type { CategoryId, Product } from "./data/types.ts";
 
 // Not Object.hasOwn: Safari before 15.4 and Chrome before 93 don't have it.
 function isCategoryId(value: string | undefined): value is CategoryId {
@@ -14,13 +14,16 @@ function isCategoryId(value: string | undefined): value is CategoryId {
   );
 }
 
-export function initFromPrices(today: Date = new Date()): void {
+export function initFromPrices(
+  today: Date = new Date(),
+  allProducts: readonly Product[] = products,
+): void {
   const prices = document.querySelectorAll<HTMLElement>(
     '[data-js="from-price"]',
   );
   if (prices.length === 0) return; // not on the home page
 
-  const listed = listedProducts(products, today);
+  const listed = listedProducts(allProducts, today);
 
   for (const price of prices) {
     const category = price.dataset.category;

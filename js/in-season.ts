@@ -65,7 +65,10 @@ function createCard(plant: SeasonalPlant, month: Month): HTMLLIElement {
   return card;
 }
 
-export function initInSeason(today: Date = new Date()): void {
+export function initInSeason(
+  today: Date = new Date(),
+  allProducts: readonly Product[] = products,
+): void {
   const section = document.querySelector<HTMLElement>('[data-js="in-season"]');
   const list = document.querySelector<HTMLElement>(
     '[data-js="in-season-list"]',
@@ -76,7 +79,7 @@ export function initInSeason(today: Date = new Date()): void {
   // listedProducts leaves out products with problems (repeated ids too) and
   // hidden ones, the same way as the shop and the easy-care list. Of the rest,
   // keep the seasonal plants Ama has in stock now.
-  const plants = listedProducts(products, today)
+  const plants = listedProducts(allProducts, today)
     .filter(({ shown }) => shown === "in stock")
     .map(({ product }) => product)
     .filter(isSeasonalPlant);

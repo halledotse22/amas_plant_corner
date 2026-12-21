@@ -7,24 +7,8 @@ import {
   test,
 } from "@jest/globals";
 import { priceFormat } from "./catalogue.ts";
-import type { Product } from "./data/types.ts";
 import { initFromPrices } from "./from-prices.ts";
 import { accessory, plant, pot } from "./test-products.ts";
-
-// The real categories, with a product list each test sets for itself
-let mockProducts: Product[] = [];
-jest.mock("./data/products.ts", () => {
-  const actual =
-    jest.requireActual<typeof import("./data/products.ts")>(
-      "./data/products.ts",
-    );
-  return {
-    ...actual,
-    get products() {
-      return mockProducts;
-    },
-  };
-});
 
 const december = new Date("2026-12-10T12:00:00Z");
 
@@ -51,16 +35,14 @@ afterEach(() => {
 
 describe("the From prices on the home page category cards", () => {
   test("shows the lowest price in each category", () => {
-    mockProducts = [
+    initFromPrices(december, [
       plant("monstera", 90),
       plant("pothos", 25),
       plant("snake-plant", 40),
       pot("big-pot", 80),
       pot("small-pot", 15),
       accessory("gloves", 10),
-    ];
-
-    initFromPrices(december);
+    ]);
 
     expect(priceFor("houseplants").textContent).toBe(from(25));
     expect(priceFor("pots").textContent).toBe(from(15));
@@ -68,50 +50,65 @@ describe("the From prices on the home page category cards", () => {
   });
 
   test("shows the price once it has one", () => {
-    mockProducts = [plant("pothos", 25)];
-
-    initFromPrices(december);
+    initFromPrices(december, [plant("pothos", 25)]);
 
     expect(priceFor("houseplants").hidden).toBe(false);
   });
 
   test("never takes the lowest price from a sold one-off", () => {
-    mockProducts = [
+    initFromPrices(december, [
       pot("sold-pot", 5, { stock: { type: "oneOff", status: "sold" } }),
       pot("small-pot", 15),
-    ];
-
-    initFromPrices(december);
+    ]);
 
     expect(priceFor("pots").textContent).toBe(from(15));
   });
 
   test("never takes the lowest price from something Ama no longer stocks", () => {
-    mockProducts = [
+    initFromPrices(december, [
       plant("old-plant", 5, {
         stock: { type: "restocked", status: "noLongerStocked" },
       }),
       plant("pothos", 25),
-    ];
-
-    initFromPrices(december);
+    ]);
 
     expect(priceFor("houseplants").textContent).toBe(from(25));
   });
 
   test("never takes the lowest price from a product with a mistake in its data", () => {
-    mockProducts = [plant("free-plant", 0), plant("pothos", 25)];
     jest.spyOn(console, "error").mockImplementation(() => {});
 
-    initFromPrices(december);
+    initFromPrices(december, [plant("free-plant", 0), plant("pothos", 25)]);
 
     expect(priceFor("houseplants").textContent).toBe(from(25));
   });
 
-  test("leaves a category's price hidden and empty when nothing in it is on sale", () => {
-    mockProducts = [plant("pothos", 25)];
+  // The card uses the same list as the shop, so its price is always one the
+  // shop shows, even when that item says "Out of stock" or "Back in March"
+  test("can take the lowest price from an item that is out of stock", () => {
+    initFromPrices(december, [
+      plant("sold-out-pothos", 20, {
+        stock: { type: "restocked", status: "selling", count: 0 },
+      }),
+      plant("snake-plant", 40),
+    ]);
 
-    initFromPrices(december);
+    expect(priceFor("houseplants").textContent).toBe(from(20));
+  });
+
+  test("can take the lowest price from a plant that is out of season", () => {
+    initFromPrices(december, [
+      plant("spider-plant", 20, {
+        season: { seasonal: true, months: ["March", "April", "May"] },
+      }),
+      plant("snake-plant", 40),
+    ]);
+
+    expect(priceFor("houseplants").textContent).toBe(from(20));
+  });
+
+  test("leaves a category's price hidden and empty when nothing in it is on sale", () => {
+    initFromPrices(december, [plant("pothos", 25)]);
 
     expect(priceFor("pots").hidden).toBe(true);
     expect(priceFor("pots").textContent).toBe("");
@@ -122,9 +119,8 @@ describe("the From prices on the home page category cards", () => {
       "beforeend",
       '<p data-js="from-price" data-category="cactus" hidden></p>',
     );
-    mockProducts = [plant("pothos", 25)];
 
-    initFromPrices(december);
+    initFromPrices(december, [plant("pothos", 25)]);
 
     expect(priceFor("cactus").hidden).toBe(true);
     expect(priceFor("cactus").textContent).toBe("");
@@ -132,11 +128,10 @@ describe("the From prices on the home page category cards", () => {
 
   test("shows the prices on an older phone, whose browser has no Object.hasOwn", () => {
     // Safari before 15.4 and Chrome before 93 do not have it
-    mockProducts = [plant("pothos", 25), pot("small-pot", 15)];
     const hasOwn = Object.hasOwn;
     Reflect.deleteProperty(Object, "hasOwn");
     try {
-      initFromPrices(december);
+      initFromPrices(december, [plant("pothos", 25), pot("small-pot", 15)]);
     } finally {
       Object.hasOwn = hasOwn;
     }
@@ -147,8 +142,7 @@ describe("the From prices on the home page category cards", () => {
 
   test("does nothing on a page without the category cards", () => {
     document.body.innerHTML = "<main></main>";
-    mockProducts = [plant("pothos", 25)];
 
-    expect(() => initFromPrices(december)).not.toThrow();
+    expect(() => initFromPrices(december, [plant("pothos", 25)])).not.toThrow();
   });
 });

@@ -52,7 +52,7 @@ describe("the Plant care tips section", () => {
     ]);
   });
 
-  test("lets only one guide be open at a time", () => {
+  test("gives every guide the same name, so the browser keeps only one open", () => {
     initCareTips();
 
     const names = new Set(guidesOnPage().map((guide) => guide.name));
