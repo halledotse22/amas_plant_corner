@@ -26,8 +26,9 @@ const factClass: Record<(typeof facts)[number]["key"], string> = {
 
 // Object.entries gives every key as a plain string. This checks it really is a
 // group, so the page only links ids that other code can rely on (care-<group>).
+// Not Object.hasOwn: Safari before 15.4 and Chrome before 93 don't have it.
 function isCareGuideGroup(value: string): value is CareGuideGroup {
-  return Object.hasOwn(careGuides, value);
+  return Object.prototype.hasOwnProperty.call(careGuides, value);
 }
 
 function createElement<Tag extends keyof HTMLElementTagNameMap>(

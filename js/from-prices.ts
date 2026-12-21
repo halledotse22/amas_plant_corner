@@ -6,8 +6,12 @@ import { listedProducts, priceFormat } from "./catalogue.ts";
 import { categories, categoryOfKind, products } from "./data/products.ts";
 import type { CategoryId } from "./data/types.ts";
 
+// Not Object.hasOwn: Safari before 15.4 and Chrome before 93 don't have it.
 function isCategoryId(value: string | undefined): value is CategoryId {
-  return value !== undefined && Object.hasOwn(categories, value);
+  return (
+    value !== undefined &&
+    Object.prototype.hasOwnProperty.call(categories, value)
+  );
 }
 
 export function initFromPrices(today: Date = new Date()): void {
