@@ -1,11 +1,9 @@
 // Tests for Johnson's js/easy-care.ts (PR #49, his EE-05 improvement): the FAQ
 // answer that names the easy plants Ama has in stock today.
 //
-// easyCarePlants takes the products and the date, so its tests pass their own.
-// initEasyCare reads the shop's products and today's date itself, so its tests fix
-// the clock (the one thing the code does not control) and use the placeholder
-// products in js/data/products.ts. Its header says which states they include.
-import { afterEach, describe, expect, jest, test } from "@jest/globals";
+// easyCarePlants and initEasyCare both take the date and the products, so every
+// test passes its own made-up plants instead of Ama's placeholder products.
+import { afterEach, describe, expect, test } from "@jest/globals";
 import { easyCarePlants, initEasyCare } from "./easy-care.ts";
 import type { Plant, Pot, Product } from "./data/types.ts";
 
@@ -90,8 +88,25 @@ describe("easyCarePlants", () => {
 
 describe("initEasyCare", () => {
   afterEach(() => {
-    jest.useRealTimers();
     document.body.replaceChildren();
+  });
+
+  // Easy and in stock; easy but back in March; in stock but particular
+  const pothos = plant({
+    id: "pothos",
+    name: "Golden pothos",
+    price: 25,
+    careGuideGroup: "houseplants",
+  });
+  const spiderPlant = plant({
+    id: "spider-plant",
+    name: "Spider plant",
+    season: { seasonal: true, months: ["March", "April", "May"] },
+  });
+  const peaceLily = plant({
+    id: "peace-lily",
+    name: "Peace lily",
+    careLevel: "particular",
   });
 
   // The FAQ answer, and one care guide for the links to open
@@ -106,25 +121,40 @@ describe("initEasyCare", () => {
   }
 
   test("names the easy plants in stock today and not the others", () => {
-    jest.useFakeTimers().setSystemTime(december);
     const answer = showFaq();
 
-    initEasyCare();
+    initEasyCare(december, [pothos, spiderPlant, peaceLily]);
 
     const names = [...answer.querySelectorAll(".easy-care-name")].map(
       (name) => name.firstChild?.textContent,
     );
-    // Golden pothos is easy and in stock; spider plant is easy but back in March;
-    // peace lily is in stock but particular
-    expect(names).toContain("Golden pothos");
-    expect(names).not.toContain("Spider plant");
-    expect(names).not.toContain("Peace lily");
+    expect(names).toEqual(["Golden pothos"]);
+  });
+
+  test("shows each easy plant's price in Ghana cedis", () => {
+    const answer = showFaq();
+
+    initEasyCare(december, [pothos]);
+
+    expect(answer.querySelector(".easy-care-name .price")?.textContent).toBe(
+      "GH₵25.00",
+    );
+  });
+
+  test("says none of the easy plants are in stock, and points to Ask Ama, when there are none", () => {
+    const answer = showFaq();
+
+    initEasyCare(december, [spiderPlant, peaceLily]);
+
+    expect(answer.textContent).toContain(
+      "None of the easy plants are in stock right now.",
+    );
+    expect(answer.querySelector('a[href="#ask-ama"]')).not.toBeNull();
   });
 
   test("opens the plant's care guide when its link is followed", () => {
-    jest.useFakeTimers().setSystemTime(december);
     const answer = showFaq();
-    initEasyCare();
+    initEasyCare(december, [pothos]);
     const link = answer.querySelector<HTMLAnchorElement>(
       'a[href="#care-houseplants"]',
     );

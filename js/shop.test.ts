@@ -1,25 +1,104 @@
 // Tests for the parts of js/shop.ts that come from Johnson's shop (PR #48, with
 // #54's listedProducts): reading the category from the address, a category that
-// doesn't exist, what each item's stock label says, and Back. The search, sort,
-// tick boxes and chips came with Halle's redesign, so they aren't tested here.
+// doesn't exist, what each item shows, and Back. The search, sort, tick boxes and
+// chips came with Halle's redesign, so they aren't tested here.
 //
-// initShop reads the address, the shop's products and today's date itself. The
-// tests set the address, fix the clock (the one thing the code does not control)
-// and use the placeholder products in js/data/products.ts. Its header says which
-// states they include (a sold one-off, a plant that is back in March, and so on).
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  jest,
-  test,
-} from "@jest/globals";
+// initShop takes the date and the products, so these tests pass their own small
+// list (below) instead of Ama's placeholder products, and they set the address.
+import { afterEach, beforeEach, describe, expect, test } from "@jest/globals";
 import { initAskAbout } from "./ask-about.ts";
+import type { Accessory, Plant, Pot, Product, Soil } from "./data/types.ts";
 import { initShop } from "./shop.ts";
 
 // 17 December 2026, mid-morning in Accra
 const december = new Date("2026-12-17T10:00:00Z");
+
+// Fields every made-up product shares; each one below changes what it is about
+const base = {
+  description: "Made up for the tests.",
+  alt: "A photo made up for the tests",
+  season: { seasonal: false },
+  stock: { type: "restocked", status: "selling", count: 3 },
+} as const;
+
+const pothos: Plant = {
+  ...base,
+  id: "pothos",
+  kind: "plant",
+  name: "Golden pothos",
+  price: 25,
+  image: "images/products/pothos.jpg",
+  careLevel: "easy",
+};
+const spiderPlant: Plant = {
+  ...base,
+  id: "spider-plant",
+  kind: "plant",
+  name: "Spider plant",
+  price: 30,
+  image: "images/products/spider-plant.jpg",
+  careLevel: "easy",
+  season: { seasonal: true, months: ["March", "April", "May"] },
+};
+const smallPot: Pot = {
+  ...base,
+  id: "small-pot",
+  kind: "pot",
+  name: "Small terracotta pot",
+  price: 15,
+  image: "images/products/small-pot.jpg",
+  widthCm: 12,
+  material: "terracotta",
+};
+const soldPot: Pot = {
+  ...base,
+  id: "sold-pot",
+  kind: "pot",
+  name: "Green ceramic pot",
+  price: 45,
+  image: "images/products/sold-pot.jpg",
+  widthCm: 15,
+  material: "glazed ceramic",
+  stock: { type: "oneOff", status: "sold" },
+};
+const pottingSoil: Soil = {
+  ...base,
+  id: "potting-soil",
+  kind: "soil",
+  name: "Potting soil",
+  price: 30,
+  image: "images/products/potting-soil.jpg",
+  amount: { value: 5, unit: "kg" },
+};
+const trowel: Accessory = {
+  ...base,
+  id: "trowel",
+  kind: "accessory",
+  name: "Hand trowel",
+  price: 20,
+  image: "images/products/trowel.jpg",
+  stock: { type: "restocked", status: "noLongerStocked" },
+};
+const wateringCan: Accessory = {
+  ...base,
+  id: "watering-can",
+  kind: "accessory",
+  name: "Watering can (2 litres)",
+  price: 45,
+  image: "images/products/watering-can.jpg",
+  stock: { type: "restocked", status: "selling", count: 0 },
+};
+
+// Seven products, five of them shown: the sold pot and the trowel are hidden
+const testProducts: Product[] = [
+  pothos,
+  spiderPlant,
+  smallPot,
+  soldPot,
+  pottingSoil,
+  trowel,
+  wateringCan,
+];
 
 // The parts of shop.html that shop.ts uses, with the same data-js hooks
 const shopPage = `
@@ -63,14 +142,37 @@ function itemCalled(name: string): Element | undefined {
 function openShop(search = ""): void {
   window.history.replaceState(null, "", `/shop.html${search}`);
   document.body.innerHTML = shopPage;
-  initShop();
+  initShop(december, testProducts);
 }
+
+// initShop and initAskAbout listen on window and document (Back, clicks, keys).
+// Every listener a test adds is removed after it, and the browser features the
+// tests replace are put back, so no test can affect the next one.
+const added: [EventTarget, string, EventListenerOrEventListenerObject][] = [];
+const addToWindow = window.addEventListener.bind(window);
+const addToDocument = document.addEventListener.bind(document);
+const realMatchMedia = window.matchMedia;
+const realScrollIntoView = Element.prototype.scrollIntoView;
 
 describe("initShop", () => {
   beforeEach(() => {
-    jest.useFakeTimers().setSystemTime(december);
-    // jsdom cannot scroll, and "Ask about this" scrolls to the question box
-    Element.prototype.scrollIntoView = () => {};
+    window.addEventListener = ((
+      type: string,
+      listener: EventListenerOrEventListenerObject,
+      options?: boolean | AddEventListenerOptions,
+    ) => {
+      added.push([window, type, listener]);
+      addToWindow(type, listener, options);
+    }) as typeof window.addEventListener;
+    document.addEventListener = ((
+      type: string,
+      listener: EventListenerOrEventListenerObject,
+      options?: boolean | AddEventListenerOptions,
+    ) => {
+      added.push([document, type, listener]);
+      addToDocument(type, listener, options);
+    }) as typeof document.addEventListener;
+
     // jsdom has no screen sizes; the shop only asks whether it is a laptop
     Object.defineProperty(window, "matchMedia", {
       configurable: true,
@@ -80,25 +182,35 @@ describe("initShop", () => {
         addEventListener: () => {},
       }),
     });
+    // jsdom cannot scroll, and "Ask about this" scrolls to the question box
+    Element.prototype.scrollIntoView = () => {};
   });
 
   afterEach(() => {
-    jest.useRealTimers();
+    for (const [target, type, listener] of added.splice(0)) {
+      target.removeEventListener(type, listener);
+    }
+    window.addEventListener = addToWindow;
+    document.addEventListener = addToDocument;
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: realMatchMedia,
+    });
+    Element.prototype.scrollIntoView = realScrollIntoView;
     document.body.replaceChildren();
     window.history.replaceState(null, "", "/");
   });
 
-  test("shows everything Ama sells when the address names no category", () => {
+  test("shows everything that can be shown when the address names no category", () => {
     openShop();
 
-    expect(find("shop-status").textContent).toBe("13 items");
+    expect(find("shop-status").textContent).toBe("5 items");
   });
 
   test("shows only pots when the address asks for pots, and names them in the heading", () => {
     openShop("?category=pots");
 
-    expect(itemNames()).toContain("Small terracotta pot");
-    expect(itemNames()).not.toContain("Golden pothos");
+    expect(itemNames()).toEqual(["Small terracotta pot"]);
     expect(find("shop-heading").textContent).toBe("Pots & Planters");
   });
 
@@ -106,7 +218,7 @@ describe("initShop", () => {
     openShop("?category=plants");
 
     expect(find("shop-status").textContent).toBe(
-      "We couldn't find that category, so here is everything Ama sells (13 items).",
+      "We couldn't find that category, so here is everything Ama sells (5 items).",
     );
   });
 
@@ -114,7 +226,7 @@ describe("initShop", () => {
     openShop("?category=toString");
 
     expect(find("shop-status").textContent).toBe(
-      "We couldn't find that category, so here is everything Ama sells (13 items).",
+      "We couldn't find that category, so here is everything Ama sells (5 items).",
     );
   });
 
@@ -123,6 +235,14 @@ describe("initShop", () => {
 
     expect(itemNames()).not.toContain("Green ceramic pot");
     expect(itemNames()).not.toContain("Hand trowel");
+  });
+
+  test("shows each item's price in Ghana cedis", () => {
+    openShop();
+
+    expect(
+      itemCalled("Golden pothos")?.querySelector(".price")?.textContent,
+    ).toBe("GH₵25.00");
   });
 
   test("labels a plant that is out of season with the month it is back", () => {
@@ -157,7 +277,7 @@ describe("initShop", () => {
 
     window.dispatchEvent(new PopStateEvent("popstate"));
 
-    expect(find("shop-heading").textContent).toBe("Soil & Accessories");
+    expect(itemNames()).toEqual(["Potting soil", "Watering can (2 litres)"]);
   });
 
   test("shows everything on an older phone, whose browser has no Object.hasOwn", () => {
@@ -172,7 +292,7 @@ describe("initShop", () => {
       Object.hasOwn = hasOwn;
     }
 
-    expect(find("shop-status").textContent).toBe("13 items");
+    expect(find("shop-status").textContent).toBe("5 items");
   });
 
   // Extra test (EE-06 deliverable 5). An INTEGRATION TEST of the join between
