@@ -39,7 +39,10 @@ export function nextOfMonths(listed: readonly Month[], current: Month): Month {
     const candidate = months[(start + step) % months.length];
     if (candidate !== undefined && listed.includes(candidate)) return candidate;
   }
-  return current; // only reached if the product is sold in every month
+  // Never reached in practice: shownAs only asks for the next month when the
+  // product is out of season now, so at least one of its months is still to come.
+  // Kept so the function always returns a Month without an unchecked cast.
+  return current;
 }
 
 // Checks in the contract's order and stops at the first that matches
