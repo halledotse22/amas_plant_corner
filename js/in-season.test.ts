@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, test } from "@jest/globals";
 import { initInSeason, seasonEndsIn } from "./in-season.ts";
 import { plant, pot } from "./test-products.ts";
+import { addSiteStyles } from "./test-styles.ts";
 
 const december = new Date("2026-12-10T12:00:00Z");
 const july = new Date("2026-07-10T12:00:00Z");
@@ -23,6 +24,7 @@ function plantNames(): (string | null)[] {
 }
 
 beforeEach(() => {
+  document.head.innerHTML = "";
   document.body.innerHTML = `
     <section data-js="in-season" hidden>
       <ul data-js="in-season-list"></ul>
@@ -123,6 +125,15 @@ describe("the In season now section", () => {
 
     expect(section().hidden).toBe(true);
     expect(plantNames()).toEqual([]);
+  });
+
+  test("is not on screen when nothing is in season, with the site's styles", () => {
+    addSiteStyles();
+    section().className = "section-stack";
+
+    initInSeason(july, [peaceLily]);
+
+    expect(getComputedStyle(section()).display).toBe("none");
   });
 
   test("hides itself again when the last plant goes out of season", () => {
