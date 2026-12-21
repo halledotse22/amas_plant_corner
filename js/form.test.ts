@@ -72,6 +72,19 @@ describe("the Ask Ama form", () => {
     expect(count().textContent).toBe("0 / 500");
   });
 
+  test("appears on an older phone, whose browser has no Object.hasOwn", () => {
+    // Safari before 15.4 and Chrome before 93 do not have it
+    const hasOwn = Object.hasOwn;
+    Reflect.deleteProperty(Object, "hasOwn");
+    try {
+      initContactForm();
+    } finally {
+      Object.hasOwn = hasOwn;
+    }
+
+    expect(form().hidden).toBe(false);
+  });
+
   test("counts the characters as the customer types", () => {
     initContactForm();
 
