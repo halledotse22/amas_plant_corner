@@ -31,12 +31,17 @@ interface ShopState {
   sort: SortId | null;
 }
 
+// Not Object.hasOwn: Safari before 15.4 and Chrome before 93 don't have it,
+// and without it the shop drew nothing on those phones (EE-06 investigation).
+// hasOwnProperty does the same check, so "toString" still isn't a category.
 function isCategoryId(value: string | null): value is CategoryId {
-  return value !== null && Object.hasOwn(categories, value);
+  return (
+    value !== null && Object.prototype.hasOwnProperty.call(categories, value)
+  );
 }
 
 function isSortId(value: string | null): value is SortId {
-  return value !== null && Object.hasOwn(sorters, value);
+  return value !== null && Object.prototype.hasOwnProperty.call(sorters, value);
 }
 
 function createElement<Tag extends keyof HTMLElementTagNameMap>(
@@ -205,7 +210,11 @@ function findShopPage() {
   };
 }
 
-export function initShop(): void {
+// today and allProducts default to the real date and list; tests pass their own
+export function initShop(
+  today: Date = new Date(),
+  allProducts: readonly Product[] = products,
+): void {
   const page = findShopPage();
   if (!page) return; // not on the shop page
   const {
@@ -224,7 +233,7 @@ export function initShop(): void {
   const allHeading = heading.textContent;
   const allTitle = document.title;
   // Worked out once, so the problems are logged once, not on every change
-  const listed = listedProducts(products, new Date());
+  const listed = listedProducts(allProducts, today);
   const categoryOf = ({ product }: Listed): CategoryId =>
     categoryOfKind[product.kind];
 
