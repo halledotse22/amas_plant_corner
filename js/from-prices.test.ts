@@ -130,6 +130,21 @@ describe("the From prices on the home page category cards", () => {
     expect(priceFor("cactus").textContent).toBe("");
   });
 
+  test("shows the prices on an older phone, whose browser has no Object.hasOwn", () => {
+    // Safari before 15.4 and Chrome before 93 do not have it
+    mockProducts = [plant("pothos", 25), pot("small-pot", 15)];
+    const hasOwn = Object.hasOwn;
+    Reflect.deleteProperty(Object, "hasOwn");
+    try {
+      initFromPrices(december);
+    } finally {
+      Object.hasOwn = hasOwn;
+    }
+
+    expect(priceFor("houseplants").textContent).toBe(from(25));
+    expect(priceFor("pots").textContent).toBe(from(15));
+  });
+
   test("does nothing on a page without the category cards", () => {
     document.body.innerHTML = "<main></main>";
     mockProducts = [plant("pothos", 25)];

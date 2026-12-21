@@ -71,6 +71,19 @@ describe("the Plant care tips section", () => {
     expect(document.querySelector('[data-js="care-list"] noscript')).toBeNull();
   });
 
+  test("shows every guide on an older phone, whose browser has no Object.hasOwn", () => {
+    // Safari before 15.4 and Chrome before 93 do not have it
+    const hasOwn = Object.hasOwn;
+    Reflect.deleteProperty(Object, "hasOwn");
+    try {
+      initCareTips();
+    } finally {
+      Object.hasOwn = hasOwn;
+    }
+
+    expect(guidesOnPage()).toHaveLength(Object.keys(careGuides).length);
+  });
+
   test("does nothing on a page without the care tips section", () => {
     document.body.innerHTML = "<main><h1>What Ama sells</h1></main>";
 
