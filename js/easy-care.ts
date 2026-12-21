@@ -71,11 +71,15 @@ function createPlantItem(plant: Plant): HTMLLIElement {
   return item;
 }
 
-export function initEasyCare(): void {
+// today and allProducts default to the real date and list; tests pass their own
+export function initEasyCare(
+  today: Date = new Date(),
+  allProducts: readonly Product[] = products,
+): void {
   const answer = document.querySelector<HTMLElement>('[data-js="easy-care"]');
   if (!answer) return; // not on the home page
 
-  const plants = easyCarePlants(products, new Date());
+  const plants = easyCarePlants(allProducts, today);
 
   if (plants.length === 0) {
     const none = createElement(
