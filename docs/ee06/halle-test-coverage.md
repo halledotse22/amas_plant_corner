@@ -67,7 +67,8 @@ These are gaps I know about. Nothing fails if any of them breaks.
   that the photos were copied in.
 - **How the page looks.** jsdom has no screen and ignores `styles.css`. A CSS rule can
   show something that should be hidden, and every test would still pass. That has
-  already happened: "In season now" stays visible when it is `hidden`.
+  already happened: That already happened once: "In season now" stayed visible when it was `hidden`,
+until Johnson's fix on #64.
 - **Real and older browsers.** My older-phone test only removes `Object.hasOwn`.
   Other features those browsers lack would not show up. Only a real old phone would.
 - **My own redesign of the shop:** the search, the sort, the tick boxes, the chips,
@@ -86,10 +87,8 @@ These are gaps I know about. Nothing fails if any of them breaks.
   like a phone.
 - **A page left open.** The shop works out its list once, when the page loads. A tab
   left open past midnight keeps yesterday's labels, and no test covers it.
-- **`js/main.ts`.** Nothing checks that one feature's error can't stop the others, or
-  that the customer is told when a feature fails. Both faults I found were silent.
-- **CI.** Until the "Run the tests" step is added (asked for on #64), a pull request can
-  break any of the behaviours above and still show green.
+- **`js/main.ts`.** Nothing checks that one feature's error can't stop the others, or that the customer is told when a feature fails. Both faults I found were silent.
+- **CI.** #64 adds the "Run the tests" step. Until it is merged, a pull request can break any of the behaviours above and still show green.
 
 ## The extra test (deliverable 5)
 

@@ -4,6 +4,11 @@ Investigated by Halle Dotse, 21 December 2026. Every attempt, with what I expect
 what happened and a screenshot, is in my [investigation log](investigation-log.md).
 Row numbers below point to it.
 
+**In one sentence:** It is a real fault, two in fact: I served the site the way
+GitHub Pages did, changing one thing at a time, and the shop came up empty for
+everyone from 16 to 17 December and still does on older phones. What would change
+my mind is the customer's visit falling outside that window on a recent phone.
+
 ## Verdict
 
 **Real fault, two of them.**
@@ -146,7 +151,8 @@ Each of these either worked, or said why a space was empty and gave a next step:
   JavaScript off (row 8), and in any month with nothing in season, the section shows
   its heading and no plants. The code sets `hidden`, but `.section-stack
   { display: flex }` in `styles.css` overrides it. I found the cause while reviewing
-  Johnson's tests, and raised it on #64 as blocking.
+  Johnson's tests, and raised it on #64 as blocking. Johnson added a test that loads the real
+  styles.css, saw it fail, and fixed the CSS.
 - **`?category=Pots` isn't recognised** and shows everything (row 5). Worth noting,
   not a fault.
 
