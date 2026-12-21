@@ -15,6 +15,7 @@ import {
   jest,
   test,
 } from "@jest/globals";
+import { initAskAbout } from "./ask-about.ts";
 import { initShop } from "./shop.ts";
 
 // 17 December 2026, mid-morning in Accra
@@ -68,6 +69,8 @@ function openShop(search = ""): void {
 describe("initShop", () => {
   beforeEach(() => {
     jest.useFakeTimers().setSystemTime(december);
+    // jsdom cannot scroll, and "Ask about this" scrolls to the question box
+    Element.prototype.scrollIntoView = () => {};
     // jsdom has no screen sizes; the shop only asks whether it is a laptop
     Object.defineProperty(window, "matchMedia", {
       configurable: true,
@@ -170,5 +173,27 @@ describe("initShop", () => {
     }
 
     expect(find("shop-status").textContent).toBe("13 items");
+  });
+
+  // Extra test (EE-06 deliverable 5). An INTEGRATION TEST of the join between
+  // Johnson's shop and Halle's "Ask about this" (js/ask-about.ts). They only work
+  // together through the button the shop draws: data-js="ask-about" with the item's
+  // name in data-product (shared contract, section 3). Each side's own tests use a
+  // stand-in for the other, so until now nothing checked that the two still meet.
+  test("pressing an item's Ask about this starts a question that names that item", () => {
+    openShop("?category=houseplants");
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      '<form data-js="contact-form"><textarea data-js="contact-message"></textarea></form>',
+    );
+    initAskAbout();
+    const askButton = itemCalled("Golden pothos")?.querySelector("button");
+
+    askButton?.click();
+
+    expect(
+      document.querySelector<HTMLTextAreaElement>('[data-js="contact-message"]')
+        ?.value,
+    ).toBe("Hi Ama, I have a question about the golden pothos. ");
   });
 });
