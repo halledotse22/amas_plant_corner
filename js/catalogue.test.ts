@@ -56,6 +56,20 @@ describe("listedProducts", () => {
     );
   });
 
+  test("leaves out only the bad product, keeping the good ones before and after it", () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    const before = plant({ id: "before", name: "Before" });
+    const bad = plant({ id: "bad", price: 0 });
+    const after = plant({ id: "after", name: "After" });
+
+    const listed = listedProducts([before, bad, after], december);
+
+    expect(listed.map(({ product }) => product.name)).toEqual([
+      "Before",
+      "After",
+    ]);
+  });
+
   test("keeps the first of two products with the same id and leaves out the second", () => {
     jest.spyOn(console, "error").mockImplementation(() => {});
     const first = plant({ id: "twin", name: "First twin" });
