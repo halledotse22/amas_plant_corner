@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from "@jest/globals";
 import { initInSeason, seasonEndsIn } from "./in-season.ts";
 import { plant, pot } from "./test-products.ts";
-import { addSiteStyles } from "./test-styles.ts";
+import { addSiteStyles } from "./test-page.ts";
 
 const december = new Date("2026-12-10T12:00:00Z");
 const july = new Date("2026-07-10T12:00:00Z");
