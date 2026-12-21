@@ -51,59 +51,13 @@ with Jest instead.
 
 ## 4. Verdict
 
-**Real fault.** From 16 December 2026, 10:25 UTC, to 17 December 2026, 15:49 UTC,
-GitHub Pages published the repository's raw files. Every page loaded `js/main.ts`,
-and browsers refused it because it was sent as `video/mp2t`. On the shop, that left
-the heading and the footer with nothing in between: no items, no filter, no message.
-On the home page, "In season now", "Plant care tips", the Ask Ama form and the Dim
-switch all disappeared. This happened to every visitor, on every phone, whichever
-plant they were looking at.
+**Real fault, two of them.** My full account, with the verdict, the causes, what
+would change my mind and what should change, is in
+[halle-investigation.md](halle-investigation.md).
 
-**The cause.** PR #58 switched the pages from `main.js` to `main.ts`. That is right for
-Vite, but nothing built the site before GitHub Pages published it. Rows 1 to 3c show
-this one change at a time:
+In short:
 
-- the same code, served raw: empty (row 1)
-- before TypeScript, served raw: works (row 2)
-- built only: the JavaScript works, but the photos and the offer are missing (row 3)
-- built, with the photos and `promotions.js` copied in: everything works (row 3c)
-
-The fix is `.github/workflows/deploy.yml`, which builds the site and copies those files
-in. It went live with PR #61 on 17 December at 15:49. Row 11 shows the live site works
-on 21 December.
-
-**What I checked.** I changed one thing at a time: where the site came from (rows 1 to
-3c), which page (1h to 3h), how the customer got there (3a, 3b, 4 to 7), and the device
-(8 to 10). Nothing else made a page come up empty. A wrong or capitalised category
-link, a search with no match, the Back button, JavaScript off, a 320 px screen and a
-slow connection all either work or say why the space is empty. Two things that looked
-broken (3a and 3b) came from my test server, not the site.
-
-**What I can't prove.** That this was the customer's visit. Ama doesn't know when she
-looked. If it was before 16 December, 10:25, or after about 15:59 on 17 December, this
-fault can't explain it. (The fix went live at 15:49, but GitHub Pages lets a
-browser keep its saved copy of a page for up to 10 minutes: row 13.)
-
-**Still to check, with tests.** These can't be changed in the browser, so I test them
-with Jest:
-
-- an older browser without `Object.hasOwn`, which `shop.ts` uses to read the category
-  from the address
-- the end of a plant's season
-- unusual product data
-
-**Smaller things I noticed:**
-
-- With JavaScript off, "In season now" shows its heading but no plants and no message
-  (row 8).
-- `?category=Pots` isn't recognised and shows everything (row 5). Worth noting, not a fault.
-
-**What would change my mind:**
-
-- **If the customer's visit was outside the window,** this fault isn't what she saw, and
-  her visit stays not settled.
-- **If the older-browser test shows the shop goes empty without `Object.hasOwn`,** there's
-  a second real fault, and it's **still live today.** That matters most for Ama's worry,
-  "is it still happening to other people?"
-- **If the live site showed an empty shop after 17 December, 15:49,** the fix didn't work.
-  Row 11 checked this: it works.
+1. Raw `js/main.ts` was served on the live site from 16 December, 10:25 to about
+   15:59 on 17 December (rows 1 to 3c and 13), so the shop came up empty for everyone.
+2. Older phones without `Object.hasOwn` still get an empty shop (row 14). My failing
+   test shows it, and the fix on my branch makes it pass.
