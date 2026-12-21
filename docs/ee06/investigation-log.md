@@ -15,6 +15,8 @@
 From PR #58 merging (16 December 2026, 10:25 UTC, commit `1b083ca`) until the
 first deploy run after PR #61 (17 December 2026, 15:49 UTC, commit `b44fc34`),
 about 29½ hours. Accra is on GMT, so these are Accra times too.
+A browser may keep its saved copy of a page for up to 10 minutes (row 13), so some
+visitors could still see it until about 15:59.
 
 ## 3. Attempts, one change at a time
 
@@ -37,6 +39,9 @@ about 29½ hours. Accra is on GMT, so these are Accra times too.
 | 9 | Device | Set the width to 320 px (a very small phone) and scrolled the whole shop and home page | Everything shows, with nothing cut off | Everything showed on both pages: the shop's filters, search, sort and every item, and every section of the home page. Nothing was cut off, hidden or empty. No errors in the console (only the lazy-loading note). | — |
 | 10 | Device | Slow 3G throttling in DevTools, then reloaded the shop and the home page | The text would load first and the photos more slowly | The text showed first on both pages, and the photos filled in a little later. Nothing stayed empty: every item and section appeared once the page finished loading. No errors in the console (only the lazy-loading note). | — |
 | 11 | Environment | Opened the live shop and home page (GitHub Pages, 21 December) | Both pages work, since the deploy fix went live on 17 December | The shop loaded fully, with no errors in the console. The home page loaded fully, with only the lazy-loading note in the console. | — |
+| 12 | Data | Searched "green ceramic" on the live shop (the green ceramic pot is a one-off that has sold, so it's hidden) | It will say no product matches the search | "0 items", a "green ceramic" tag that can be removed (×), and the message "Nothing matches that. Try another word or clear the filters, or ask Ama if she has it." with "ask Ama" as a link. A sold item is hidden, but the page says so and gives the customer a next step. | [Screenshot](evidence/evi_12.png) |
+| 13 | Time | Opened the live shop and read the `cache-control` header on `shop.html` in DevTools (how long a browser may keep the page) | The page is fetched fresh every time | `Cache-Control: max-age=600`. A browser may reuse its saved copy of `shop.html` for up to 600 seconds (10 minutes) without asking GitHub for a new one. So someone who opened the shop just before the fix could still get the old page, which loaded `js/main.ts`, for up to 10 minutes after it: the window really ends at about 15:59 on 17 December, not 15:49. | [Screenshot](evidence/evi_13.png) |
+| 14 | Device | A browser without `Object.hasOwn` (Safari before 15.4, Chrome before 93), tested with Jest: removed `Object.hasOwn`, then opened the shop | The shop would come up empty, as on Johnson's older phones | Before the fix, the test failed: the status line was empty instead of "13 items", so no items were drawn. `shop.ts` uses `Object.hasOwn` to read the category from the address, and it throws on those browsers. After the fix (`Object.prototype.hasOwnProperty.call` instead), the test passes. **Real fault, still live until this fix is deployed.** | [Failing](evidence/evi_14.png) · [Failing, summary](evidence/evi_14a.png) · [Fixed](evidence/evi_14b.png) |
 
 The time (the end of a plant's season), the data (an empty category, a broken
 product) and an older browser can't be changed in the browser, so I test them
@@ -75,8 +80,9 @@ slow connection all either work or say why the space is empty. Two things that l
 broken (3a and 3b) came from my test server, not the site.
 
 **What I can't prove.** That this was the customer's visit. Ama doesn't know when she
-looked. If it was before 16 December, 10:25, or after 17 December, 15:49, this fault
-can't explain it.
+looked. If it was before 16 December, 10:25, or after about 15:59 on 17 December, this
+fault can't explain it. (The fix went live at 15:49, but GitHub Pages lets a
+browser keep its saved copy of a page for up to 10 minutes: row 13.)
 
 **Still to check, with tests.** These can't be changed in the browser, so I test them
 with Jest:
