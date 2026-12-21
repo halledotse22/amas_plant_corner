@@ -57,7 +57,7 @@ npm start
 
 Before each commit, the hook stops leftover conflict markers, fixes formatting and runs ESLint and html-validate on the files being committed. CI runs the same checks, including the type check and the product data check, on every push and pull request, then builds the site with `npm run build`.
 
-**TypeScript (EE-05):** the code moved from JavaScript to TypeScript in small pull requests: the shared data first, then the shop, the care guides and the other scripts. `tsconfig.json` is strict; it still allows `.js` until the last file (`promotions.js`) is converted, so the site builds and runs at every step. Vite builds the `.ts` files; `tsc` only checks them and writes nothing. The data shape both of us build to is in [docs/ee05-shared-contract.md](docs/ee05-shared-contract.md).
+**TypeScript (EE-05):** the code moved from JavaScript to TypeScript in small pull requests: the shared data first, then the shop, the care guides and the other scripts. `tsconfig.json` is strict; it still allows `.js` because one file, `promotions.js`, is still JavaScript on purpose (it's small, and Ama's offers are edited there), so the site builds and runs at every step. Vite builds the `.ts` files; `tsc` only checks them and writes nothing. The data shape both of us build to is in [docs/ee05-shared-contract.md](docs/ee05-shared-contract.md).
 
 ## Documents
 
@@ -93,6 +93,7 @@ js/contact.ts       Ama's WhatsApp number in one place, and the link that opens 
 js/shop.ts          fills the shop page from js/data/products.ts, with what shownAs says for each item, and runs the search, sort and filters
 js/catalogue.ts     which products a page can show: no problems, and not hidden by shownAs
 js/in-season.ts     "In season now" on the home page: the seasonal plants Ama has in stock this month
+js/care-tips.ts     the Plant care tips on the home page: one guide per group, from js/data/care-guides.ts
 js/easy-care.ts     my EE-05 improvement: the easy plants in stock now, in the FAQ, linked to their care guides
 js/from-prices.ts   the "From GH₵" price on each home page card, worked out from the products
 js/data/            the shared data (EE-05 contract): types, products, care guides, checks and shownAs

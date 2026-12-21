@@ -50,7 +50,9 @@ export function initDisplayOptions(): void {
   });
 
   // With no saved choice, the page follows the phone. If the phone
-  // switches between light and dark, keep the button in step.
+  // switches between light and dark, keep the button in step. The listener
+  // lasts as long as the page, so initDisplayOptions must only run once
+  // (main.ts calls it once); a second call would add a second listener.
   phoneIsDark.addEventListener("change", showState);
 }
 

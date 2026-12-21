@@ -1,7 +1,7 @@
 # Accessibility testing log: Ama's Plant Corner by Johnson Saka
 
 - Site tested: my partner's site, [https://johnsonwalker-cmd.github.io/ama_plant_corner/](https://johnsonwalker-cmd.github.io/ama_plant_corner/). The WAVE and AIM figures below are for that site, not for mine; my partner's figures for my site are in [write-up.md](write-up.md).
-- Tools: WAVE, Lighthouse, browser DevTools, WebAIM Contrast Checker, screen reader [Narrator]
+- Tools: WAVE, Lighthouse, browser DevTools, WebAIM Contrast Checker, screen reader (Narrator)
 - Devices and browsers: Chrome on a MacBook; Microsoft Edge on a Windows laptop (HP)
 - Date: 20 November 2026
 
