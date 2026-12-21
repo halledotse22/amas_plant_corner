@@ -22,6 +22,7 @@ so these tests don't depend on Ama's stock list.
 | --- | --- |
 | a product with a problem (a price of 0) is still listed | "leaves out a product with a price of 0 and logs which product and why" |
 | a left-out product is no longer logged as an error | the same test |
+| a bad product stops the list (`continue` becomes `break`), so every product after it disappears | "leaves out only the bad product, keeping the good ones before and after it" (added after Johnson's review) |
 | two products with the same id are both listed | "keeps the first of two products with the same id and leaves out the second" |
 | a product with none left counts as in stock | "keeps a product with none left and labels it out of stock" |
 | a seasonal product loses its "back in" month | "labels a seasonal product outside its months with the month it is back" |
@@ -38,11 +39,15 @@ TypeScript refused to compile the change before any test ran.
 | plants that need particular care are named as easy | "leaves out a plant that needs particular care", and "names the easy plants in stock today and not the others" |
 | plants that are out of stock or out of season are named | "leaves out an easy plant with none left", "leaves out an easy plant that is out of season", and the page test above |
 | following a plant's link no longer opens its care guide | "opens the plant's care guide when its link is followed" |
+| a plant's price is dropped from the answer | "shows each easy plant's price in Ghana cedis" (added after Johnson's review) |
+| the "None of the easy plants are in stock right now" message is dropped | "says none of the easy plants are in stock, and points to Ask Ama, when there are none" (added after Johnson's review) |
 
 ## `js/shop.ts`: the parts that came from Johnson's shop
 
-The tests build the parts of `shop.html` that `shop.ts` uses, set the address, and
-fix the clock to 17 December 2026.
+The tests build the parts of `shop.html` that `shop.ts` uses and set the address.
+`initShop` takes the date and the products, so they pass their own seven made-up
+products (five shown, two hidden) instead of Ama's placeholder list. Every listener
+a test adds is removed after it, so no test can affect the next one.
 
 | If someone changed the code so that… | This test fails |
 | --- | --- |
@@ -54,6 +59,7 @@ fix the clock to 17 December 2026.
 | the stock label is no longer capitalised ("back in March") | "labels a plant that is out of season with the month it is back" |
 | an item with none left is shown as in stock | "keeps an item with none left on the page, labelled out of stock" |
 | a pot's size or material is dropped | "gives a pot its size and material" |
+| an item's price is dropped from its card | "shows each item's price in Ghana cedis" (added after Johnson's review) |
 | Back no longer redraws the list | "going Back shows the list for the address it goes back to" |
 | the shop stops putting the item's name on its "Ask about this" button | "pressing an item's Ask about this starts a question that names that item" (the extra test) |
 
@@ -66,9 +72,9 @@ These are gaps I know about. Nothing fails if any of them breaks.
   today. Nothing checks that the published pages load scripts a browser can run, or
   that the photos were copied in.
 - **How the page looks.** jsdom has no screen and ignores `styles.css`. A CSS rule can
-  show something that should be hidden, and every test would still pass. That has
-  already happened: That already happened once: "In season now" stayed visible when it was `hidden`,
-until Johnson's fix on #64.
+  show something that should be hidden, and every test would still pass. That
+  already happened once: "In season now" stayed visible when it was `hidden`, until
+  Johnson's fix on #64.
 - **Real and older browsers.** My older-phone test only removes `Object.hasOwn`.
   Other features those browsers lack would not show up. Only a real old phone would.
 - **My own redesign of the shop:** the search, the sort, the tick boxes, the chips,
@@ -77,12 +83,9 @@ until Johnson's fix on #64.
   tests do.
 - **A capital letter in the category** (`?category=Pots`). It shows everything, and no
   test says whether that is wanted.
-- **The placeholder products.** The shop and easy-care page tests name products such as
-  "Golden pothos" and "Spider plant". When Ama's real list replaces them, those tests
-  will fail and need new names. They will fail loudly, not pass by mistake.
-- **Messages that need different data.** "None of the easy plants are in stock right
-  now" and an empty category can't be reached with the current products without
-  mocking Ama's list, so they aren't tested.
+- **Ama's real product list.** My tests now use their own made-up products, so they
+  won't break when her real list arrives, but they also don't check her list.
+  `npm run check:data` checks it against the rules instead.
 - **The filter panel on a laptop.** jsdom has no screen sizes, so the tests always act
   like a phone.
 - **A page left open.** The shop works out its list once, when the page loads. A tab
