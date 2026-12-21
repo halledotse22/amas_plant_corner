@@ -156,4 +156,19 @@ describe("initShop", () => {
 
     expect(find("shop-heading").textContent).toBe("Soil & Accessories");
   });
+
+  test("shows everything on an older phone, whose browser has no Object.hasOwn", () => {
+    // Safari before 15.4 and Chrome before 93 don't have Object.hasOwn
+    const hasOwn = Object.hasOwn;
+    Reflect.deleteProperty(Object, "hasOwn");
+    try {
+      openShop();
+    } catch {
+      // main.ts catches a feature's error the same way, so the page carries on
+    } finally {
+      Object.hasOwn = hasOwn;
+    }
+
+    expect(find("shop-status").textContent).toBe("13 items");
+  });
 });
