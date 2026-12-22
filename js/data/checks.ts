@@ -17,6 +17,7 @@ function isBlank(text: string): boolean {
 export function problemsWith(product: Product): string[] {
   const problems: string[] = [];
 
+  // Written as !(price > 0), not price <= 0, so NaN is rejected too (NaN <= 0 is false)
   if (!(product.price > 0)) {
     problems.push(
       `price must be above 0 (there are no free items), not ${product.price}`,
@@ -46,11 +47,13 @@ export function problemsWith(product: Product): string[] {
       if (isBlank(product.material)) {
         problems.push("material must not be empty");
       }
+      // !(x > 0) rejects NaN as well as 0 and below, like the price check
       if (!(product.widthCm > 0)) {
         problems.push(`widthCm must be above 0, not ${product.widthCm}`);
       }
       break;
     case "soil":
+      // !(x > 0) rejects NaN as well as 0 and below, like the price check
       if (!(product.amount.value > 0)) {
         problems.push(
           `amount must be above 0, not ${product.amount.value} ${product.amount.unit}`,

@@ -1,7 +1,9 @@
 // The "From GH₵" price on each home page category card, worked out from the
 // products, so it can't drift from what the shop actually sells. It uses the
-// same list the shop shows (listedProducts), so a sold or hidden item never
-// sets the lowest price.
+// same list the shop shows (listedProducts), so the price on the card is always
+// one the shop lists. A sold or hidden item never sets it. An item that is out
+// of stock or out of season can, on purpose: the shop still shows it, labelled
+// "Out of stock" or "Back in March", so the card and the shop agree.
 import { listedProducts, priceFormat } from "./catalogue.ts";
 import { categories, categoryOfKind, products } from "./data/products.ts";
 import type { CategoryId, Product } from "./data/types.ts";
