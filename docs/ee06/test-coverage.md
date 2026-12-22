@@ -26,3 +26,11 @@
 - **The shop sending you to the home page for Ask about this.**
 - **Real sending:** the form's sending is faked; no message reaches Ama yet.
 - **Stale pages:** a page left open doesn't update until reloaded.
+
+## Extra test
+
+**"one broken feature on the home page doesn't stop the ones after it"** (`js/main.test.ts`).
+
+- **The case:** `main.ts` runs each feature separately, so when the care guides broke on older phones, the rest of the home page still worked. Neither of our suites checked this.
+- **What it does:** loads the real home page, makes the care guides throw the older-phone error, then checks that the message form, the easy-care answer and the "From" prices still appear, and that the error is logged.
+- **Proof it works:** with one `try` around the whole loop instead of one per feature, the test fails.
