@@ -53,7 +53,8 @@ function isCheckedField(element: unknown): element is CheckedField {
   return (
     (element instanceof HTMLInputElement ||
       element instanceof HTMLTextAreaElement) &&
-    Object.hasOwn(rules, element.name)
+    // Not Object.hasOwn: Safari before 15.4 and Chrome before 93 don't have it.
+    Object.prototype.hasOwnProperty.call(rules, element.name)
   );
 }
 

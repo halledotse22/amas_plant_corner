@@ -595,6 +595,10 @@ button.menu-close {
   gap: var(--space-4);
 }
 
+.section-stack[hidden] {
+  display: none;
+}
+
 .section-intro {
   display: flex;
   flex-direction: column;

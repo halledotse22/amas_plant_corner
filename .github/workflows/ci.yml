@@ -44,5 +44,8 @@ jobs:
       - name: Check the product data (rules a type cannot check)
         run: npm run check:data
 
+      - name: Run the tests
+        run: npm test
+
       - name: Build the site with Vite
         run: npm run build
